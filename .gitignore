@@ -1,0 +1,17 @@
+# Source material (copyrighted - never distribute)
+# The source handbook PDF and any extracted text stay local only.
+CSSC_SS_A_Complete_Step-by-Step_Guide.pdf
+*.pdf
+_chapters/
+
+# Local junk
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+
+# Editor clutter
+.vscode/
+.idea/
+*.swp
+_content/SPEC.md

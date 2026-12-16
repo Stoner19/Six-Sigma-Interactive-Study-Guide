@@ -1,0 +1,233 @@
+{
+  "unit": 4,
+  "unitTitle": "Beginner Statistics",
+  "chapters": [
+    {
+      "id": "ch18",
+      "title": "Intermediate Graphical Analysis",
+      "bookPage": 232,
+      "summary": "Adding to the graphical tools covered earlier, this chapter introduces bar charts, pie charts, and scatter diagrams, then walks through building an X-bar control chart in plain Excel. It also covers setting up the free Analysis ToolPak add-in that later chapters rely on for their statistics.",
+      "sections": [
+        {
+          "heading": "Choosing the Right Chart",
+          "paras": [
+            "Graphical analysis is critical to Six Sigma because visual displays let anyone, including executives and auxiliary staff, quickly see data trends that statistics would reveal. More complex is not always better: when salesperson E had triple the errors of the next-highest employee, a simple bar chart told the story and a Pareto chart was over-processing. The best chart depends on both the data and the question being asked; a bar chart of errors by employee would not help a team comparing errors to shift times.",
+            "Bar charts work with nominal or ordinal data and are recognized by almost any employee. They summarize large data sets, clarify trends, and can show values above and below zero, but they may need narrative support and can be manipulated through color, order, and layout to distort the message. Pie charts show how categories relate to the whole and work even when values do not total 100, because Excel converts values to percentages (8, 5, and 4 become 47% for the value 8 against a total of 17). Excel's Pie of Pie option carves out a secondary chart to zoom into small slices, though viewers must not assign importance based on the size of pieces in the secondary pie."
+          ]
+        },
+        {
+          "heading": "Scatter Diagrams",
+          "paras": [
+            "A scatter diagram gives a team a picture of how two factors move together — for instance, whether defect counts climb alongside production rates. When one variable climbs as the other does, the correlation is positive; when one climbs while the other drops, it is negative. Crime levels in a region, for example, tend to run higher where per-capita income is lower, yet neither factor necessarily drives the other.",
+            "Correlation shown on a scatter diagram is not proof of causation, and people unfamiliar with statistics may mistake the two, leading to bad decisions. Even when a relationship looks obvious, Six Sigma experts should test correlation statistically before presenting the diagram as evidence of a relationship. In one chapter example, plotting defects against parts per hour suggested a relationship, but the assumption of causation required the more advanced tests covered in Chapter 20."
+          ]
+        },
+        {
+          "heading": "Constructing an Excel X-Bar Control Chart",
+          "paras": [
+            "An X-bar control chart tracks sample averages across time. In Excel, the data sit in column A. =STDEV(A2:A15) returns the standard deviation and =AVERAGE(A2:A15) the mean. The upper control limit is =G5+3*(G1); the lower control limit is =G5-3*(G1) — the mean plus and minus three standard deviations. To hold the UCL, LCL, and mean lines constant, use reference columns =$G$2, =$G$3, and =$G$5, then display the finished chart as a marker-style 2-D line chart.",
+            "Because the Chapter 17 tests for special causes rely on the one- and two-standard-deviation lines, you can add four more calculations (the mean plus or minus one and two standard deviations) and four corresponding data columns, then include them in the line chart with gradient lines and no markers. Practice data such as X-bar values from 21.4 to 29.5 demonstrate the full build, which takes only minutes once you are practiced."
+          ]
+        },
+        {
+          "heading": "The Analysis ToolPak",
+          "paras": [
+            "Doing statistics by hand is slow and invites mistakes, which is why Microsoft ships Excel with a free data analysis add-in. From Excel 2013 onward, install it through File, Options, Add-ins: find Analysis ToolPak among the inactive add-ins, pick Excel Add-ins in the Manage box, press Go, tick Analysis ToolPak, and confirm with OK. A Data Analysis entry then shows up on the Data menu.",
+            "Be careful not to confuse it with the similarly named Analysis ToolPak - VBA file, which offers no analytical functions. Menu locations differ by version: Tools in Excel 2003 and earlier, the Office button and Excel Options in 2007, and File, Options, then Manage Add-ins in 2010. Chapters 19 and 20 depend on this ToolPak for their histogram, descriptive statistics, correlation, and regression analyses."
+          ]
+        }
+      ],
+      "keyTerms": [
+        { "term": "Over-processing", "definition": "Wasting non-value-added effort on a more complex tool, such as a Pareto chart, when a simpler one, like a bar chart, conveys the same conclusion." },
+        { "term": "Bar chart", "definition": "A graphical tool for nominal or ordinal data that is recognizable, easy to read, and able to summarize large data sets and clarify trends." },
+        { "term": "Pie of Pie", "definition": "An Excel function that creates a main pie chart plus a secondary chart expanding a small slice to show its subcategories in more detail." },
+        { "term": "Scatter diagram", "definition": "A plot of paired data points used to see whether two factors show positive, negative, weak, or no correlation." },
+        { "term": "X-bar control chart", "definition": "A chart tracking sample averages across time, with control limits placed three standard deviations above and below that average." },
+        { "term": "Analysis ToolPak", "definition": "Microsoft's free Excel add-in that provides data analysis functions such as histograms, descriptive statistics, correlation, and regression." }
+      ],
+      "quiz": [
+        {
+          "q": "A team wants to show which salesperson generates the most errors. The data clearly show employee E with triple the errors of anyone else. Creating a complex Pareto chart here would best be described as:",
+          "choices": ["A required step before any presentation", "Over-processing, since a simple bar chart conveys the conclusion", "A control chart application", "A way to reveal causation between employee and errors"],
+          "answer": 1,
+          "explain": "This scenario is the chapter's own illustration of over-processing: with data varied enough that a bar chart alone makes the point, the additional labor of a Pareto chart buys nothing."
+        },
+        {
+          "q": "In the Excel X-bar chart workflow, what does the formula =G5-3*(G1) calculate?",
+          "choices": ["The mean of the data set", "The standard deviation of the data set", "The lower control limit, three standard deviations below the mean", "The upper control limit, three standard deviations above the mean"],
+          "answer": 2,
+          "explain": "G1 holds the standard deviation and G5 the mean, so the mean minus three standard deviations is the lower control limit."
+        },
+        {
+          "q": "A scatter diagram of parts per hour versus defects shows points rising together along a rough line. What can the team correctly conclude?",
+          "choices": ["Increased production causes increased errors", "The two variables appear related, but causation must be tested statistically", "The process lacks statistical control", "The data are bimodal"],
+          "answer": 1,
+          "explain": "The chapter stresses that a scatter diagram shows possible correlation, and even an obvious-looking relationship must be verified with statistical tests before assuming causation."
+        },
+        {
+          "q": "After installing the Analysis ToolPak, where do you verify it is active?",
+          "choices": ["Under the Insert menu, in Charts", "Select Data from the menu bar and look for the Data Analysis option", "In File, Options, Formulas", "Under Tools, in the VBA editor"],
+          "answer": 1,
+          "explain": "Installation is verified per the chapter by opening the Data menu and confirming a Data Analysis entry is present; the chapter also cautions that the ToolPak - VBA file is the wrong one for analysis."
+        }
+      ],
+      "takeaways": [
+        "Match the chart to the question being asked; simpler tools are often better and elaborate charts can be over-processing.",
+        "Bar and pie charts suit nominal or ordinal data, while scatter diagrams explore relationships between two quantitative factors.",
+        "Correlation on a scatter diagram never proves causation; verify relationships statistically before presenting them.",
+        "STDEV, AVERAGE, and control-limit formulas built around three standard deviations are all it takes to construct a working X-bar chart in Excel.",
+        "The free Analysis ToolPak add-in enables the histogram, descriptive statistics, correlation, and regression work in later chapters."
+      ]
+    },
+    {
+      "id": "ch19",
+      "title": "Normal Probability Distributions",
+      "bookPage": 260,
+      "summary": "This chapter distinguishes descriptive from inferential statistics, introduces basic probability and histograms, and explains the normal (Gaussian) distribution with its 68.26, 95.46, and 99.73 percent standard-deviation areas. It walks through a Chi-Squared Goodness-of-Fit normality test in Excel and shows how to compute normal probabilities with NORMDIST and NORMINV.",
+      "sections": [
+        {
+          "heading": "Descriptive vs. Inferential Statistics and Basic Probability",
+          "paras": [
+            "Descriptive statistics summarize whatever data you have — an average, or the fraction of employees residing in the office's zip code — for either a sample or a whole population. Inferential statistics go further, using sample results to make claims about a broader population: 150 employees chosen at random, for instance, might ground statements about everyone working in a city. The descriptive figures computed on the sample are what feed those inferential calculations.",
+            "Probability is the likelihood of an event, calculated as the number of events defined as the outcome divided by the total number of events. A coin flip gives P = 1/2 = 0.5; rolling a 5 on a die gives 1/6 = 0.167, while rolling a 4 or 5 gives 2/6 = 0.33. Probabilities range from 0 (impossible) to 1 (certain). In a bag of 20 marbles with 3 red, 5 black, 8 blue, and 4 green, the probability of green is 4/20 = 0.2, of blue or black 13/20 = 0.65, and of yellow 0. In a Six Sigma setting, a process producing 100 units an hour with 2 defects gives a 2/100 = 0.02 probability of a defective product for that hour, but teams usually work from random samples instead."
+          ]
+        },
+        {
+          "heading": "Histograms",
+          "paras": [
+            "A histogram is a bar chart whose bars — called bins — each cover a span of values. It shows how widely and where data spread, from the smallest to the largest observation, and where values cluster. In one delivery-time example, differences spanning -27 to 48 minutes were sorted into bins 10 wide running from -30 to 50, and each bin's point count was tallied. Too few bins say nothing, too many leave the chart resembling a comb, and larger data sets justify more bins.",
+            "A histogram concentrated in the center and roughly symmetrical approximates the bell-shaped normal curve. Two humps indicate a bimodal distribution, often a sign you are measuring two processes you believed were one. A random-looking or perfectly even distribution can indicate an error in the measurement process, while a skewed distribution, clustered at one end, is common for data with a natural cutoff, such as call durations that cannot fall below 0 seconds and cluster around 7 to 8 minutes."
+          ]
+        },
+        {
+          "heading": "The Normal Distribution",
+          "paras": [
+            "For continuous data, no distribution matters more than the normal, or Gaussian, distribution. Such data sit symmetrically about the mean, and the curve lets you assign probabilities to any range a point might occupy. A flawless normal curve holds 68.26 percent of its data inside one standard deviation on both sides of the mean, 95.46 percent inside two, and 99.73 percent inside three; beyond three deviations on either side sits under 1 percent.",
+            "Confirming normality matters because numerous statistical tests assume normal data and can produce invalid results when that assumption fails. Eyeballing the histogram is merely a first step: a chart may look as though it shares features with the normal curve yet actually be skewed — precisely the situation statistical normality tests were created to resolve."
+          ]
+        },
+        {
+          "heading": "Running a Chi-Squared Goodness-of-Fit Test in Excel with Normal Probability Functions",
+          "paras": [
+            "Under a Chi-Squared Goodness-of-Fit test, observed counts in each histogram bin are compared with what the normal curve would predict. Descriptive statistics from the ToolPak on the 50 data points gave a sample mean of 48.778 and a standard deviation of 11.444. Each bin edge's CDF comes from =NORMDIST(x, mean, SD, TRUE), fed the sample's mean and standard deviation; subtract successive values to get each bin's area, then multiply each bin's percentage by the sample size of 50 for the expected counts. Summing (expected - observed)^2 / expected across the bins gives the statistic — here, X2 = 16.7333.",
+            "Degrees of freedom equal the bin count minus 1 minus the number of parameters you calculated: here 14 - 1 - 2 = 11, since a mean and a standard deviation were computed. Excel's =chidist(x, df) supplies the p-Value, which came out at 0.116. Because that figure tops 0.05, the null hypothesis — the data are normal — is accepted.",
+            "With normality established, probability questions go to the =NORMDIST function, fed x, the mean, the standard deviation, and a cumulative flag. On the box-weight data, cumulative FALSE gave a 3.47 percent chance that any single box weighs exactly 50 pounds; cumulative TRUE gave 54.25 percent of boxes under 50 pounds, hence 45.75 percent above it. The inverse formula =NORMINV(probability, mean, standard_dev) put the lightest 20 percent of boxes at roughly 39 pounds or under — equivalently, the top 80 percent weigh 39 pounds or more."
+          ]
+        }
+      ],
+      "keyTerms": [
+        { "term": "Descriptive statistics", "definition": "Numbers that describe a set of data itself, such as means or percentages, without drawing broader conclusions." },
+        { "term": "Inferential statistics", "definition": "Calculations that use sample data to reach conclusions about a wider population." },
+        { "term": "Probability", "definition": "The likelihood of an event, computed as the number of events defined as the outcome divided by the total number of events, ranging from 0 to 1." },
+        { "term": "Histogram", "definition": "A bar chart in which each bin represents a data range, showing the spread, center, range, and concentration of data." },
+        { "term": "Bimodal distribution", "definition": "A histogram shape with two concentrations or humps, often indicating two processes were measured as one." },
+        { "term": "Normal (Gaussian) distribution", "definition": "The symmetrical bell-shaped distribution for continuous data in which 68.26, 95.46, and 99.73 percent of data fall within one, two, and three standard deviations of the mean." },
+        { "term": "Cumulative Distribution Function (CDF)", "definition": "The area accumulated beneath a probability curve up to a specified point, which supplies the probability falling inside each histogram bin." },
+        { "term": "Degrees of freedom", "definition": "For a Chi-Squared Goodness-of-Fit test: the number of bins, minus one, minus the count of calculated parameters." }
+      ],
+      "quiz": [
+        {
+          "q": "A bag contains 20 marbles: 3 red, 5 black, 8 blue, and 4 green. If you draw one marble, how likely is it to come up blue or black?",
+          "choices": ["0.40", "0.65", "0.13", "0.20"],
+          "answer": 1,
+          "explain": "Blue plus black is 8 + 5 = 13 marbles out of 20, so P = 13/20 = 0.65."
+        },
+        {
+          "q": "In a flawless normal distribution, what share of the data lies inside two standard deviations on either side of the mean?",
+          "choices": ["68.26 percent", "95.46 percent", "99.73 percent", "50 percent"],
+          "answer": 1,
+          "explain": "The chapter states 68.26 percent within one standard deviation, 95.46 percent within two, and 99.73 percent within three."
+        },
+        {
+          "q": "A Chi-Squared Goodness-of-Fit test on 50 box weights uses 14 bins and 2 calculated parameters; it yields X2 = 16.7333 with a p-Value of 0.116. What conclusion follows at alpha = 0.05?",
+          "choices": ["The null hypothesis is rejected; normality does not hold", "Accept the null hypothesis; the data are normal", "The test is invalid because the sample is too small", "The data are bimodal"],
+          "answer": 1,
+          "explain": "Degrees of freedom are 14 - 1 - 2 = 11, and the p-Value of 0.116 tops 0.05, so the null — that these weights follow a normal distribution — is accepted."
+        },
+        {
+          "q": "Using the box-weight data (mean 48.778, standard deviation 11.444), NORMDIST with cumulative TRUE shows a 54.25 percent chance a box weighs less than 50 pounds. What does that imply about boxes over 50 pounds?",
+          "choices": ["A 45.75 percent chance, relevant for staffing and special-handling decisions", "A 54.25 percent chance", "A 3.47 percent chance", "The probability cannot be determined from cumulative data"],
+          "answer": 0,
+          "explain": "Subtracting 54.25 percent from 100 percent leaves 45.75 percent, which the chapter notes matters for job requirements and process planning around heavy boxes."
+        }
+      ],
+      "takeaways": [
+        "Descriptive statistics describe the data at hand; inferential statistics use sample data to draw conclusions about a population.",
+        "Basic probability equals the number of outcome events divided by total events, ranging from 0 (impossible) to 1 (certain).",
+        "Histogram shapes reveal data character: bell-shaped suggests normal, two humps suggest bimodal, one-sided clusters suggest skew.",
+        "A perfect normal curve holds 68.26, 95.46, and 99.73 percent of data within one, two, and three standard deviations of the mean.",
+        "Check normality with a Chi-Squared Goodness-of-Fit test; a p-Value above 0.05 means the null hypothesis is accepted."
+      ]
+    },
+    {
+      "id": "ch20",
+      "title": "Correlation and Regression",
+      "bookPage": 289,
+      "summary": "This chapter shows how to quantify the relationship between two variables using the correlation coefficient (r) and how to build linear regression models with the Analysis ToolPak. It explains the coefficient of determination (r-squared) and demonstrates using a regression equation to solve for optimal input values, while repeatedly warning that correlation never proves causation.",
+      "sections": [
+        {
+          "heading": "Correlation and the Coefficient",
+          "paras": [
+            "Correlation describes the linear association between two variables: positive correlation means one variable increases as the other increases, and negative correlation means one decreases as the other increases. Scatter diagrams can approximate correlation visually, as with time versus temperature examples showing strong positive, strong negative, weak, and no correlation, but images are not always accurate, especially with weak correlation or small samples.",
+            "The correlation coefficient — the R value — ranges from -1 to 1. At 1, every point sits on a rising trend line; at -1, on a falling one; at 0, there is plainly no relationship. One standard calculation is Pearson's formula r = [n(sum xy) - (sum x)(sum y)] / sqrt([n(sum x^2) - (sum x)^2][n(sum y^2) - (sum y)^2]), and a mathematically equivalent version computes R = ssxy / sqrt(ssxx * ssyy) from the squared-deviation sums. Day-to-day work favors Excel's =CORREL function: applied to time versus Temperature A it gave r = 0.981167422, matching the strong positive correlation visible in the scatter diagram, and to time versus Temperature C it gave 0.107, consistent with the absence of any visible relationship. As a working rule, some degree of correlation is taken to exist when R reaches 0.4 or higher, or drops to -0.4 or lower."
+          ]
+        },
+        {
+          "heading": "Linear Regression and r-Squared",
+          "paras": [
+            "Once linear correlation is confirmed, regression extends it by fitting a linear model that predicts one variable using the other. The coefficient of determination, r^2, is simply r multiplied by itself; with the temperature D example's r = 0.860624, that gives r^2 = 0.74 — roughly 74 percent of the temperature variation ties to the time change, with 26 percent left unexplained. Where r expresses how plausibly two values connect, r^2 states what fraction of the dependent variable's movement tracks the independent variable's.",
+            "Running the ToolPak regression on time versus Temperature A gave Multiple R matching the earlier correlation and r^2 = 0.96, so the fitted equation is very reliable. Displaying the trendline equation gave y = 3.3497x + 27.561, which predicts a temperature of 44.30 at 5 minutes and 111.30 at 25 minutes. Repeating the analysis with Temperature C produced an r^2 near 0.01, so its equation is useless for prediction: at time 3 it predicted just over 40 while the actual temperature was 75, and the data stayed skewed away from the line throughout."
+          ]
+        },
+        {
+          "heading": "Where Six Sigma Puts Correlation and Regression to Work",
+          "paras": [
+            "The measure, analyze, and improve stages of DMAIC are where correlation and regression most often appear. In Analyze they help confirm relationships among inputs and bolster root cause analysis; a strong regression cannot establish causation, but it lends support to a causal hypothesis the team already formed with tools such as brainstorming and fishbone diagrams, and that hypothesis can then be tested by actually adjusting the input and running hypothesis tests. Both techniques demand continuous or ratio data — each variable must be quantitative — and regression further requires data expressible as y = f(x): distance against time, hardness against temperature and alloy, feels-like temperature, or BMI against height and weight.",
+            "Regression's most important DMAIC role may be finding optimum input values to give control a goal. If a mixing process yields optimal product between 40 and 50 degrees, the team solves the fitted equation for both bounds: 40 = 3.3497x + 27.561 gives x = 3.71, and 50 = 3.3497x + 27.561 gives x = 6.69. The team concludes mixing must occur when the machine has run between 3.71 and 6.69 minutes, and changes the process to start mixing after a 4-minute warm-up."
+          ]
+        }
+      ],
+      "keyTerms": [
+        { "term": "Correlation coefficient (r)", "definition": "A figure between -1 and 1 that gauges how strong and in what direction the linear tie between two variables runs." },
+        { "term": "Pearson's correlation coefficient", "definition": "A common formula for r computed from the sums of x, y, xy, x-squared, and y-squared over paired data." },
+        { "term": "Coefficient of determination (r-squared)", "definition": "The square of r; the proportion of variation in the dependent variable related to changes in the independent variable." },
+        { "term": "Regression analysis", "definition": "A technique that fits a best-fit line and equation to correlated data so the dependent variable can be predicted from the independent variable." },
+        { "term": "Dependent variable (y)", "definition": "The output variable whose fluctuation the model explains as a function of the independent variable x." },
+        { "term": "CORREL", "definition": "Excel's function for computing the correlation coefficient between two data arrays." }
+      ],
+      "quiz": [
+        {
+          "q": "A regression of temperature on time yields r = 0.860624. What does r-squared of 0.74 mean?",
+          "choices": ["74 percent of data points lie on the trend line", "Roughly 74 percent of the temperature variation ties to the time change", "The correlation is 74 percent likely to be causal", "The model predicts correctly 74 percent of the time"],
+          "answer": 1,
+          "explain": "R-squared literally squares r and tells how much fluctuation in the dependent variable is related to changes in the independent variable."
+        },
+        {
+          "q": "CORREL returns -0.85 for two process variables. What does this indicate?",
+          "choices": ["No relationship exists", "A strong negative correlation: as one variable climbs, the other drops", "A weak positive correlation, since the value is below 0.4 in magnitude", "The data are non-normal"],
+          "answer": 1,
+          "explain": "Values approaching -1 indicate a strong negative correlation where one variable decreases as the other increases."
+        },
+        {
+          "q": "Using y = 3.3497x + 27.561, a team wants mixing to run between 40 and 50 degrees. What machine-run time range do they solve for?",
+          "choices": ["Between 3.71 and 6.69 minutes", "Between 5 and 25 minutes", "Between 40 and 50 minutes", "Between 0.12 and 0.15 minutes"],
+          "answer": 0,
+          "explain": "Solving 40 = 3.3497x + 27.561 gives x = 3.71 and solving at y = 50 gives x = 6.69, so the team starts mixing after a 4-minute warm-up."
+        },
+        {
+          "q": "A team finds strong regression between an input and an output and proposes deleting the input to improve the output. What caution applies?",
+          "choices": ["Regression requires a sample size of at least 30", "Correlation and regression, however strong, establish no causal link, so deleting the input might leave the output unchanged", "The r-squared value must exceed 0.9 before any action", "Regression only works with attribute data"],
+          "answer": 1,
+          "explain": "Opening the chapter is a warning about precisely this trap: treating correlation as causation invites bad decisions whenever the variables were merely moving together."
+        }
+      ],
+      "takeaways": [
+        "The correlation coefficient r ranges from -1 to 1, with values near the extremes indicating strong relationships and 0 indicating none.",
+        "As a working rule, some degree of correlation counts as present when r hits 0.4 or higher, or falls to -0.4 or lower.",
+        "R-squared tells what share of the dependent variable's variation is explained by the independent variable, and how much to trust the fitted equation for predictions.",
+        "Correlation and regression require continuous or ratio data writable as y = f(x), and they never by themselves prove causation.",
+        "Solving a regression equation for target output values converts statistical models into concrete input settings for the Control phase."
+      ]
+    }
+  ]
+}

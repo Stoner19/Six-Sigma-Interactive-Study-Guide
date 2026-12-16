@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Six Sigma Interactive Study Guide</title>
+<style>
+  :root {
+    --bg: #f5f7fb;
+    --panel: #ffffff;
+    --ink: #1c2333;
+    --ink-soft: #5a6478;
+    --line: #e3e8f0;
+    --accent: #4f46e5;
+    --accent-soft: #eef2ff;
+    --accent-ink: #3730a3;
+    --good: #059669;
+    --good-soft: #ecfdf5;
+    --bad: #dc2626;
+    --bad-soft: #fef2f2;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(28,35,51,.08), 0 8px 24px rgba(28,35,51,.06);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg); color: var(--ink); font-size: 15.5px; line-height: 1.55;
+  }
+  .app { display: flex; height: 100vh; overflow: hidden; }
+
+  /* ---------- Sidebar ---------- */
+  .sidebar {
+    width: 300px; min-width: 300px; background: var(--panel); border-right: 1px solid var(--line);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .brand { padding: 18px 20px 14px; border-bottom: 1px solid var(--line); }
+  .brand h1 { margin: 0; font-size: 17px; letter-spacing: -0.2px; }
+  .brand .sigma { color: var(--accent); font-weight: 800; }
+  .brand p { margin: 3px 0 0; font-size: 12px; color: var(--ink-soft); }
+  .overall { padding: 12px 20px; border-bottom: 1px solid var(--line); }
+  .overall-bar { height: 7px; background: var(--accent-soft); border-radius: 99px; overflow: hidden; margin-top: 7px; }
+  .overall-bar > div { height: 100%; background: var(--accent); border-radius: 99px; transition: width .4s; }
+  .overall small { color: var(--ink-soft); font-size: 12px; }
+  .nav { flex: 1; overflow-y: auto; padding: 10px 10px 20px; }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px; padding: 9px 12px; margin: 1px 0;
+    border-radius: 8px; cursor: pointer; color: var(--ink); font-weight: 600; font-size: 14px;
+  }
+  .nav-item:hover { background: var(--accent-soft); }
+  .nav-item.active { background: var(--accent-soft); color: var(--accent-ink); }
+  .nav-item .ico { width: 20px; text-align: center; }
+  .nav-unit {
+    display: flex; align-items: center; gap: 10px; padding: 9px 12px; margin: 2px 0 0;
+    border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13.5px;
+  }
+  .nav-unit:hover { background: var(--accent-soft); }
+  .nav-unit .num {
+    width: 24px; height: 24px; min-width: 24px; border-radius: 50%; background: var(--accent-soft);
+    color: var(--accent-ink); display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
+  }
+  .nav-unit .num.done { background: var(--good); color: #fff; }
+  .nav-unit .arrow { margin-left: auto; color: var(--ink-soft); font-size: 11px; transition: transform .2s; }
+  .nav-unit.open .arrow { transform: rotate(90deg); }
+  .nav-chs { display: none; padding: 2px 0 4px 22px; }
+  .nav-unit.open + .nav-chs { display: block; }
+  .nav-ch {
+    display: flex; align-items: center; gap: 8px; padding: 6px 10px; margin: 1px 0;
+    border-radius: 7px; cursor: pointer; font-size: 13px; color: var(--ink-soft); font-weight: 500;
+  }
+  .nav-ch:hover { background: var(--accent-soft); color: var(--ink); }
+  .nav-ch.active { background: var(--accent-soft); color: var(--accent-ink); font-weight: 700; }
+  .nav-ch .dot { width: 8px; height: 8px; min-width: 8px; border-radius: 50%; background: var(--line); }
+  .nav-ch .dot.read { background: var(--good); }
+  .nav-ch .dot.passed { background: var(--accent); }
+
+  /* ---------- Main ---------- */
+  .main { flex: 1; overflow-y: auto; scroll-behavior: smooth; }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 34px 40px 90px; }
+  .crumb { font-size: 12.5px; color: var(--ink-soft); margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: .6px; }
+  h2.title { font-size: 27px; margin: 0 0 6px; letter-spacing: -0.4px; line-height: 1.2; }
+  .meta { color: var(--ink-soft); font-size: 13px; margin-bottom: 22px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 24px; margin-bottom: 18px; }
+  .card h3 { margin: 0 0 10px; font-size: 16.5px; }
+  .card h3 .stepnum { color: var(--accent); margin-right: 6px; }
+  .summary { font-size: 16px; color: var(--ink); background: var(--accent-soft); border: 1px solid #dfe4ff; padding: 14px 18px; border-radius: var(--radius); margin-bottom: 20px; }
+  p { margin: 0 0 12px; }
+  .takeaways { list-style: none; padding: 0; margin: 0; }
+  .takeaways li { padding: 7px 0 7px 26px; position: relative; }
+  .takeaways li::before { content: "✓"; position: absolute; left: 2px; color: var(--good); font-weight: 800; }
+  .terms { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .term { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; background: #fbfcfe; }
+  .term b { color: var(--accent-ink); }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--ink); padding: 10px 18px; border-radius: 10px;
+    font-size: 14.5px; font-weight: 600; cursor: pointer; transition: all .15s; font-family: inherit;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { background: #4338ca; color: #fff; }
+  .btn.ghost { background: transparent; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn.small { padding: 6px 13px; font-size: 13px; border-radius: 8px; }
+
+  /* ---------- Dashboard ---------- */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 22px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; }
+  .stat .v { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; }
+  .stat .l { font-size: 12.5px; color: var(--ink-soft); font-weight: 600; }
+  .unit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .unit-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; cursor: pointer; transition: all .15s; }
+  .unit-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .unit-card .u { font-size: 11.5px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: .7px; }
+  .unit-card .t { font-weight: 700; margin: 4px 0 10px; font-size: 15px; line-height: 1.3; }
+  .pbar { height: 6px; background: var(--accent-soft); border-radius: 99px; overflow: hidden; }
+  .pbar > div { height: 100%; background: var(--accent); border-radius: 99px; transition: width .4s; }
+  .unit-card small { color: var(--ink-soft); display: block; margin-top: 7px; font-size: 12px; }
+  .banner { background: linear-gradient(120deg, #4f46e5, #7c3aed); color: #fff; border-radius: var(--radius); padding: 22px 26px; margin-bottom: 22px; box-shadow: var(--shadow); }
+  .banner h3 { margin: 0 0 4px; font-size: 19px; }
+  .banner p { margin: 0; opacity: .9; }
+
+  /* ---------- Quiz ---------- */
+  .qprog { display: flex; gap: 6px; margin-bottom: 20px; }
+  .qprog span { height: 6px; flex: 1; background: var(--line); border-radius: 99px; }
+  .qprog span.on { background: var(--accent); }
+  .qprog span.ok { background: var(--good); }
+  .qprog span.no { background: var(--bad); }
+  .qq { font-size: 18px; font-weight: 700; margin: 4px 0 18px; line-height: 1.4; }
+  .choice {
+    display: flex; gap: 12px; align-items: flex-start; border: 1.5px solid var(--line); border-radius: 10px;
+    padding: 13px 16px; margin-bottom: 9px; cursor: pointer; transition: all .12s; background: var(--panel);
+  }
+  .choice:hover { border-color: var(--accent); }
+  .choice .letter {
+    width: 26px; height: 26px; min-width: 26px; border-radius: 50%; border: 1.5px solid var(--line);
+    display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--ink-soft);
+  }
+  .choice.sel { border-color: var(--accent); background: var(--accent-soft); }
+  .choice.sel .letter { border-color: var(--accent); background: var(--accent); color: #fff; }
+  .choice.right { border-color: var(--good); background: var(--good-soft); }
+  .choice.right .letter { border-color: var(--good); background: var(--good); color: #fff; }
+  .choice.wrong { border-color: var(--bad); background: var(--bad-soft); }
+  .choice.wrong .letter { border-color: var(--bad); background: var(--bad); color: #fff; }
+  .choice.reveal { cursor: default; }
+  .explain { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: 12px 16px; border-radius: 0 10px 10px 0; margin: 14px 0 4px; font-size: 14.5px; }
+  .explain.good { border-color: var(--good); background: var(--good-soft); }
+  .explain.bad { border-color: var(--bad); background: var(--bad-soft); }
+  .scorebox { text-align: center; padding: 30px 20px; }
+  .scorebox .big { font-size: 46px; font-weight: 800; letter-spacing: -1px; }
+  .scorebox .big.good { color: var(--good); }
+  .scorebox .big.mid { color: var(--warn); }
+  .scorebox .big.bad { color: var(--bad); }
+
+  /* ---------- Flashcards ---------- */
+  .fc-stage { max-width: 620px; margin: 0 auto; text-align: center; }
+  .fc-card {
+    height: 300px; perspective: 1200px; cursor: pointer; margin-bottom: 18px;
+  }
+  .fc-inner { position: relative; width: 100%; height: 100%; transition: transform .5s; transform-style: preserve-3d; }
+  .fc-card.flipped .fc-inner { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute; inset: 0; backface-visibility: hidden; border-radius: 16px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 30px; box-shadow: var(--shadow); border: 1px solid var(--line);
+  }
+  .fc-face.front { background: var(--panel); }
+  .fc-face.back { background: var(--accent-soft); border-color: #dfe4ff; transform: rotateY(180deg); }
+  .fc-face .hint { position: absolute; top: 16px; font-size: 11.5px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .8px; font-weight: 700; }
+  .fc-face .word { font-size: 24px; font-weight: 800; }
+  .fc-face .def { font-size: 16.5px; line-height: 1.5; }
+  .fc-controls { display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; }
+  .fc-count { color: var(--ink-soft); font-size: 13.5px; min-width: 80px; }
+  .fc-scope { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 22px; }
+  .chip { border: 1.5px solid var(--line); background: var(--panel); border-radius: 99px; padding: 6px 14px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; color: var(--ink-soft); }
+  .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* ---------- Matching ---------- */
+  .match-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+  .match-item {
+    border: 1.5px solid var(--line); border-radius: 10px; padding: 11px 14px; cursor: pointer;
+    background: var(--panel); transition: all .12s; font-size: 14px;
+  }
+  .match-item:hover { border-color: var(--accent); }
+  .match-item.sel { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+  .match-item.paired { border-color: var(--good); background: var(--good-soft); cursor: default; }
+  .match-item.err { border-color: var(--bad); background: var(--bad-soft); }
+  .match-item small { display: block; color: var(--ink-soft); font-size: 12px; margin-top: 2px; }
+  .order-tray { display: flex; flex-wrap: wrap; gap: 8px; min-height: 46px; border: 2px dashed var(--line); border-radius: 10px; padding: 8px; margin: 12px 0; }
+  .order-chip { border: 1.5px solid var(--accent); background: var(--accent-soft); color: var(--accent-ink); border-radius: 8px; padding: 8px 14px; font-weight: 700; cursor: pointer; font-family: inherit; font-size: 14px; }
+  .order-bank { display: flex; flex-wrap: wrap; gap: 8px; }
+  .feedback { margin-top: 12px; font-weight: 700; }
+  .feedback.good { color: var(--good); }
+  .feedback.bad { color: var(--bad); }
+
+  /* ---------- Tools ---------- */
+  .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .4px; }
+  .field input, .field select {
+    width: 100%; padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 9px;
+    font-size: 15px; font-family: inherit; background: #fff; color: var(--ink);
+  }
+  .field input:focus, .field select:focus { outline: none; border-color: var(--accent); }
+  .result-row { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 14.5px; }
+  .result-row:last-child { border-bottom: none; }
+  .result-row b { font-size: 17px; color: var(--accent-ink); }
+  .result-row b.big { font-size: 22px; }
+  .note { font-size: 12.5px; color: var(--ink-soft); margin-top: 10px; line-height: 1.45; }
+  .table-wrap { overflow-x: auto; }
+  table.simple { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.simple th, table.simple td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  table.simple th { font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: var(--ink-soft); }
+  table.simple tr.hl td { background: var(--accent-soft); font-weight: 700; }
+
+  .empty { text-align: center; color: var(--ink-soft); padding: 40px 20px; }
+  .muted { color: var(--ink-soft); }
+  .pill { display: inline-block; background: var(--accent-soft); color: var(--accent-ink); font-size: 11.5px; font-weight: 700; border-radius: 99px; padding: 3px 10px; margin-left: 8px; vertical-align: middle; }
+
+  /* ---------- Belt tracks ---------- */
+  .belt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 8px; }
+  .belt-card {
+    background: var(--panel); border: 1.5px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 18px; cursor: pointer; transition: all .15s; position: relative;
+  }
+  .belt-card:hover { border-color: var(--belt); transform: translateY(-2px); }
+  .belt-card.on { border-color: var(--belt); background: var(--belt-soft); }
+  .belt-head { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+  .belt-dot { width: 12px; height: 12px; min-width: 12px; border-radius: 50%; display: inline-block; }
+  .belt-tag { font-size: 12px; font-weight: 700; color: var(--belt-ink); margin: 6px 0 8px; text-transform: uppercase; letter-spacing: .5px; }
+  .belt-card p { font-size: 13.5px; color: var(--ink-soft); margin: 0 0 12px; min-height: 60px; }
+  .belt-pill {
+    display: inline-block; font-size: 12px; font-weight: 700; border-radius: 99px;
+    padding: 4px 12px; margin-left: 10px; vertical-align: middle; white-space: nowrap;
+  }
+  .nav-belt {
+    display: flex; align-items: center; gap: 8px; margin: 10px 10px 0; padding: 8px 12px;
+    border-radius: 8px; font-size: 13px;
+  }
+  .nav-belt .belt-switch { margin-left: auto; font-size: 12px; color: inherit; opacity: .75; text-decoration: underline; cursor: pointer; }
+  .nav-beyond { margin: 14px 12px 4px; font-size: 11.5px; font-weight: 700; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .6px; border-top: 1px solid var(--line); padding-top: 12px; }
+  .nav-unit.beyond { opacity: .75; }
+  .side-foot {
+    padding: 10px 16px 14px; border-top: 1px solid var(--line); font-size: 11px;
+    color: var(--ink-soft); line-height: 1.5; background: #fafbfe;
+  }
+  .side-foot a { color: var(--accent-ink); }
+
+  /* ---------- Mobile menu toggle ---------- */
+  .menu-btn {
+    display: none; position: fixed; top: 10px; left: 10px; z-index: 60;
+    align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+    font-size: 14px; font-weight: 700; box-shadow: var(--shadow); cursor: pointer;
+    font-family: inherit;
+  }
+  @media (max-width: 860px) {
+    .app { flex-direction: column; }
+    .sidebar { width: 100%; min-width: 0; max-height: 45vh; border-right: none; border-bottom: 1px solid var(--line); }
+    .wrap { padding: 22px 18px 70px; }
+    .match-cols { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 767px) {
+    .menu-btn { display: inline-flex; }
+    .sidebar {
+      display: none; position: fixed; top: 0; left: 0; bottom: 0; width: 86%;
+      max-width: 320px; max-height: 100vh; z-index: 50; overflow-y: auto;
+      box-shadow: 0 0 40px rgba(28,35,51,.25);
+    }
+    .sidebar.open { display: flex; }
+    .wrap { padding-top: 56px; }
+  }
+</style>
+</head>
+<body>
+<button class="menu-btn" id="menuBtn" aria-label="Toggle navigation menu">☰ Menu</button>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <h1><span class="sigma">6σ</span> Six Sigma Study Guide</h1>
+      <p>Based on "Six Sigma: A Complete Step-by-Step Guide" (CSSC)</p>
+    </div>
+    <div class="overall">
+      <small id="overallLabel">Overall progress</small>
+      <div class="overall-bar"><div id="overallBar" style="width:0%"></div></div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">Free educational study aid, originally built as personal study notes and shared so others can learn. No certification, no affiliation, no warranty. <a href="#/about">Full disclaimer &amp; how it was made</a></div>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+
+<script>
+"use strict";
+const DATA = __DATA__;
+
+const UNITS = DATA.units;
+const ALL_CH = [];
+UNITS.forEach(u => u.chapters.forEach(c => ALL_CH.push({ ...c, unit: u.unit, unitTitle: u.unitTitle })));
+const CH_BY_ID = Object.fromEntries(ALL_CH.map(c => [c.id, c]));
+
+/* ---------------- persistence ---------------- */
+const SKEY = "sigmasix-progress-v1";
+let state = load();
+function load() {
+  try { return { ...defaults(), ...(JSON.parse(localStorage.getItem(SKEY)) || {}) }; }
+  catch (e) { return defaults(); }
+}
+function defaults() { return { read: {}, scores: {}, belt: null }; }
+function save() { localStorage.setItem(SKEY, JSON.stringify(state)); }
+
+function chRead(id) { return !!state.read[id]; }
+function chPassed(id) { return (state.scores[id] || 0) >= 3; }  // >= 3 of 4
+function chComplete(id) { return chRead(id) || chPassed(id); }
+function unitProgress(u) {
+  const done = u.chapters.filter(c => chComplete(c.id)).length;
+  return { done, total: u.chapters.length };
+}
+function overallProgress() {
+  const done = ALL_CH.filter(c => chComplete(c.id)).length;
+  return { done, total: ALL_CH.length };
+}
+function avgScore() {
+  const s = Object.values(state.scores);
+  if (!s.length) return null;
+  return s.reduce((a, b) => a + b, 0) / s.length;
+}
+
+/* ---------------- belt tracks ----------------
+   Suggested learning paths modeled on the classic belt levels.
+   Each belt lists its core chapters; industry-application chapters
+   (Units 9-11) are electives for every belt below Black. */
+const BELTS = [
+  {
+    id: "white", name: "White Belt", color: "#64748b", soft: "#f1f5f9", ink: "#334155",
+    tagline: "Foundations",
+    desc: "What Six Sigma is, where it came from, and the core concepts. A first look at processes, variation, and the problem-solving mindset.",
+    chapters: chIds(1, 7),
+  },
+  {
+    id: "yellow", name: "Yellow Belt", color: "#d97706", soft: "#fffbeb", ink: "#92400e",
+    tagline: "Team member level",
+    desc: "Processes, quality, and projects plus the full DMAIC method and its tools. For people who participate in improvement projects.",
+    chapters: [...chIds(1, 17), ...chIds(32, 34)],
+  },
+  {
+    id: "green", name: "Green Belt", color: "#059669", soft: "#ecfdf5", ink: "#065f46",
+    tagline: "Project leader level",
+    desc: "Everything in Yellow plus the statistics a project leader needs: graphical analysis, distributions, hypothesis testing, sample size, and Minitab basics.",
+    chapters: [...chIds(1, 27), ...chIds(32, 34)],
+  },
+  {
+    id: "black", name: "Black Belt", color: "#111827", soft: "#e5e7eb", ink: "#111827",
+    tagline: "Expert level",
+    desc: "The complete handbook: advanced Minitab, ANOVA, and Design of Experiments, plus the industry-application chapters. For those leading complex or enterprise-wide programs.",
+    chapters: ALL_CH.map(c => c.id),
+  },
+];
+function chIds(a, b) {
+  const out = [];
+  for (let i = a; i <= b; i++) out.push("ch" + String(i).padStart(2, "0"));
+  return out;
+}
+function beltById(id) { return BELTS.find(b => b.id === id) || null; }
+// The most advanced belt whose core path includes this chapter
+function beltOfChapter(chId) {
+  const n = parseInt(chId.slice(2), 10);
+  if (n <= 7) return "white";
+  if ((n <= 17) || (n >= 32 && n <= 34)) return "yellow";
+  if (n <= 27) return "green";
+  return "black";
+}
+function inBelt(beltId, chId) {
+  const b = beltById(beltId);
+  if (!b) return true;
+  if (b.chapters.includes(chId)) return true;
+  // Units 9-11 are electives for the Yellow and Green tracks only
+  const n = parseInt(chId.slice(2), 10);
+  return (b.id === "yellow" || b.id === "green") && n >= 35 && n <= 53;
+}
+function beltProgress(beltId) {
+  const b = beltById(beltId);
+  const core = b.chapters.filter(id => chComplete(id)).length;
+  return { done: core, total: b.chapters.length };
+}
+function beltNextChapter(beltId) {
+  const b = beltById(beltId);
+  const inPath = ALL_CH.filter(c => inBelt(beltId, c.id));
+  const ordered = [...b.chapters.map(id => CH_BY_ID[id]).filter(Boolean), ...inPath.filter(c => !b.chapters.includes(c.id))];
+  return ordered.find(c => !chComplete(c.id)) || ordered[0];
+}
+
+/* ---------------- helpers ---------------- */
+const $ = sel => document.querySelector(sel);
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function go(hash) { location.hash = hash; }
+
+/* ---------------- router ---------------- */
+const routes = {
+  "#/dashboard": renderDashboard,
+  "#/flashcards": renderFlashcards,
+  "#/match": renderMatch,
+  "#/tools": renderTools,
+  "#/about": renderAbout,
+};
+function route() {
+  const h = location.hash || "#/dashboard";
+  if (routes[h]) { routes[h](); }
+  else {
+    const m = h.match(/^#\/ch\/(ch\d+)$/);
+    const q = h.match(/^#\/quiz\/(ch\d+)$/);
+    if (m && CH_BY_ID[m[1]]) renderLesson(CH_BY_ID[m[1]]);
+    else if (q && CH_BY_ID[q[1]]) renderQuiz(CH_BY_ID[q[1]]);
+    else renderDashboard();
+  }
+  renderNav();
+  closeSidebarIfMobile();
+  $(".main").scrollTop = 0;
+}
+window.addEventListener("hashchange", route);
+
+/* ---------------- sidebar nav ---------------- */
+let openUnits = new Set();
+function unitInPath(u, beltId) {
+  return u.chapters.some(c => beltById(beltId).chapters.includes(c.id));
+}
+function renderNav() {
+  const cur = location.hash;
+  const nav = $("#nav");
+  const belt = beltById(state.belt);
+  const tools = [
+    ["#/dashboard", "▤", "Dashboard"],
+    ["#/flashcards", "⧉", "Flashcards"],
+    ["#/match", "⇄", "Matching Drills"],
+    ["#/tools", "∑", "Interactive Tools"],
+    ["#/about", "ℹ", "About & Disclaimer"],
+  ];
+  let html = tools.map(([h, i, t]) =>
+    `<div class="nav-item ${cur === h ? "active" : ""}" data-h="${h}"><span class="ico">${i}</span>${t}</div>`).join("");
+  if (belt) {
+    html += `<div class="nav-belt" style="background:${belt.soft};color:${belt.ink}">
+      <span class="belt-dot" style="background:${belt.color}"></span>
+      <b>${belt.name} track</b>
+      <a href="#/dashboard" class="belt-switch">change</a>
+    </div>`;
+  }
+  html += `<div style="height:8px"></div>`;
+  const pathUnits = belt ? UNITS.filter(u => unitInPath(u, belt.id)) : UNITS;
+  const beyondUnits = belt ? UNITS.filter(u => !unitInPath(u, belt.id)) : [];
+  html += navUnitsHtml(pathUnits, cur);
+  if (beyondUnits.length) {
+    html += `<div class="nav-beyond">Beyond the ${esc(belt.name)} track <span class="muted">(electives)</span></div>`;
+    html += navUnitsHtml(beyondUnits, cur, true);
+  }
+  nav.innerHTML = html;
+  nav.querySelectorAll("[data-h]").forEach(el => el.onclick = () => go(el.dataset.h));
+  nav.querySelectorAll(".nav-unit").forEach(el =>
+    el.onclick = () => {
+      const u = +el.dataset.u;
+      openUnits.has(u) ? openUnits.delete(u) : openUnits.add(u);
+      renderNav();
+    });
+  const o = overallProgress();
+  $("#overallBar").style.width = (o.done / o.total * 100).toFixed(1) + "%";
+  $("#overallLabel").textContent = `Overall progress: ${o.done} of ${o.total} chapters`;
+}
+function navUnitsHtml(units, cur, beyond) {
+  return units.map(u => {
+    const p = unitProgress(u);
+    const isOpen = openUnits.has(u.unit) ||
+      u.chapters.some(c => cur === `#/ch/${c.id}` || cur === `#/quiz/${c.id}`);
+    if (isOpen) openUnits.add(u.unit);
+    let h = `<div class="nav-unit ${isOpen ? "open" : ""} ${beyond ? "beyond" : ""}" data-u="${u.unit}">
+      <span class="num ${p.done === p.total ? "done" : ""}">${u.unit}</span>
+      <span>${esc(u.unitTitle)}</span><span class="arrow">▶</span></div>`;
+    h += `<div class="nav-chs">` + u.chapters.map(c => {
+      const cls = chPassed(c.id) ? "passed" : chRead(c.id) ? "read" : "";
+      return `<div class="nav-ch ${cur === "#/ch/" + c.id ? "active" : ""}" data-h="#/ch/${c.id}">
+        <span class="dot ${cls}"></span>${esc(c.title)}</div>`;
+    }).join("") + `</div>`;
+    return h;
+  }).join("");
+}
+
+/* ---------------- about / disclaimer ---------------- */
+function renderAbout() {
+  const sections = [
+    ["Educational purpose only", `Six Sigma Study Guide is a free, unofficial study aid. It is provided strictly for
+     educational and informational purposes. Nothing in this module is a product, service, or credential.`],
+    ["Why this module exists", `This module began as a set of personal study notes. While working through the source handbook, its author
+     distilled each chapter into plain summaries, key terms, and self-test questions to make the material stick — and then
+     shaped those notes into the interactive course you are using now, so that anyone can study Six Sigma without friction:
+     no sign-ups, no paywalls, no installs. The goal is simple: make rigorous process-improvement education free, portable,
+     and genuinely engaging, while leaving the authoritative source material to its publishers.`],
+    ["How it was created", `Every lesson is an original paraphrase: the source handbook was read chapter by chapter, distilled into
+     summaries, sections, key terms, and quizzes, and rewritten in entirely new wording. A custom similarity checker
+     (included in this project's repository) scans every sentence against the full source text and blocks any verbatim
+     sequence of six or more words from surviving. Quizzes
+     are validated structurally before every release, and the finished module is tested end-to-end in a real browser.
+     The result ships as a single self-contained file that runs offline in any modern browser, with progress stored
+     privately on the learner's own device.`],
+    ["No certifications or credentials", `Completing this module — including any lesson, quiz, learning track, or the full course — does not
+     grant, certify, or indicate any Six Sigma certification, qualification, belt credential, professional standing,
+     continuing-education credit, or academic credit. The belt tracks in this module (White, Yellow, Green, Black) are
+     suggested study paths only. They are labels for organizing coursework, not credentials, and they do not correspond
+     to any organization's certification program.`],
+    ["Not affiliated with anyone", `This module is an independent work. It is not affiliated with, endorsed by, sponsored by, accredited by,
+     approved by, or connected to any certification issuer, certifying body, professional association, school, college,
+     university, training provider, employer, government agency, or other organization of any kind — including the
+     Council for Six Sigma Certification (CSSC), whose source book is cited for attribution only. Any names of companies,
+     institutions, or organizations that appear in lessons are examples quoted for educational illustration from the
+     source material, and their appearance implies no involvement with, or endorsement of, this module.`],
+    ["Source and attribution", `The lessons are original paraphrases and summaries of the material in **"Six Sigma: A Complete Step-by-Step
+     Guide"** (© The Council for Six Sigma Certification, V2.0, August 2026 edition). For authoritative and complete
+     coverage, consult the source book directly at
+     sixsigmacouncil.org.`],
+    ["No guarantees", `The content is provided **"as is" and "as available," without warranty or guarantee of any kind**, express or
+     implied, including but not limited to accuracy, completeness, reliability, currency, availability, or fitness for a
+     particular purpose. Statistics, formulas, worked examples, and tool outputs may contain errors and should be
+     independently verified before being relied on or applied. Your use of this module is at your own risk.`],
+    ["Not professional advice", `Nothing in this module constitutes professional, legal, financial, engineering, medical, or safety advice.
+     Six Sigma methods can affect real processes, products, and people. Before applying any method, tool, or change to a
+     real process, consult qualified professionals and follow your organization's own review, safety, and compliance procedures.`],
+    ["Limitation of liability", `To the fullest extent permitted by applicable law, the authors and contributors of this module accept no
+     liability for any loss, damage, cost, or consequence — direct or indirect — arising from the use of, or inability to
+     use, this module or any content within it.`],
+  ];
+  $("#main").innerHTML = `<div class="wrap">
+    <div class="crumb">About</div>
+    <h2 class="title">About &amp; Disclaimer</h2>
+    <div class="meta">Please read this page before using the course.</div>
+    ${sections.map(([h, b]) => `<div class="card"><h3>${h}</h3><p>${md(b.replace(/\s*\n\s*/g, " ").trim())}</p></div>`).join("")}
+    <div class="actions">
+      <button class="btn primary" onclick="go('#/dashboard')">Back to dashboard</button>
+    </div></div>`;
+}
+
+/* ---------------- dashboard ---------------- */
+function renderDashboard() {
+  const o = overallProgress();
+  const avg = avgScore();
+  const read = ALL_CH.filter(c => chRead(c.id)).length;
+  const passed = ALL_CH.filter(c => chPassed(c.id)).length;
+  const belt = beltById(state.belt);
+  const allDone = o.done === o.total;
+  let html = `<div class="wrap">`;
+
+  if (allDone) {
+    html += `<div class="banner"><h3>🏆 Course complete!</h3>
+      <p>You have finished all ${o.total} chapters of the Six Sigma study guide. Well done.</p></div>`;
+  } else if (belt) {
+    const bp = beltProgress(belt.id);
+    const next = beltNextChapter(belt.id);
+    const electiveNote = belt.id === "black" ? "" : ` · ${bp.total} core chapters + ${UNITS.slice(8).reduce((a, u) => a + u.chapters.length, 0)} elective industry chapters`;
+    html += `<div class="banner" style="background:linear-gradient(120deg, ${belt.color}, #4f46e5)">
+      <h3>${esc(belt.name)} track <span style="font-size:13px;font-weight:600;opacity:.85">${esc(belt.tagline)}</span></h3>
+      <p>${bp.done} of ${bp.total} core chapters complete${electiveNote}</p>
+      <div class="actions" style="margin-top:14px">
+        <button class="btn small" style="background:#fff;border-color:#fff" onclick="go('#/ch/${next.id}')">${bp.done === 0 ? "Start the track" : "Continue: " + esc(next.title)} →</button>
+      </div></div>`;
+  } else {
+    const next = ALL_CH.find(c => !chComplete(c.id));
+    html += `<div class="banner"><h3>Welcome to Six Sigma Study Guide</h3>
+      <p>A complete course built from the Council for Six Sigma Certification handbook: ${o.total} chapters across ${UNITS.length} units, with quizzes, flashcards, and interactive tools.</p>
+      <div class="actions" style="margin-top:14px">
+        <button class="btn small" style="background:#fff;border-color:#fff" onclick="go('#/ch/${next ? next.id : ""}')">${o.done === 0 ? "Browse the full course" : "Continue: " + esc(next ? next.title : "")} →</button>
+      </div></div>`;
+  }
+  html += `<div class="stats">
+    <div class="stat"><div class="v">${o.done}<span class="muted" style="font-size:16px">/${o.total}</span></div><div class="l">Chapters complete</div></div>
+    <div class="stat"><div class="v">${read}</div><div class="l">Lessons read</div></div>
+    <div class="stat"><div class="v">${passed}</div><div class="l">Quizzes passed</div></div>
+    <div class="stat"><div class="v">${avg === null ? "–" : Math.round(avg / 4 * 100) + "%"}</div><div class="l">Average quiz score</div></div>
+  </div>`;
+
+  // ---- belt track chooser ----
+  html += `<h3 style="margin:6px 0 4px">Learning tracks</h3>
+  <p class="muted" style="margin:0 0 12px">Suggested paths modeled on the classic belt levels. Pick one to focus your course — you can switch or browse everything at any time. Belt tracks are a study aid for this module, not a certification.</p>
+  <div class="belt-grid">`;
+  for (const b of BELTS) {
+    const bp = beltProgress(b.id);
+    const active = state.belt === b.id;
+    html += `<div class="belt-card ${active ? "on" : ""}" style="--belt:${b.color};--belt-soft:${b.soft};--belt-ink:${b.ink}" onclick="pickBelt('${b.id}')">
+      <div class="belt-head"><span class="belt-dot" style="background:${b.color}"></span><b>${esc(b.name)}</b>
+        ${active ? `<span class="pill">Your track</span>` : ""}</div>
+      <div class="belt-tag">${esc(b.tagline)} · ${b.chapters.length} core chapters</div>
+      <p>${esc(b.desc)}</p>
+      <div class="pbar"><div style="width:${bp.done / bp.total * 100}%"></div></div>
+      <small>${bp.done} of ${b.chapters.length} complete</small>
+    </div>`;
+  }
+  html += `</div>`;
+
+  html += `<h3 style="margin:24px 0 12px">Course units</h3><div class="unit-grid">`;
+  for (const u of UNITS) {
+    const p = unitProgress(u);
+    const level = beltOfChapter(u.chapters[0].id);
+    const b = beltById(level);
+    html += `<div class="unit-card" onclick="go('#/ch/${u.chapters[0].id}')">
+      <div class="u">Unit ${u.unit} · <span style="color:${b.color}">${esc(b.name)} level</span></div><div class="t">${esc(u.unitTitle)}</div>
+      <div class="pbar"><div style="width:${p.done / p.total * 100}%"></div></div>
+      <small>${p.done} of ${p.total} chapters · ${p.total} lesson${p.total > 1 ? "s" : ""}</small>
+    </div>`;
+  }
+  html += `</div>
+  <div class="card" style="margin-top:24px">
+    <h3>About this module</h3>
+    <p class="muted">A free, unofficial study companion that summarizes the concepts in "Six Sigma: A Complete Step-by-Step Guide" (CSSC) in original wording. Strictly educational: this module grants no certification, credential, or credit of any kind, and is not affiliated with, endorsed by, or approved by any certification issuer, school, training provider, or other organization. Provided as-is with no guarantees of accuracy or completeness. Belt tracks are suggested study paths, not credentials. For full coverage, consult the source book at sixsigmacouncil.org.</p>
+    <div class="actions">
+      <a href="#/about" style="text-decoration:none"><button class="btn">Read the full disclaimer</button></a>
+      <button class="btn ghost" id="resetBtn">Reset all progress</button>
+    </div>
+  </div></div>`;
+  $("#main").innerHTML = html;
+  $("#resetBtn").onclick = () => {
+    if (confirm("Reset all progress? This cannot be undone.")) {
+      state = defaults(); save(); renderDashboard();
+    }
+  };
+}
+function pickBelt(id) {
+  state.belt = (state.belt === id) ? null : id;
+  save();
+  openUnits = new Set();
+  renderNav();
+  renderDashboard();
+}
+
+/* ---------------- lesson ---------------- */
+function renderLesson(ch) {
+  const n = ALL_CH.indexOf(ch);
+  const prev = ALL_CH[n - 1], next = ALL_CH[n + 1];
+  const cb = beltById(beltOfChapter(ch.id));
+  const inTrack = state.belt ? inBelt(state.belt, ch.id) : true;
+  let html = `<div class="wrap">
+    <div class="crumb">Unit ${ch.unit} · ${esc(ch.unitTitle)} · Chapter ${n + 1} of ${ALL_CH.length}</div>
+    <h2 class="title">${esc(ch.title)} <span class="belt-pill" style="background:${cb.soft};color:${cb.ink};border:1px solid ${cb.color}33">${esc(cb.name)} level</span>${inTrack ? "" : `<span class="belt-pill" style="background:#f5f5f4;color:#78716c;border:1px solid #e7e5e4">outside your track</span>`}</h2>
+    <div class="meta">From "Six Sigma: A Complete Step-by-Step Guide" (CSSC) — original paraphrase, not affiliated with CSSC</div>
+    <div class="summary">${md(ch.summary)}</div>`;
+  for (const s of ch.sections) {
+    html += `<div class="card"><h3>${esc(s.heading)}</h3>${s.paras.map(p => `<p>${md(p)}</p>`).join("")}</div>`;
+  }
+  if (ch.keyTerms && ch.keyTerms.length) {
+    html += `<div class="card"><h3>Key terms</h3><div class="terms">` +
+      ch.keyTerms.map(t => `<div class="term"><b>${esc(t.term)}:</b> ${md(t.definition)}</div>`).join("") +
+      `</div></div>`;
+  }
+  if (ch.takeaways && ch.takeaways.length) {
+    html += `<div class="card"><h3>Takeaways</h3><ul class="takeaways">` +
+      ch.takeaways.map(t => `<li>${md(t)}</li>`).join("") + `</ul></div>`;
+  }
+  const passed = chPassed(ch.id);
+  const best = state.scores[ch.id];
+  html += `<div class="actions">
+    <button class="btn primary" onclick="go('#/quiz/${ch.id}')">${passed ? `Retake quiz ${best !== undefined ? `(best ${best}/4)` : ""}` : "Take the chapter quiz →"}</button>
+    <button class="btn" id="markRead">${chRead(ch.id) ? "✓ Marked as read" : "Mark as read (skip quiz)"}</button>
+  </div>
+  <div class="actions" style="justify-content:space-between">
+    ${prev ? `<button class="btn ghost" onclick="go('#/ch/${prev.id}')">← ${esc(prev.title)}</button>` : `<span></span>`}
+    ${next ? `<button class="btn ghost" onclick="go('#/ch/${next.id}')">${esc(next.title)} →</button>` : `<span></span>`}
+  </div></div>`;
+  $("#main").innerHTML = html;
+  $("#markRead").onclick = () => {
+    state.read[ch.id] = true; save();
+    renderLesson(ch);
+  };
+}
+
+/* ---------------- quiz ---------------- */
+function renderQuiz(ch) {
+  if (!ch.quiz || !ch.quiz.length) { go("#/ch/" + ch.id); return; }
+  // shuffle choices per question, tracking the correct index
+  const questions = ch.quiz.map(q => {
+    const idx = shuffle(q.choices.map((_, i) => i));
+    return {
+      q: q.q, explain: q.explain,
+      choices: idx.map(i => q.choices[i]),
+      answer: idx.indexOf(q.answer),
+    };
+  });
+  let qi = 0, picked = null, revealed = false, correctCount = 0, perQ = [];
+
+  function draw() {
+    const q = questions[qi];
+    let inner;
+    if (qi >= questions.length) {
+      inner = scoreView();
+    } else {
+      const dots = questions.map((_, i) =>
+        `<span class="${i < perQ.length ? (perQ[i] ? "ok" : "no") : i === qi ? "on" : ""}"></span>`).join("");
+      inner = `<div class="qprog">${dots}</div>
+        <div class="crumb">Question ${qi + 1} of ${questions.length}</div>
+        <div class="qq">${md(q.q)}</div>` +
+        q.choices.map((c, i) => {
+          let cls = "choice";
+          if (revealed) {
+            cls += " reveal";
+            if (i === q.answer) cls += " right";
+            else if (i === picked) cls += " wrong";
+          } else if (i === picked) cls += " sel";
+          return `<div class="${cls}" data-i="${i}"><span class="letter">${"ABCD"[i]}</span><span>${md(c)}</span></div>`;
+        }).join("") +
+        (revealed ? `<div class="explain ${picked === q.answer ? "good" : "bad"}"><b>${picked === q.answer ? "Correct." : "Not quite."}</b> ${md(q.explain)}</div>
+          <div class="actions"><button class="btn primary" id="nextQ">${qi + 1 === questions.length ? "See results" : "Next question →"}</button></div>`
+        : `<div class="note" style="margin-top:14px">Select an answer to continue.</div>`);
+    }
+    $("#main").innerHTML = `<div class="wrap">
+      <div class="crumb"><a href="#/ch/${ch.id}" style="color:inherit;text-decoration:none">← Back to lesson</a></div>
+      <h2 class="title" style="font-size:22px">Quiz: ${esc(ch.title)}</h2><div class="meta">Unit ${ch.unit} · pass with 3 of 4 to complete the chapter</div>
+      <div class="card">${inner}</div></div>`;
+    if (qi >= questions.length) { bindScore(); return; }
+    if (!revealed) {
+      $("#main").querySelectorAll(".choice").forEach(el =>
+        el.onclick = () => {
+          if (revealed) return;
+          picked = +el.dataset.i; revealed = true;
+          if (picked === q.answer) correctCount++;
+          perQ.push(picked === q.answer);
+          saveScoreSoFar();
+          draw();
+        });
+    } else {
+      $("#nextQ").onclick = () => { qi++; picked = null; revealed = false; draw(); };
+    }
+  }
+
+  function saveScoreSoFar() {
+    if (perQ.length === questions.length) {
+      state.scores[ch.id] = Math.max(state.scores[ch.id] || 0, correctCount);
+      save();
+    }
+  }
+  function scoreView() {
+    const pct = correctCount / questions.length;
+    const cls = pct >= 0.75 ? "good" : pct >= 0.5 ? "mid" : "bad";
+    const msg = pct === 1 ? "Perfect score!" : pct >= 0.75 ? "Passed — chapter complete." : pct >= 0.5 ? "Close — review the lesson and try again." : "Review the lesson and try again.";
+    return `<div class="scorebox">
+      <div class="big ${cls}">${correctCount}/${questions.length}</div>
+      <p style="font-weight:600">${msg}</p>
+      <p class="muted" style="font-size:13.5px">Best score saved: ${state.scores[ch.id]}/4. ${chPassed(ch.id) ? "This chapter counts as complete." : "You need 3 of 4 for the chapter to count as complete."}</p>
+      <div class="actions" style="justify-content:center">
+        <button class="btn" id="retryQ">Retake quiz</button>
+        <button class="btn primary" id="backLesson">Back to lesson</button>
+        ${ALL_CH[ALL_CH.indexOf(ch) + 1] ? `<button class="btn ghost" id="nextCh">Next chapter →</button>` : ""}
+      </div></div>`;
+  }
+  function bindScore() {
+    $("#retryQ").onclick = () => renderQuiz(ch);
+    $("#backLesson").onclick = () => go("#/ch/" + ch.id);
+    const nx = ALL_CH[ALL_CH.indexOf(ch) + 1];
+    if (nx) $("#nextCh").onclick = () => go("#/ch/" + nx.id);
+  }
+  draw();
+}
+
+/* ---------------- flashcards ---------------- */
+let fcScope = 0, fcDeck = [], fcPos = 0, fcFlipped = false;
+function buildDeck() {
+  let pool;
+  if (typeof fcScope === "string") {
+    const b = beltById(fcScope);
+    pool = ALL_CH.filter(c => inBelt(b.id, c.id));
+  } else {
+    pool = fcScope === 0 ? ALL_CH : ALL_CH.filter(c => c.unit === fcScope);
+  }
+  fcDeck = shuffle(pool.flatMap(c => (c.keyTerms || []).map(t => ({ ...t, from: c.title }))));
+  fcPos = 0; fcFlipped = false;
+}
+function renderFlashcards() {
+  if (!fcDeck.length) buildDeck();
+  const scopes = [0, ...UNITS.map(u => u.unit), ...BELTS.map(b => b.id)];
+  $("#main").innerHTML = `<div class="wrap">
+    <div class="crumb">Practice</div>
+    <h2 class="title">Flashcards</h2>
+    <div class="meta">${fcDeck.length} terms in this deck · click the card to flip</div>
+    <div class="fc-scope">
+      ${scopes.map(s => `<button class="chip ${fcScope === s ? "on" : ""}" data-s="${s}">${
+        typeof s === "string" ? beltById(s).name + " deck" : s === 0 ? "All units" : "Unit " + s}</button>`).join("")}
+      <button class="chip" id="fcShuffle">⇄ Shuffle</button>
+    </div>
+    <div class="fc-stage">
+      <div id="fcCard"></div>
+      <div class="fc-controls">
+        <button class="btn" id="fcPrev">← Prev</button>
+        <span class="fc-count" id="fcCount"></span>
+        <button class="btn primary" id="fcNext">Next →</button>
+      </div>
+    </div></div>`;
+  $("#main").querySelectorAll(".chip[data-s]").forEach(el =>
+    el.onclick = () => {
+      const v = el.dataset.s;
+      fcScope = (v === "0") ? 0 : isNaN(+v) ? v : +v;
+      buildDeck(); renderFlashcards();
+    });
+  $("#fcShuffle").onclick = () => { buildDeck(); renderFlashcards(); };
+  $("#fcPrev").onclick = () => { fcPos = (fcPos - 1 + fcDeck.length) % fcDeck.length; fcFlipped = false; drawCard(); };
+  $("#fcNext").onclick = () => { fcPos = (fcPos + 1) % fcDeck.length; fcFlipped = false; drawCard(); };
+  drawCard();
+}
+function drawCard() {
+  const el = $("#fcCard");
+  if (!fcDeck.length) { el.innerHTML = `<div class="empty">No key terms in this scope.</div>`; $("#fcCount").textContent = ""; return; }
+  const t = fcDeck[fcPos];
+  el.innerHTML = `<div class="fc-card ${fcFlipped ? "flipped" : ""}" id="fcFlip">
+    <div class="fc-inner">
+      <div class="fc-face front"><div class="hint">Term · from ${esc(t.from)}</div><div class="word">${esc(t.term)}</div></div>
+      <div class="fc-face back"><div class="hint">Definition</div><div class="def">${md(t.definition)}</div></div>
+    </div></div>`;
+  $("#fcCount").textContent = `${fcPos + 1} / ${fcDeck.length}`;
+  $("#fcFlip").onclick = () => { fcFlipped = !fcFlipped; $("#fcFlip").classList.toggle("flipped", fcFlipped); };
+}
+
+/* ---------------- matching drills ---------------- */
+const DMAIC = ["Define", "Measure", "Analyze", "Improve", "Control"];
+const DMADV = ["Define", "Measure", "Analyze", "Design", "Verify"];
+const TOOL_PHASES = [
+  ["Project charter & problem statement", "Define"],
+  ["SIPOC diagram", "Define"],
+  ["Voice of the Customer (VoC)", "Define"],
+  ["Data collection plan & baseline metrics", "Measure"],
+  ["Gage repeatability & reproducibility", "Measure"],
+  ["Fishbone (Ishikawa) diagram", "Analyze"],
+  ["5 Whys root cause analysis", "Analyze"],
+  ["Pareto chart of defect causes", "Analyze"],
+  ["Solution selection matrix", "Improve"],
+  ["Design of Experiments (DOE)", "Improve"],
+  ["Poka-yoke (mistake proofing)", "Improve"],
+  ["Control charts & SPC monitoring", "Control"],
+  ["Control plan & response plan", "Control"],
+];
+let ordState = null, matchState = null;
+function renderMatch() {
+  if (!ordState) ordState = newOrderGame();
+  if (!matchState) matchState = newPairGame(TOOL_PHASES, "Match each Six Sigma tool to the DMAIC phase where it is most used.");
+  $("#main").innerHTML = `<div class="wrap">
+    <div class="crumb">Practice</div>
+    <h2 class="title">Matching Drills</h2>
+    <div class="meta">Interactive exercises to lock in the DMAIC structure and its tools.</div>
+    <div id="ordMount"></div>
+    <div id="pairMount"></div>
+    <div class="actions"><button class="btn ghost" id="resetDrills">Shuffle new exercises</button></div>
+  </div>`;
+  drawOrder(); drawPairs();
+  $("#resetDrills").onclick = () => { ordState = newOrderGame(); matchState = newPairGame(TOOL_PHASES, "Match each Six Sigma tool to the DMAIC phase where it is most used."); renderMatch(); };
+}
+function newOrderGame() {
+  return { seqs: shuffle([
+    { name: "DMAIC (improving an existing process)", steps: shuffle(DMAIC.slice()) },
+    { name: "DMADV (designing a new process)", steps: shuffle(DMADV.slice()) },
+  ]) };
+}
+function drawOrder() {
+  const m = $("#ordMount");
+  m.innerHTML = `<div class="card"><h3>1. Put the phases in order</h3>
+    ${ordState.seqs.map((s, si) => `
+      <p style="margin:12px 0 6px"><b>${esc(s.name)}</b> — click the phases in the correct order:</p>
+      <div class="order-tray" id="tray${si}"></div>
+      <div class="order-bank" id="bank${si}"></div>
+      <div class="feedback" id="fb${si}"></div>`).join("")}
+  </div>`;
+  ordState.seqs.forEach((s, si) => {
+    const target = si === 0 ? DMAIC : DMADV;
+    const drawS = () => {
+      const tray = $("#tray" + si), bank = $("#bank" + si), fb = $("#fb" + si);
+      const placed = s.steps.filter(x => x === null);
+      // steps array holds remaining chips; tray holds chosen order
+      if (!s.placed) s.placed = [];
+      tray.innerHTML = s.placed.map((x, i) =>
+        `<button class="order-chip" data-i="${i}" title="Remove">${i + 1}. ${esc(x)} ✕</button>`).join("");
+      bank.innerHTML = s.steps.map((x, i) =>
+        x ? `<button class="order-chip" style="border-color:var(--line);background:var(--panel);color:var(--ink)" data-i="${i}">${esc(x)}</button>` : "").join("");
+      fb.textContent = "";
+      tray.querySelectorAll("button").forEach(b => b.onclick = () => {
+        const i = +b.dataset.i;
+        s.steps.push(s.placed[i]); s.placed.splice(i, 1); drawS();
+      });
+      bank.querySelectorAll("button").forEach(b => b.onclick = () => {
+        const i = +b.dataset.i;
+        s.placed.push(s.steps[i]); s.steps[i] = null; drawS();
+        if (s.placed.length === target.length) {
+          const ok = s.placed.every((x, k) => x === target[k]);
+          fb.textContent = ok ? "✓ Correct order!" : "✗ Not yet — remove chips to rearrange and try again.";
+          fb.className = "feedback " + (ok ? "good" : "bad");
+        }
+      });
+    };
+    drawS();
+  });
+}
+function newPairGame(pairs, title) {
+  return {
+    title, pairs,
+    left: shuffle(pairs.map((p, i) => ({ label: p[0], i }))),
+    right: shuffle(pairs.map((p, i) => ({ label: p[1], i }))),
+    selL: null, selR: null, done: new Set(), tries: 0,
+  };
+}
+function drawPairs() {
+  const m = $("#pairMount"), g = matchState;
+  m.innerHTML = `<div class="card"><h3>2. ${esc(g.title)}</h3>
+    <p class="muted" style="margin-bottom:0">Click an item on the left, then its match on the right. Completed: <b id="pairDone">${g.done.size}</b>/${g.pairs.length}</p>
+    <div class="match-cols">
+      <div>${g.left.map((x, i) => `<div class="match-item ${g.done.has(x.i) ? "paired" : ""} ${g.selL === i ? "sel" : ""}" data-l="${i}">${esc(x.label)}${g.done.has(x.i) ? `<small>→ ${esc(g.pairs[x.i][1])}</small>` : ""}</div>`).join("")}</div>
+      <div>${g.right.map((x, i) => `<div class="match-item ${g.done.has(x.i) ? "paired" : ""} ${g.selR === i ? "sel" : ""}" data-r="${i}">${esc(x.label)}</div>`).join("")}</div>
+    </div>
+    <div class="feedback" id="pairFb"></div></div>`;
+  m.querySelectorAll("[data-l]").forEach(el => el.onclick = () => {
+    const i = +el.dataset.l;
+    if (g.done.has(g.left[i].i)) return;
+    g.selL = g.selL === i ? null : i; g.selR = null; tryPair();
+  });
+  m.querySelectorAll("[data-r]").forEach(el => el.onclick = () => {
+    const i = +el.dataset.r;
+    if (g.done.has(g.right[i].i)) return;
+    g.selR = g.selR === i ? null : i; tryPair();
+  });
+  function tryPair() {
+    const fb = $("#pairFb");
+    if (g.selL !== null && g.selR !== null) {
+      const li = g.left[g.selL].i, ri = g.right[g.selR].i;
+      g.tries++;
+      if (li === ri) {
+        g.done.add(li); g.selL = g.selR = null;
+        fb.textContent = "✓ Matched!"; fb.className = "feedback good";
+        if (g.done.size === g.pairs.length) fb.textContent = `✓ All matched in ${g.tries} attempts. Nice work!`;
+      } else {
+        fb.textContent = "✗ Not a match — try again."; fb.className = "feedback bad";
+        g.selL = g.selR = null;
+      }
+    }
+    drawPairs();
+  }
+}
+
+/* ---------------- interactive tools ---------------- */
+/* Inverse standard normal CDF (Acklam's algorithm) for sigma level calculation */
+function normInv(p) {
+  const a = [-39.6968302866538, 220.946098424521, -275.928510446969, 138.357751867269, -30.6647980661472, 2.50662827745924];
+  const b = [-54.4760987982241, 161.585836858041, -155.698979859887, 66.8013118877197, -13.2806815528857];
+  const c = [-7.78489400243029e-3, -0.322396458041136, -2.40075827716184, -2.54973253934373, 4.37466414146497, 2.93816398269878];
+  const d = [7.78469570904146e-3, 0.32246712907004, 2.445134137143, 3.75440866190742];
+  const pl = 0.02425;
+  let q, r;
+  if (p < pl) {
+    q = Math.sqrt(-2 * Math.log(p));
+    return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) /
+      ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+  }
+  if (p <= 1 - pl) {
+    q = p - 0.5; r = q * q;
+    return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q /
+      (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+  }
+  q = Math.sqrt(-2 * Math.log(1 - p));
+  return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) /
+    ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+}
+// Sigma level (with the Motorola 1.5σ shift) from DPMO
+function dpmoToSigma(dpmo) {
+  if (dpmo <= 0) return Infinity;
+  if (dpmo >= 1e6) return -Infinity;
+  return normInv(1 - dpmo / 1e6) + 1.5;
+}
+const SIGMA_TABLE = [
+  [1, 690000, 691462], [2, 308000, 308538], [3, 66800, 66807],
+  [4, 6200, 6210], [5, 233, 233], [6, 3.4, 3.4],
+];
+
+function renderTools() {
+  $("#main").innerHTML = `<div class="wrap">
+    <div class="crumb">Reference</div>
+    <h2 class="title">Interactive Tools</h2>
+    <div class="meta">Working calculators built on the formulas and examples from the handbook.</div>
+    <div class="tool-grid">
+
+      <div class="card">
+        <h3>Yield, DPMO & Sigma Level</h3>
+        <div class="field"><label>Opportunities (units produced)</label><input type="number" id="t1opp" value="150000" min="0"></div>
+        <div class="field"><label>Defects found</label><input type="number" id="t1def" value="750" min="0"></div>
+        <div id="t1out"></div>
+        <div class="note">Uses the handbook's formula: Yield = (Opportunities − Defects) / Opportunities × 100. Sigma level includes the standard 1.5σ long-term shift, so 3.4 DPMO equals 6σ. Chapter 1 example: 150,000 letters, 750 defects → 99.5% yield, between 4 and 4.1 sigma.</div>
+      </div>
+
+      <div class="card">
+        <h3>DPMO ⇄ Sigma Converter</h3>
+        <div class="field"><label>DPMO (defects per million opportunities)</label><input type="number" id="t2dpmo" value="233" min="0" max="1000000"></div>
+        <div class="field"><label>Sigma level (0.5 – 6.0)</label><input type="number" id="t2sig" value="5" step="0.1" min="0" max="6"></div>
+        <div id="t2out"></div>
+        <div class="note">Enter either value to convert. The 1.5σ shift convention established by Motorola is applied, matching the table in Chapter 1.</div>
+      </div>
+
+      <div class="card">
+        <h3>Sample Size (proportions)</h3>
+        <div class="field"><label>Confidence level</label>
+          <select id="t3conf"><option value="1.645">90%</option><option value="1.96" selected>95%</option><option value="2.576">99%</option></select></div>
+        <div class="field"><label>Margin of error (%)</label><input type="number" id="t3err" value="3" min="0.1" step="0.5"></div>
+        <div class="field"><label>Population size (optional, 0 = unknown)</label><input type="number" id="t3pop" value="0" min="0"></div>
+        <div id="t3out"></div>
+        <div class="note">n = z² · p(1−p) / e² with p = 0.5 (most conservative). With a known population, the finite population correction n′ = n / (1 + (n−1)/N) is applied — see Chapter 23.</div>
+      </div>
+
+      <div class="card">
+        <h3>Cost of Defects</h3>
+        <div class="field"><label>Total units (e.g. orders)</label><input type="number" id="t4vol" value="36800000" min="0"></div>
+        <div class="field"><label>Sigma level of the process (1–6)</label><input type="number" id="t4sig" value="5" step="0.5" min="1" max="6"></div>
+        <div class="field"><label>Average cost per defect ($)</label><input type="number" id="t4cost" value="35" min="0" step="1"></div>
+        <div id="t4out"></div>
+        <div class="note">Recreates the Chapter 1 Cyber Monday scenario: 36.8M orders at an average $35 cost per error. Compare sigma levels to see why small process shifts are worth millions.</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>Sigma level quick reference</h3>
+      <div class="table-wrap"><table class="simple">
+        <thead><tr><th>Sigma level</th><th>DPMO (handbook)</th><th>DPMO (computed)</th><th>Yield</th></tr></thead>
+        <tbody>${SIGMA_TABLE.map(r => `<tr><td>${r[0]}σ</td><td>${r[1].toLocaleString()}</td><td>${r[2].toLocaleString(undefined, { maximumFractionDigits: 1 })}</td><td>${(100 - r[1] / 1e4).toFixed(3).replace(/\.?0+$/, "")}%</td></tr>`).join("")}</tbody>
+      </table></div>
+      <div class="note">A Six Sigma process produces only 3.4 defects per million opportunities — 99.99966% defect-free. Moving from 3σ to 4σ cuts defects by more than tenfold.</div>
+    </div>
+  </div></div>`;
+
+  const num = id => parseFloat($(id).value) || 0;
+  function t1() {
+    const opp = num("#t1opp"), def = num("#t1def");
+    const out = $("#t1out");
+    if (opp <= 0) { out.innerHTML = ""; return; }
+    const def2 = Math.min(def, opp);
+    const yieldPct = (opp - def2) / opp * 100;
+    const dpmo = def2 / opp * 1e6;
+    const sig = dpmoToSigma(dpmo);
+    out.innerHTML = `
+      <div class="result-row"><span>Yield</span><b>${yieldPct.toFixed(3)}%</b></div>
+      <div class="result-row"><span>DPMO</span><b>${dpmo.toLocaleString(undefined, { maximumFractionDigits: 1 })}</b></div>
+      <div class="result-row"><span>Sigma level</span><b class="big">${sig === Infinity ? "6.0+" : sig.toFixed(2) + "σ"}</b></div>`;
+  }
+  function t2() {
+    const out = $("#t2out");
+    const dpmo = num("#t2dpmo"), sig = num("#t2sig");
+    const active = document.activeElement && document.activeElement.id;
+    if (active === "t2sig") {
+      const s = Math.min(6, Math.max(0, sig));
+      const d = (1 - normCdf(s - 1.5)) * 1e6;
+      $("#t2dpmo").value = d <= 0 ? 0 : d > 1e6 ? 999999 : d.toFixed(1);
+      out.innerHTML = `<div class="result-row"><span>${s.toFixed(1)}σ process produces</span><b>${d <= 0 ? "0" : Math.round(d).toLocaleString()} DPMO</b></div>
+        <div class="result-row"><span>Yield</span><b>${(100 - d / 1e4).toFixed(5)}%</b></div>`;
+    } else {
+      const s = dpmoToSigma(Math.min(1e6, Math.max(0, dpmo)));
+      out.innerHTML = `<div class="result-row"><span>${Math.round(dpmo).toLocaleString()} DPMO equals</span><b class="big">${s === -Infinity ? "<1σ" : s === Infinity ? "6σ+" : s.toFixed(2) + "σ"}</b></div>`;
+    }
+  }
+  function normCdf(z) {
+    // Abramowitz & Stegun 7.1.26 approximation of the standard normal CDF
+    const t = 1 / (1 + 0.2316419 * Math.abs(z));
+    const d = 0.3989422804014327 * Math.exp(-z * z / 2);
+    let p = d * t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+    return z > 0 ? 1 - p : p;
+  }
+  function t3() {
+    const z = num("#t3conf"), e = num("#t3err") / 100, N = num("#t3pop");
+    const out = $("#t3out");
+    if (e <= 0) { out.innerHTML = ""; return; }
+    let n = z * z * 0.25 / (e * e);
+    let n2 = Math.ceil(n);
+    let corr = "";
+    if (N > 0) {
+      const fc = Math.ceil(n / (1 + (n - 1) / N));
+      n2 = fc; corr = `<div class="result-row"><span>With population correction (N=${N.toLocaleString()})</span><b>${fc.toLocaleString()}</b></div>`;
+    }
+    out.innerHTML = `<div class="result-row"><span>Sample size needed (infinite population)</span><b class="big">${Math.ceil(n).toLocaleString()}</b></div>${corr}
+      <div class="result-row"><span>Formula terms</span><b>z=${z}, e=${(e * 100).toFixed(1)}%</b></div>`;
+  }
+  function t4() {
+    const vol = num("#t4vol"), s = Math.min(6, Math.max(1, num("#t4sig"))), cost = num("#t4cost");
+    const out = $("#t4out");
+    if (vol <= 0) { out.innerHTML = ""; return; }
+    const dpmo = (1 - normCdf(s - 1.5)) * 1e6;
+    const defects = vol * dpmo / 1e6;
+    const total = defects * cost;
+    out.innerHTML = `
+      <div class="result-row"><span>Defect rate at ${s}σ</span><b>${dpmo.toLocaleString(undefined, { maximumFractionDigits: 1 })} DPMO</b></div>
+      <div class="result-row"><span>Expected defects</span><b>${defects.toLocaleString(undefined, { maximumFractionDigits: 0 })}</b></div>
+      <div class="result-row"><span>Total cost of errors</span><b class="big">$${total.toLocaleString(undefined, { maximumFractionDigits: 0 })}</b></div>`;
+  }
+  [["#t1opp", t1], ["#t1def", t1], ["#t2dpmo", t2], ["#t2sig", t2], ["#t3conf", t3], ["#t3err", t3], ["#t3pop", t3], ["#t4vol", t4], ["#t4sig", t4], ["#t4cost", t4]]
+    .forEach(([sel, fn]) => $(sel).addEventListener("input", fn));
+  t1(); t2(); t3(); t4();
+}
+
+/* ---------------- mobile menu ---------------- */
+document.getElementById("menuBtn").onclick = () =>
+  document.querySelector(".sidebar").classList.toggle("open");
+function closeSidebarIfMobile() {
+  if (window.innerWidth < 768) document.querySelector(".sidebar").classList.remove("open");
+}
+
+/* ---------------- boot ---------------- */
+renderNav();
+route();
+</script>
+</body>
+</html>

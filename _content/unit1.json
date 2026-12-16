@@ -1,0 +1,799 @@
+{
+ "unit": 1,
+ "unitTitle": "Introduction to Six Sigma",
+ "chapters": [
+  {
+   "id": "ch01",
+   "title": "What is Six Sigma?",
+   "bookPage": 1,
+   "summary": "The chapter presents Six Sigma as a methodology grounded in data that improves processes, paired with a statistical goal of 3.4 defects per million opportunities. It covers how defects and costs arise from variation, the way sigma level derives from yield, and the principles and obstacles that shape actual Six Sigma programs.",
+   "sections": [
+    {
+     "heading": "Data-Driven Decisions",
+     "paras": [
+      "Six Sigma builds a mathematical and statistical basis for decisions rather than substituting for experience or intuition. Absent measurement, companies act on influence and long-held assumptions, learning of issues only once changes are already in place. Under Six Sigma, statistical analysis and process maps test assumptions before anything goes live, letting leadership forecast results accurately while cutting financial exposure. Control mechanisms afterward sustain the improved processes at a small share of what conventional quality programs cost."
+     ]
+    },
+    {
+     "heading": "Defining 6σ and Real-World Stakes",
+     "paras": [
+      "At its core, in statistical terms, 6σ describes a process so good that many treat it as 'perfect': only **3.4 DPMO** (defects per million opportunities), which incorporates the standard 1.5σ long-term process shift established by Motorola. That equals 99.99966 percent defect-free output, versus 233 errors per million at 5σ. The gap matters enormously: for 10.4 million annual U.S. commercial flights, Five Sigma means roughly 2,426 error events versus about 35 at Six Sigma. For the CDC's 51.4 million yearly surgeries, Five Sigma allows about 11,976 errors annually versus roughly 174 at Six Sigma."
+     ]
+    },
+    {
+     "heading": "Calculating Sigma Level",
+     "paras": [
+      "Yield determines sigma level: ((opportunities − defects) / opportunities) × 100. Consider a marketing letter-stuffing operation: 150,000 opportunities weekly and roughly 750 defects give a yield of 99.5 percent, between 4 and 4.1 sigma. Sigma level alone, however, should not decide what gets improved. At a food plant, decorative elements ran at 2.2 sigma and packing at 3.1; packing still drew attention first, because faulty seals meant discarded product — those mistakes carried the highest cost."
+     ]
+    },
+    {
+     "heading": "Principles and Challenges",
+     "paras": [
+      "Among the core principles of Six Sigma are improvement centered on the customer, value stream mapping (a mapping of everything — items, events, people — needed to deliver an end result), ongoing improvement, cutting variation (think of the pizzeria owner making cheese measurement uniform), waste elimination, enabling staff to hold on to gains, and keeping the process under control. Obstacles include absent leadership backing, insufficient resources or expertise, weak execution on an opening project, and trouble reaching data. Ideal Aerosmith, a Minnesota manufacturer initially doubtful, nevertheless posted a 25 percent gain in production, 5 percent profit growth in year one, and 30 percent improvement in on-time deliverables over 18 months."
+     ]
+    }
+   ],
+   "keyTerms": [
+    {
+     "term": "Six Sigma (6σ)",
+     "definition": "A methodology for improving processes that is grounded in data, paired with a statistical benchmark of 3.4 defects per million opportunities."
+    },
+    {
+     "term": "DPMO",
+     "definition": "Defects per million opportunities; the metric that expresses how many defects a process would produce out of one million chances."
+    },
+    {
+     "term": "Beta testing",
+     "definition": "Rolling out a new idea or product to a limited group inside a controlled setting so problems surface ahead of full-scale launch."
+    },
+    {
+     "term": "Yield",
+     "definition": "The percentage of opportunities that do not produce defects, calculated as (opportunities minus defects) divided by opportunities times 100."
+    },
+    {
+     "term": "Value stream",
+     "definition": "Everything that must happen — every item, event, and person — to deliver an end result, arranged in sequence."
+    },
+    {
+     "term": "Out-of-control process",
+     "definition": "A process that fails to meet specific statistical requirements and therefore needs improvement and monitoring."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "A process produces 99.99966 percent defect-free output. How many defects per million opportunities does this represent?",
+     "choices": [
+      "233",
+      "3.4",
+      "6,210",
+      "66,800"
+     ],
+     "answer": 1,
+     "explain": "A Six Sigma process produces only 3.4 DPMO, which incorporates Motorola's standard 1.5σ long-term process shift."
+    },
+    {
+     "q": "A letter-stuffing process has 150,000 weekly opportunities and an estimated 750 defects. What is its yield?",
+     "choices": [
+      "95.0%",
+      "99.5%",
+      "98.2%",
+      "99.99%"
+     ],
+     "answer": 1,
+     "explain": "((150,000 − 750) / 150,000) × 100 = 99.5 percent, which falls between 4 and 4.1 sigma on the sigma table."
+    },
+    {
+     "q": "At a food processing plant, the decorative-element process runs at 2.2 sigma, packing at 3.1 sigma, and shipping at 4.3 sigma. Why might leadership improve packing first?",
+     "choices": [
+      "Because it has the lowest sigma level",
+      "Because sealing failures force bad product to be thrown away, making them the costliest errors",
+      "Because shipping improvements require expensive machinery updates",
+      "Because customers never notice freshness issues"
+     ],
+     "answer": 1,
+     "explain": "Sigma level alone doesn't dictate priority; costs, resources, and customer impact matter, and improperly sealed product must be discarded."
+    },
+    {
+     "q": "Which statement best describes the relationship between Six Sigma and intuition or experience?",
+     "choices": [
+      "Six Sigma replaces the need for experienced leadership",
+      "Six Sigma only works in manufacturing where intuition is irrelevant",
+      "Six Sigma works alongside experience and intuition to provide a statistical foundation for decisions",
+      "Six Sigma requires leaders to ignore data and trust their instincts"
+     ],
+     "answer": 2,
+     "explain": "The chapter makes clear that experienced leadership remains necessary under Six Sigma; what changes is that assumptions get checked against mathematical and statistical evidence."
+    }
+   ],
+   "takeaways": [
+    "Variation in a process creates opportunities for error, which lead to defects and dissatisfied customers.",
+    "Six Sigma targets 3.4 DPMO (99.99966% defect-free), but even moving from lower levels to Four or Five Sigma drastically cuts costs.",
+    "Sigma level is calculated from yield and is a starting point, not the final word on what to improve.",
+    "Improvement priorities must weigh customer impact and cost, not just the lowest sigma level.",
+    "Common Six Sigma challenges include lack of support, resources, poor execution, and data access issues."
+   ]
+  },
+  {
+   "id": "ch02",
+   "title": "Six Sigma History and Application",
+   "bookPage": 12,
+   "summary": "This chapter traces Six Sigma from Gauss's normal curve through Shewhart, Deming, and the Toyota Production System to Motorola's creation of Six Sigma and its spread via ABB, Allied Signal, and GE. It also explains how Six Sigma is applied through projects and describes the White through Master Black Belt certification levels.",
+   "sections": [
+    {
+     "heading": "Quality Programs vs. Continuous Improvement",
+     "paras": [
+      "Older quality approaches like Total Quality Management fix on one target: either the effort runs indefinitely toward that target, or it reaches the target and starts over. Six Sigma instead embeds a continuous-improvement culture that optimizes the organization starting from within. Projects carry their own objectives, yet the broader culture never reaches an endpoint, and controls ensure that once a project wraps up, progress doesn't slide back into old habits."
+     ]
+    },
+    {
+     "heading": "Statistical Process Control Roots",
+     "paras": [
+      "DMAIC (Define, Measure, Analyze, Improve, Control) is the route Six Sigma teams take to improve existing processes; DMADV (Define, Measure, Analyze, Design, Verify) guides creation of new ones. The statistical underpinnings trace to the 19th-century normal curve of Carl Friedrich Gauss. Walter Shewhart then delivered two landmark contributions: he was the first to connect sigma level closely with quality, treating a process running at three sigma as one needing correction, and he is regarded as the originator of control charts. W. Edwards Deming carried Shewhart's thinking to the Census Bureau, and later to Japan, where he taught the PDCA (plan-do-check-act) cycle and planted the early seeds of what became the Toyota Production System."
+     ]
+    },
+    {
+     "heading": "Toyota, Motorola, and Beyond",
+     "paras": [
+      "Toyota, building on manufacturing ideas from Henry Ford, constructed its production system around Just-in-Time and jidoka — a principle under which a process halts the moment errors appear, so fixes come right away. At Motorola, a Japanese firm bought a television plant and turned out sets having 1/20th the defect rate; in response, CEO Bob Galvin pushed his team toward ten-fold quality gains across five years. Engineers Bill Smith and Dr. Mikel Harry moved the measurement basis from defects per thousand opportunities to per million, and Six Sigma was born. Motorola banked over $16 billion via continuous improvement across 12 years. Dr. Harry — sometimes labeled Six Sigma's father — later carried a financial emphasis to ABB and, alongside Richard Schroeder, created executive education at Allied Signal; at GE, Jack Welch linked Six Sigma targets to how employees were rewarded, with potential savings projected at $7 to $10 billion."
+     ]
+    },
+    {
+     "heading": "Certification Levels",
+     "paras": [
+      "Six Sigma certification comes in belt levels. White Belts know the fundamentals but rarely sit on improvement teams; Yellow Belts add basic DMAIC familiarity and data gathering. Green Belts work under Black Belt supervision, handling much of the statistical collection and analysis, and sometimes lead modest projects. Black Belts usually direct projects requiring intermediate-to-advanced statistics, fluency with software like Excel or Minitab, and skill in designing processes. At the top sit Master Black Belts: they supervise Black and Green Belts, advise on difficult projects, and deliver training. Sitting a black belt exam can take as long as four hours."
+     ]
+    }
+   ],
+   "keyTerms": [
+    {
+     "term": "DMAIC",
+     "definition": "The five-phase Six Sigma method for improving an existing process: Define, Measure, Analyze, Improve, Control."
+    },
+    {
+     "term": "DMADV",
+     "definition": "The five-phase method for developing a new process: Define, Measure, Analyze, Design, Verify."
+    },
+    {
+     "term": "Control charts",
+     "definition": "A statistical tool, pioneered by Shewhart, that lets organizations maintain improved process performance after an initiative."
+    },
+    {
+     "term": "PDCA cycle",
+     "definition": "Deming's plan-do-check-act cycle: recognize the need for change, plan, test, verify results, and act; being a cycle, it never ends."
+    },
+    {
+     "term": "Jidoka",
+     "definition": "A Toyota principle under which a process halts the moment errors surface so fixes come right away, frequently through machines able to recognize bad outputs."
+    },
+    {
+     "term": "Toyota Production System",
+     "definition": "Toyota's manufacturing system built on Just-in-Time and jidoka, which became the foundation of Lean Six Sigma."
+    },
+    {
+     "term": "Master Black Belt",
+     "definition": "The highest Six Sigma certification level; manages belts, consults on difficult projects, and trains others."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "A team is designing a brand-new process from scratch. Which methodology should they use?",
+     "choices": [
+      "DMAIC",
+      "DMADV",
+      "PDCA",
+      "JIT"
+     ],
+     "answer": 1,
+     "explain": "DMAIC improves existing processes, while DMADV (Define, Measure, Analyze, Design, Verify) is used to develop new processes."
+    },
+    {
+     "q": "Why did Shewhart's definition of a three-sigma process as 'in need of correction' have practical business value?",
+     "choices": [
+      "Because three sigma is the mathematical maximum any process can reach",
+      "Because errors and costs increase exponentially as sigma level decreases toward three sigma",
+      "Because Motorola mandated three sigma as its quality goal",
+      "Because three sigma is cheaper to measure than six sigma"
+     ],
+     "answer": 1,
+     "explain": "The chapter notes that costs of errors increase substantially as a process approaches three sigma, making Shewhart's threshold practically meaningful."
+    },
+    {
+     "q": "Jack Welch is remembered as a Six Sigma champion primarily because he:",
+     "choices": [
+      "Invented the DMAIC framework",
+      "Connected GE's Six Sigma targets to how employees were rewarded",
+      "Founded the Six Sigma Academy with Richard Schroeder",
+      "Created the concept of jidoka"
+     ],
+     "answer": 1,
+     "explain": "By judging employees on their Six Sigma results rather than financial numbers alone, Welch turned GE into one of the most successful Six Sigma companies on record."
+    },
+    {
+     "q": "A middle manager who regularly joins improvement projects, performs statistical data collection under a Black Belt's supervision, and occasionally leads small projects is most likely certified at which level?",
+     "choices": [
+      "White Belt",
+      "Yellow Belt",
+      "Green Belt",
+      "Master Black Belt"
+     ],
+     "answer": 2,
+     "explain": "Within Six Sigma teams, Green Belts operate under Black or Master Black Belt direction, often described as the worker bees doing most of the data gathering and analysis."
+    }
+   ],
+   "takeaways": [
+    "Six Sigma is a culture of continuous improvement, not a one-time quality program with a fixed goal.",
+    "Gauss, Shewhart, and Deming laid the statistical foundations; Toyota added Lean; Motorola created Six Sigma itself.",
+    "Motorola's key insight was measuring defects against a million opportunities rather than a thousand.",
+    "Dr. Mikel Harry added financial accountability to Six Sigma; Welch proved the power of leadership buy-in and rewards.",
+    "Belt levels run from White and Yellow through Green and Black to Master Black Belt, each with defined skills."
+   ]
+  },
+  {
+   "id": "ch03",
+   "title": "Other Process Improvement and Quality Methods",
+   "bookPage": 23,
+   "summary": "This chapter surveys the major alternative quality and improvement methods—Lean, TQM, BPR, Rummler-Brache, Scrum, CEM, and JumpStart—so Six Sigma practitioners can communicate with leadership fluent in them. It closes with the situations where Six Sigma is the best choice: unknown causes, widespread undefined problems, complexity, and costs tightly tied to processes.",
+   "sections": [
+    {
+     "heading": "Lean and TQM",
+     "paras": [
+      "Though it began in manufacturing, Lean Process Management extends to any process that makes or moves goods and services. Like Six Sigma it pursues ongoing improvement, and its Kaizen tool (Japanese for 'change for the better') requires each change to cut waste or raise customer value. Total Quality Management, arising in the 1950s and widespread by the 1980s, served as a vital stepping stone on the way to Six Sigma. For TQM to succeed, eight key elements matter — integrity, trust, ethics, teamwork, training, recognition, leadership, and communication — and its lasting legacy lay in getting organizations to view themselves as a single entity instead of separate silos."
+     ]
+    },
+    {
+     "heading": "BPR, Rummler-Brache, and Scrum",
+     "paras": [
+      "Business Process Reengineering aims at radical change to a whole process architecture — frequently technical systems — and carries high costs, so teams reserve it for exponential gains or processes that are badly broken; its projects advance through planning, then design, then implementation. Rummler-Brache came from Geary A. Rummler working with Alan Brache during the 1980s, and it revolves around the Nine Boxes Model, a matrix crossing three performance levels (performer, process, organization) with three dimensions (management, design, goal); it runs through six phases spanning improvement planning to turnover to daily teams. Scrum, an Agile development method, serves short programming projects of two to four weeks, arranged into pregame, game (development sprints), and postgame phases."
+     ]
+    },
+    {
+     "heading": "CEM and JumpStart",
+     "paras": [
+      "The Virgin Group developed the CEM Method in the 1990s with an outside-in approach: each process — internal ones like human resources included — is described by how it serves customers, and any process without a customer link gets challenged. JumpStart differs in kind: it is a rapid, one-session method in which a team close to the problem devotes several hours to brainstorming root causes and candidate solutions. Because JumpStart omits rigorous verification and statistical analysis, it fits small-scale fixes and idea identification rather than sweeping changes or processes bound to regulatory compliance."
+     ]
+    },
+    {
+     "heading": "When to Choose Six Sigma",
+     "paras": [
+      "Six Sigma suits the unknown: a metric such as profit drops and nobody understands why, so the method hunts down and ranks causes. It also fits problems that are widespread and poorly defined, where its controls keep scope creep in check. Problems complex enough to carry many variables — enough to swamp simpler methods — yield to its statistical analysis. And where costs are bound tightly to processes, so that a tiny change can mean millions in gains or losses, Six Sigma's tiny margin of error beats guesswork, basic research, or personal experience."
+     ]
+    }
+   ],
+   "keyTerms": [
+    {
+     "term": "Lean Process Management",
+     "definition": "A methodology, applicable to any process, focused on continuous improvement and removal of waste; often treated as part of Six Sigma."
+    },
+    {
+     "term": "Kaizen",
+     "definition": "A Lean continuous improvement tool, Japanese for 'change for the better,' where every change eliminates waste or adds customer value."
+    },
+    {
+     "term": "Total Quality Management (TQM)",
+     "definition": "One of the first formal U.S. quality methods; requires quality commitment at all levels and pushed organizations beyond siloed thinking."
+    },
+    {
+     "term": "Business Process Reengineering (BPR)",
+     "definition": "A method pursuing radical redesign of entire process architectures, usually technical, used when gains must be exponential or processes are obsolete."
+    },
+    {
+     "term": "Nine Boxes Model",
+     "definition": "The foundational Rummler-Brache matrix of three performance levels (performer, process, organization) by three dimensions (management, design, goal)."
+    },
+    {
+     "term": "JumpStart",
+     "definition": "A rapid, one-session method for surfacing problems and candidate solutions, suited to small-scale fixes rather than sweeping change."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "An organization wants every process, including HR and legal, redefined in terms of how it serves the end customer. Which method fits best?",
+     "choices": [
+      "Scrum",
+      "The CEM Method",
+      "JumpStart",
+      "BPR"
+     ],
+     "answer": 1,
+     "explain": "With its outside-in approach, the CEM Method brings every process — even ones that have always faced inward — into alignment with customer satisfaction goals."
+    },
+    {
+     "q": "Why is JumpStart unsuitable for a sweeping change to a compliance-critical process?",
+     "choices": [
+      "It only works in manufacturing environments",
+      "It skips rigorous verification and statistical analysis",
+      "It requires certification as a Black Belt to run",
+      "It cannot identify root causes"
+     ],
+     "answer": 1,
+     "explain": "Speed comes at a cost with JumpStart: rigorous verification is skipped, so outcomes rest on waiting to see what happens — a gamble no enterprise-level or regulated process should take."
+    },
+    {
+     "q": "Within the Rummler-Brache Nine Boxes Model, which pairing of performance level and dimension corresponds to the Nine Boxes cell that addresses how the process, workspace, or system gets designed?",
+     "choices": [
+      "Performer level, Design dimension",
+      "Process level, Design dimension",
+      "Organization level, Management dimension",
+      "Process level, Goal dimension"
+     ],
+     "answer": 1,
+     "explain": "The nine boxes cross performer/process/organization with management/design/goal; process design of the workspace or system sits at process level, design dimension."
+    },
+    {
+     "q": "Quarterly profits have dropped for three consecutive quarters, and nobody can explain why. Which method is the strongest choice, and why?",
+     "choices": [
+      "JumpStart, because it resolves problems the same day",
+      "TQM, because it emphasizes employee empowerment",
+      "Six Sigma, because it can pursue unknown causes and undefined problems",
+      "BPR, because the whole organization needs redesign"
+     ],
+     "answer": 2,
+     "explain": "Six Sigma is designed to begin even when the cause or exact problem is unknown, seeking and prioritizing causes methodically."
+    }
+   ],
+   "takeaways": [
+    "Lean and Six Sigma fit together so naturally that, in this book, Lean is treated as a component of Six Sigma.",
+    "TQM's eight key elements range from ethics and trust to recognition, and its legacy was ending siloed departmental thinking.",
+    "BPR and Rummler-Brache address radical, often technical redesign; Scrum handles fast Agile development; CEM aligns everything to the customer.",
+    "JumpStart delivers same-day small fixes but lacks the rigor for enterprise or compliance-critical changes.",
+    "Six Sigma wins for unknown causes, widespread undefined problems, complex multi-variable situations, and cost-critical processes."
+   ]
+  },
+  {
+   "id": "ch04",
+   "title": "Extending Six Sigma Using AI",
+   "bookPage": 32,
+   "summary": "This chapter positions AI as an analytical assistant that extends Lean Six Sigma within the existing DMAIC framework, mapping AI capabilities to each phase and to functions from manufacturing to HR. It stresses validating outputs, respecting Lean waste principles, and knowing when AI should not be used at all.",
+   "sections": [
+    {
+     "heading": "AI as an Analytical Assistant",
+     "paras": [
+      "Within Six Sigma, AI means software that digs through data to surface patterns, trends, and relationships a person would be unlikely to find manually — supporting forecasting, classification, clustering, anomaly detection, and decision support. It does not mean decisions happen autonomously, nor does it replace statistical thinking, do away with hypothesis testing, or strip process owners of accountability. Statistical software already automates calculations without judging which conclusions hold; likewise, AI suggestions still call for human interpretation and validation."
+     ]
+    },
+    {
+     "heading": "AI Across DMAIC",
+     "paras": [
+      "During **Define**, AI can process high volumes of Voice of the Customer material — survey comments, emails, chat logs, service tickets — to expose recurring themes; its outputs stay inputs rather than conclusions, and feedback arriving in bulk is not automatically high impact. During **Measure**, AI flags anomalies, missing or duplicated values, and problems with data collection, yet it never displaces measurement system analysis. During **Analyze**, clustering and predictive models generate hypotheses, not proofs; the chief danger is treating correlation as causation. During **Improve**, teams can run AI simulations to weigh scenarios before piloting, though the tool never selects the solution. During **Control**, AI raises early warnings ahead of control-limit breaches, but always alongside explicit escalation rules and named owners."
+     ]
+    },
+    {
+     "heading": "AI and Lean Waste",
+     "paras": [
+      "Lean supplies the test of whether AI belongs: if it adds steps, complexity, or rework without cutting waste or variation, it runs counter to Lean principles. AI can expose waste scattered across the organization — recurring delays at handoffs, elevated rework rates, bottlenecks in demand patterns, wide swings in cycle time — and can relieve talented people of low-value analysis. Overprocessing remains a genuine hazard, though: before any AI run, ask whether the output will change a decision or lower waste or risk, or whether something simpler would do the job. When the answer is no, that analysis is itself waste."
+     ]
+    },
+    {
+     "heading": "Risks and Restraint",
+     "paras": [
+      "AI's chief risks are treating model output as authoritative, bias inherited from flawed data (in Six Sigma terms, a flawed measurement system), conflating correlation with causation, and opacity that blocks explainability. Ethical use demands privacy protection, masking of sensitive data, and a prohibition on punitive applications, especially in HR and healthcare. AI should be avoided when problems are poorly defined, measurement systems are unvalidated, data sets are small or unstable, simpler tools would work, decisions require empathy or ethical judgment, or accountability is unclear. Adoption should be incremental—pilots first, governance embedded in existing Control plans, and skills built by belt level."
+     ]
+    }
+   ],
+   "keyTerms": [
+    {
+     "term": "AI (in Six Sigma)",
+     "definition": "Systems that analyze data to identify patterns, trends, or relationships, supporting prediction and decision-making without implying autonomous decisions."
+    },
+    {
+     "term": "Hypothesis-generating",
+     "definition": "The proper status of AI-pattern insights in the Analyze phase: they suggest areas for investigation but require statistical validation before action."
+    },
+    {
+     "term": "Explainability",
+     "definition": "An AI-supported insight must be explainable in plain language; when it cannot be, no one should act on it."
+    },
+    {
+     "term": "Overprocessing (with AI)",
+     "definition": "Waste created when AI generates analyses that don't change decisions or that simpler tools could produce."
+    },
+    {
+     "term": "Governance",
+     "definition": "Defined ownership, approved use cases, escalation paths, and data-access rules that must surround AI-supported processes."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "During the Analyze phase, an AI clustering tool finds that defects spike under a specific combination of machine settings and humidity. What should the team do next?",
+     "choices": [
+      "Immediately adjust the machine settings",
+      "Treat the pattern as a hypothesis and validate it with statistical testing or designed experiments",
+      "Ignore the finding because AI cannot detect causation at all",
+      "Report the pattern to regulators before any further work"
+     ],
+     "answer": 1,
+     "explain": "AI insights are hypothesis-generating, not proofs; establishing causality still requires statistical reasoning, hypothesis testing, and experimentation."
+    },
+    {
+     "q": "A team has already proven, via a simple Pareto chart, which defect cause dominates. A member proposes a weeks-long AI modeling exercise on the same data. What Lean principle does this violate?",
+     "choices": [
+      "Jidoka",
+      "Just-in-Time",
+      "Overprocessing—using advanced tools to confirm obvious conclusions adds no value",
+      "Type I muda elimination"
+     ],
+     "answer": 2,
+     "explain": "If a simpler tool already yields the insight, AI analysis changes no decision and constitutes overprocessing waste."
+    },
+    {
+     "q": "Which situation is a poor fit for AI?",
+     "choices": [
+      "Analyzing millions of call-center tickets for recurring themes",
+      "A process with an unvalidated measurement system and small, inconsistently defined data",
+      "Monitoring a high-volume process for early drift before control limits are breached",
+      "Simulating process changes to compare throughput scenarios"
+     ],
+     "answer": 1,
+     "explain": "AI performs best with clearly defined problems and reliable data; unvalidated measurement and small or unstable data make outputs misleading."
+    },
+    {
+     "q": "An AI monitoring tool flags an emerging risk condition before any control limit is breached, but the team has no escalation rules and no owner assigned. What is the likely outcome?",
+     "choices": [
+      "Control strengthens because earlier detection always improves control",
+      "Control weakens, because alerts without clear ownership and response rules go unacted upon",
+      "The tool automatically corrects the process",
+      "Nothing changes, since control limits were never breached"
+     ],
+     "answer": 1,
+     "explain": "The chapter states that if teams don't understand why an alert triggers or who acts on it, AI-driven monitoring weakens rather than strengthens control."
+    }
+   ],
+   "takeaways": [
+    "Lean Six Sigma remains the governing framework; AI strengthens each DMAIC phase rather than shortcutting it.",
+    "AI outputs are inputs to decision-making, never decisions themselves; validation remains essential.",
+    "Speed, scale, and pattern recognition are where AI shines; hiding the reasoning and eroding discipline are where it endangers.",
+    "Think of Lean as the filter: without cuts to waste, variation, or risk, AI has no place.",
+    "A core Six Sigma skill is recognizing when AI doesn't belong — with poorly defined problems, weak data, simpler tools available, or judgment-critical decisions."
+   ]
+  },
+  {
+   "id": "ch05",
+   "title": "Lean Concepts",
+   "bookPage": 51,
+   "summary": "This chapter defines Lean Six Sigma as the combination of defect reduction (Six Sigma) and waste elimination (Lean), then details Taiichi Ohno's seven muda with concrete examples, plus additional wastes of talent, ideas, and capital. It closes with Type I vs. Type II muda, the 5S workplace method, and Just-in-Time manufacturing.",
+   "sections": [
+    {
+     "heading": "Defects, Waste, and the Seven Muda",
+     "paras": [
+      "In Six Sigma terms, a defect means a requirement went unmet, while waste is time, labor, or material a process consumes without need. Muda — Japanese for waste — describes any task in a process that adds no value, and rooting it out is one of the central ideas behind the Toyota Production System. Taiichi Ohno, Toyota's chief engineer, identified seven muda: correction, overproduction, inventory, motion, waiting, conveyance, and overprocessing."
+     ]
+    },
+    {
+     "heading": "Overproduction, Correction, Inventory, Motion",
+     "paras": [
+      "Overproduction means making product too fast, too early, or in too great a quantity—hamburger patties cooked at 10:30 for an 11:00 opening, or reports nobody reads. Correction (rework) occurs when defective work is routed back for fixing, as when an insurance claim with incomplete data bounces between teams; the cure is fixing the root cause and using mistake-proofing such as poka yoke. Inventory waste occurs when materials stack up before a process step—a bottleneck, like 200 pages per hour piling up because the folder handles only 800 while the printer runs 1,000. Motion is wasted movement of people; in one data-entry example, a half-second window toggle across 48,000 daily entries cost a 10-person team 400 minutes a day—nearly $17,000 a year at $10 per hour. A spaghetti diagram traces movement on a bird's-eye workspace drawing to reveal it."
+     ]
+    },
+    {
+     "heading": "Conveyance, Overprocessing, Waiting",
+     "paras": [
+      "Conveyance (transportation) covers moving outputs or resources, whether physical or digital — picture an email chain carrying a single data request up and down a command hierarchy over and over. Overprocessing describes putting more into a product than the customer values: a staff member devoting as much as an hour to verifying insurance for a routine appointment, or paint applied to a cabinet shelf nobody ever sees. Waiting means any idle stretch for people or machines — customers standing by while a register drawer is swapped, for instance, which prepped interchangeable drawers exchanged in under 30 seconds can fix. To eliminate waiting, the whole process must be balanced, because output moves only as quickly as the slowest link allows."
+     ]
+    },
+    {
+     "heading": "Other Waste, 5S, and JIT",
+     "paras": [
+      "Lean names three further wastes beyond the seven muda: talent (staff placed in the wrong roles), ideas (input from subject-matter experts brushed aside), and capital or cash (funds sitting idle rather than earning). Muda divides into Type I — waste that adds no value but stays essential for now, like inspections carried on until defects are eliminated, or HR processes — and Type II, waste that is non-essential and can go immediately. The 5S method organizes workspaces in five steps: Sort, Straighten, Shine, Standardize, and Sustain — cutting accidents, simplifying compliance, and bringing waste into plain view. With Just-in-Time manufacturing, output is produced only when needed: when a downstream machine handles one part each minute, the upstream machine turns out precisely one per minute."
+     ]
+    }
+   ],
+   "keyTerms": [
+    {
+     "term": "Muda",
+     "definition": "Japanese for waste; a non-value-added task within a process that should be identified and eliminated."
+    },
+    {
+     "term": "Seven muda",
+     "definition": "Ohno's seven waste categories: correction, overproduction, inventory, motion, waiting, conveyance, and overprocessing."
+    },
+    {
+     "term": "Bottleneck",
+     "definition": "A process step where materials or work stack up because downstream capacity is lower, creating inventory waste."
+    },
+    {
+     "term": "Poka yoke",
+     "definition": "A mistake-proofing strategy that makes it harder to create defects than to avoid them, preventing rework."
+    },
+    {
+     "term": "Spaghetti diagram",
+     "definition": "A bird's-eye drawing of a workspace with process movements traced as lines, revealing wasted motion or conveyance."
+    },
+    {
+     "term": "Type I / Type II muda",
+     "definition": "Type I is non-value-added but currently essential (make it efficient); Type II is non-essential and removable immediately."
+    },
+    {
+     "term": "5S",
+     "definition": "A Lean workspace method of Sort, Straighten, Shine, Standardize, and Sustain that makes waste easier to identify."
+    },
+    {
+     "term": "Just-in-Time (JIT)",
+     "definition": "Making output only as the customer requires — the next process downstream or the final customer — which removes overproduction and inventory."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "A printer produces 1,000 pages per hour but the folding machine only handles 800 per hour. If both run at maximum for four hours, what form of muda results and how much accumulates?",
+     "choices": [
+      "Overproduction of 800 folded pages",
+      "Inventory waste of 800 pages waiting to be folded",
+      "Waiting waste of 800 pages",
+      "Correction waste of 800 pages"
+     ],
+     "answer": 1,
+     "explain": "The 200-page hourly surplus stacks up before the slower step—a bottleneck—creating 800 pages of inventory over four hours."
+    },
+    {
+     "q": "A data-entry team of 10 completes 48,000 entries a day, and each entry wastes half a second toggling between two windows. At $10 per hour, roughly what does this motion waste cost annually?",
+     "choices": [
+      "About $1,700",
+      "About $17,000",
+      "About $325",
+      "About $400"
+     ],
+     "answer": 1,
+     "explain": "400 wasted minutes daily at $10/hour is about $325 per week—almost $17,000 per year—showing how small motion waste scales."
+    },
+    {
+     "q": "A hospital keeps quality inspections in its process because defects currently reach patients otherwise. Under Lean classification, this inspection step is:",
+     "choices": [
+      "Type II muda, remove it immediately",
+      "Type I muda—non-value-added but essential until the cause of defects is addressed",
+      "Not muda at all, because it adds quality",
+      "Muda of waiting"
+     ],
+     "answer": 1,
+     "explain": "Type I muda is non-value-added yet required by circumstances; the inspection can only be removed after the defect cause is fixed."
+    },
+    {
+     "q": "Which scenario best illustrates muda of conveyance rather than muda of motion?",
+     "choices": [
+      "An employee walking back and forth to a printer across the office",
+      "A data-entry clerk clicking between two windows hundreds of times daily",
+      "An expense report printed, carried to a manager, then mailed onward to a director and accounting",
+      "A slowest worker assigned to a 10-key data task"
+     ],
+     "answer": 2,
+     "explain": "Conveyance is the movement of outputs or resources between people or places; motion concerns how employees themselves move."
+    }
+   ],
+   "takeaways": [
+    "Lean Six Sigma works because eliminating both defects (Six Sigma) and waste (Lean) maximizes results.",
+    "The seven muda Ohno named — correction, overproduction, inventory, motion, waiting, conveyance, overprocessing — show up everywhere, digital processes included.",
+    "Small waste scales: a half-second repeated delay cost one team nearly $17,000 a year.",
+    "Classify waste as Type I (essential for now—make it efficient) or Type II (remove immediately).",
+    "5S and Just-in-Time are practical Lean tools that organize workspaces and align production with actual demand."
+   ]
+  },
+  {
+   "id": "ch06",
+   "title": "Basic Six Sigma Concepts",
+   "bookPage": 67,
+   "summary": "This chapter introduces the statistical building blocks of Six Sigma: standard deviation (population and sample formulas), the Pareto principle and Pareto charts, Voice of the Customer campaigns with the Likert scale, and core metrics—DPMO, DPU, FTY, and RTY. Worked examples show exactly how each is computed.",
+   "sections": [
+    {
+     "heading": "Standard Deviation",
+     "paras": [
+      "Variation sits beneath many defects, yet quality doesn't improve from removing it alone — a recipe prepared at a consistently wrong temperature is consistent and still bad. So teams first verify that the process works at all, and only then attack variation. Standard deviation, written σ, sums up the typical spread of values around the mean. With population data, square each deviation from the mean, total those squares, divide by N for the variance, and take the square root. Taking the test scores of 15 students (mean 85.2), variance comes to 99.76 and standard deviation to 9.987. Sample data instead divides by N−1; those same 15 grades, handled as a sample, give 106.885 and a standard deviation of 10.338. In Excel, =STDEV() computes the sample version."
+     ]
+    },
+    {
+     "heading": "The Pareto Principle",
+     "paras": [
+      "The Pareto principle — the 80/20 rule — says 20 percent of causes produce 80 percent of the results; Joseph Juran attached Pareto's name, honoring the economist Vilfredo Pareto. In Six Sigma the payoff is that a handful of vital inputs generates most outputs — typically just three or four, and improving them produces dramatic impact. A Pareto chart displays causes as bars ordered from most common down to least. In a medical claims example, denial reasons that occurred most often — timely filing, duplicate claim, and beneficiaries who could not be found — made up 80 percent of denials, exposing rework, efficiency, and insurance verification problems. The chart also pointed to timely filing as the easiest high-impact win, since those denials cannot be appealed and the revenue is gone."
+     ]
+    },
+    {
+     "heading": "Voice of the Customer",
+     "paras": [
+      "VOC means systematically gathering customer feedback before a project starts, while it runs, and after it ends, via surveys, interviews, focus groups, beta tests, feedback forms, complaint records, social media, and reviews. General feedback works like a smoke alarm: Kroger's receipt surveys measure how satisfied shoppers are with a store's friendliness, prices, cleanliness, and more, and any abrupt fall in one metric triggers a look. Specific feedback targets a known problem or product. Choose tools by weighing cost against reach: forms and social media cost little but over-represent the strongly opinionated and existing fans, while random phone or mail surveys can represent the whole population at higher cost. Likert scale questions (strongly agree to strongly disagree, coded numerically) turn answers into data ready for statistical analysis."
+     ]
+    },
+    {
+     "heading": "Basic Metrics",
+     "paras": [
+      "DPMO = (defects in sample / opportunities in sample) × 1,000,000; with 2 errors in 900 opportunities, that's 2,222 DPMO. DPU = defects / units sampled; 9 defects across 50 sampled books gives a DPU of 0.18 expected defects per unit. First Time Yield = good units produced / units entering, multiplied across process steps; a chain yielding 0.95, 0.8947, and 0.9412 has an overall FTY of 0.80. RTY accounts for rework: (units entering − (scrap + rework)) / units entering. The same chain with rework yields 0.9, 0.84, and 0.76, for an overall RTY of about 0.579—revealing hidden rework waste that FTY alone conceals."
+     ]
+    }
+   ],
+   "keyTerms": [
+    {
+     "term": "Standard deviation (σ)",
+     "definition": "A measure of how widely values typically spread around the mean, computed as the square root of the average squared distance from the mean; bigger values mean wider spread."
+    },
+    {
+     "term": "Variance",
+     "definition": "The mean of squared deviations from the mean; the square root of variance is the standard deviation."
+    },
+    {
+     "term": "Pareto principle",
+     "definition": "The 80/20 rule: a vital few causes (about 20 percent) produce most effects (about 80 percent)."
+    },
+    {
+     "term": "Pareto chart",
+     "definition": "A bar chart of causes ranked from highest to lowest frequency, used to find the few inputs with the biggest impact."
+    },
+    {
+     "term": "Voice of the Customer (VOC)",
+     "definition": "Proactive, constant collection of customer feedback through surveys, focus groups, testing, complaints, and other channels."
+    },
+    {
+     "term": "Likert scale",
+     "definition": "A 5-point ranking (e.g., strongly agree to strongly disagree) coded numerically so responses can be statistically analyzed."
+    },
+    {
+     "term": "DPU",
+     "definition": "Defects per unit: total defects found divided by units in the sample, giving the average defects each unit is expected to have."
+    },
+    {
+     "term": "RTY (Rolled Throughput Yield)",
+     "definition": "The probability a unit passes through the whole process with no defects, accounting for scrap and rework at every step."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "A sample of 15 test scores has a sum of squared deviations of 1,496.4. What is the sample standard deviation?",
+     "choices": [
+      "9.987",
+      "10.338",
+      "99.76",
+      "106.885"
+     ],
+     "answer": 1,
+     "explain": "Divide by N−1: 1496.4/14 = 106.885 (the sample variance); its square root, 10.338, is the sample standard deviation."
+    },
+    {
+     "q": "In the sample standard deviation formula, why is the divisor N−1 rather than N?",
+     "choices": [
+      "To make the result smaller for easier reporting",
+      "To compensate for accuracy lost by using a sample instead of population data",
+      "Because samples never contain more than one outlier",
+      "It's a rounding convention required by Excel"
+     ],
+     "answer": 1,
+     "explain": "Dividing by N−1 adjusts for the accuracy lost when population data is unavailable and only a sample is analyzed."
+    },
+    {
+     "q": "A mail-order retailer reviews 90 order forms with 10 fields each and finds 2 defects. What is the DPMO?",
+     "choices": [
+      "2,222",
+      "222",
+      "22,222",
+      "0.0022"
+     ],
+     "answer": 0,
+     "explain": "900 total opportunities × (2/900) × 1,000,000 = 2,222 defects per million opportunities."
+    },
+    {
+     "q": "A process chain reports FTY of 0.95, 0.84, and 0.76 per step, but rework occurred at every step. What does the RTY calculation reveal?",
+     "choices": [
+      "RTY equals FTY because rework cancels out",
+      "RTY is higher than FTY because reworked units count as good",
+      "RTY is lower than FTY because rework is subtracted, exposing hidden waste",
+      "RTY cannot be computed when rework exists"
+     ],
+     "answer": 2,
+     "explain": "RTY subtracts scrap and rework from each step's yield, so it falls below FTY and reveals waste that first-time yield hides."
+    }
+   ],
+   "takeaways": [
+    "Standard deviation quantifies variation; use the population formula (÷N) or the sample formula (÷(N−1)) depending on your data.",
+    "The Pareto principle means a vital few causes drive most effects—Pareto charts expose them and often reveal low-hanging fruit.",
+    "VOC campaigns need the right tool and question format; Likert scales convert opinions into analyzable numbers.",
+    "DPMO, DPU, FTY, and RTY each answer a different quality question; RTY uniquely exposes rework waste.",
+    "Removing variation only helps if the process is already functional—fix the recipe first, then make it consistent."
+   ]
+  },
+  {
+   "id": "ch07",
+   "title": "Approaching the Problem",
+   "bookPage": 88,
+   "summary": "This chapter teaches how to frame a problem as a y = f(x) function, drill to root causes with the 5 Whys, and write a strong problem statement that answers where, when, what, how measured, and how much it costs. It ends with objective statements and the discipline of scope to prevent scope creep.",
+   "sections": [
+    {
+     "heading": "Problems as Functions: y = f(x)",
+     "paras": [
+      "Every problem, in Six Sigma, is treated as a function: Y — the problem or outcome — depends on X, the causes or inputs. Typically several Xs drive one Y, and the finer the analysis gets, the more mathematical the relationship becomes — to the point of being graphable. In an HVAC example, a manager whose five representatives averaged 1.75 times the handling time of company peers traced, through research, two root causes: excessive talking and insufficient training. Restated, the extra time was a function of excessive talking and training gaps, leaving him two concrete causes to work on."
+     ]
+    },
+    {
+     "heading": "The 5 Whys",
+     "paras": [
+      "With the 5 Whys, a brainstorming tool, you keep asking why at ever-finer detail until the root cause appears. In the hamburger case, diners unhappy with the food were traced to undercooked hamburgers, which in turn came from a miscalibrated grill — itself the result of a new grill cook who had never been shown how to calibrate it. That fourth question revealed the fix, and a fifth ('why wasn't he trained?') showed the answer: put a consistent training policy in place as the control. Any team that knows the process can finish a 5 Whys session inside an hour, making it a cheap tool for nearly any problem — above all those involving human interactions. Sessions open with a broad statement of the problem and bring in subject-matter experts who work close to the process."
+     ]
+    },
+    {
+     "heading": "Writing the Problem Statement",
+     "paras": [
+      "A strong problem statement is like a 30-second elevator pitch, answering: where and when the problem occurred, what process it involves, how it is measured, and what it costs. The California distribution center example nails all five: 15,000 of 108,000 packages returned (13.8 percent versus the accepted 7 percent), costing $372,000 in a quarter—potentially $1.4 million a year. The weak Canton bakery statement omits time, measurement, and magnitude, and improperly drifts into root-cause speculation. A good test: could a stranger answer every checklist question from your statement alone? Strong problem statements also let teams write specific objective statements—such as reducing Jacksonville call-center answer-speed violations 50 percent in three months, saving $100,000 a month—which set expectations and prevent misunderstanding."
+     ]
+    },
+    {
+     "heading": "Scope and Scope Creep",
+     "paras": [
+      "Scope draws the line around a project — what counts as included, and what does not — starting from the problem statement and the goal statement. No Six Sigma project runs forever: its goal is specific, challenging, and attainable, and the project ends when that goal has been reached. Scope creep sets in when teams pursue perfection without limit, chase unrealistic goals, or wander into problems outside scope. Suppose the distribution center project turns up a packing step bleeding $50,000 a month: unless that step is causing the returns, it falls outside scope — the team records it and reports it so some future project can take it on. Holding scope takes discipline, and a strong problem statement is where that discipline starts."
+     ]
+    }
+   ],
+   "keyTerms": [
+    {
+     "term": "y = f(x)",
+     "definition": "The Six Sigma framing of problems as functions: the outcome Y is a function of one or more input causes X."
+    },
+    {
+     "term": "5 Whys",
+     "definition": "A brainstorming tool asking successive why questions to drill from a symptom to the root cause, usually within five questions."
+    },
+    {
+     "term": "Problem statement",
+     "definition": "A concise, factual description of a problem covering where, when, what process, how measured, and the cost or magnitude."
+    },
+    {
+     "term": "Objective statement",
+     "definition": "A specific project goal derived directly from the problem statement, defining what success looks like."
+    },
+    {
+     "term": "Scope",
+     "definition": "The definition of what is included—and excluded—in a process improvement project."
+    },
+    {
+     "term": "Scope creep",
+     "definition": "The uncontrolled expansion of a project beyond its original goals, caused by chasing infinite perfection or out-of-scope problems."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Customer wait times at a bank are excessive because employees are distracted by a new notification system. Written as a y = f(x) statement, what is the X?",
+     "choices": [
+      "Customer wait times",
+      "The excessive wait outcome",
+      "Technology distractions for employees",
+      "The bank's profit margin"
+     ],
+     "answer": 2,
+     "explain": "In y = f(x), Y is the problem or outcome (wait times) and X is the cause or input (technology distractions)."
+    },
+    {
+     "q": "A 5 Whys session on undercooked hamburgers reaches 'the new grill cook was never trained on calibration.' The team asks one more 'why' and decides to build a consistent training policy. Why is that fifth question valuable?",
+     "choices": [
+      "It proves the root cause was actually the cook's attitude",
+      "It moves the team toward a long-term control so the problem doesn't recur with the next hire",
+      "It eliminates the need for a problem statement",
+      "It confirms the grill should be replaced"
+     ],
+     "answer": 1,
+     "explain": "In a Six Sigma setting, once an additional why begins pointing at controls or long-term fixes that stop the problem from coming back, the question has done its job."
+    },
+    {
+     "q": "Which problem statement is strongest?",
+     "choices": [
+      "The bakery is producing undercooked bread and customers are unhappy",
+      "The Ohio call center has an SLA issue costing about $9,000 per day",
+      "In Q1, the California distribution center's return rate hit 13.8% versus the 7% target, costing $372,000—potentially $1.4 million a year",
+      "Employees think the vacation approval system is frustrating"
+     ],
+     "answer": 2,
+     "explain": "Only this statement covers where, when, what, how measured, and the cost magnitude, and it avoids speculating about root causes."
+    },
+    {
+     "q": "Midway through a returns-reduction project, the team finds a packing process wasting $50,000 a month on excess material—but packing doesn't cause returns. What should the team do?",
+     "choices": [
+      "Add the packing fix to the current project, since it saves money",
+      "Expand the goal statement to cover both returns and packing costs",
+      "Note and report the issue for a future project, and keep the current scope",
+      "Stop the project until leadership approves a new budget"
+     ],
+     "answer": 2,
+     "explain": "The packing issue is out of scope; pursuing it would be scope creep. The team documents it so a future project can address it."
+    }
+   ],
+   "takeaways": [
+    "Every Six Sigma problem can be framed as y = f(x): an outcome driven by one or more input causes.",
+    "The 5 Whys drills from a general complaint to a root cause in under an hour, and a final why often points to a long-term control.",
+    "A strong problem statement answers where, when, what process, how measured, and what it costs—without proposing solutions.",
+    "Specific problem statements enable specific objective statements, which set expectations and prevent misunderstanding.",
+    "Scope discipline means recording out-of-scope discoveries for future projects rather than chasing them now."
+   ]
+  }
+ ]
+}

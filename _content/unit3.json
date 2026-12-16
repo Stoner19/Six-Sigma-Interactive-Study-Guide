@@ -1,0 +1,364 @@
+{
+  "unit": 3,
+  "unitTitle": "Advanced DMAIC",
+  "chapters": [
+    {
+      "id": "ch13",
+      "title": "Define",
+      "bookPage": 166,
+      "summary": "The Define phase is covered here: teams draft a project charter fixing expectations, scope, metrics, and what the team commits to. Three Define tools - Stakeholder Analysis, In/Out of the Box, plus the Is/Is Not Matrix - are introduced, and the chapter ends with a tollgate checklist for moving into Measure.",
+      "sections": [
+        {
+          "heading": "The Project Charter",
+          "paras": [
+            "The **project charter** records the problem statement, CTQ metrics, who is on the team and in what role, customers inside and outside the organization, the sponsor or champion, and how long the project will run; it also formally notes that a process is passing into the Six Sigma team's control. Rather than a jotting made on day one, it is the deliverable of Define as a whole, and keeping it to a concise one-page template preserves readability.",
+            "Among the essential pieces is the **business case**, giving the reasons the project matters at this moment (the problem statement covers where, when, and how; the why falls to the business case), and the **scope**, which demands firm boundaries - describing it as 'starting at order placement and finishing when the boxed order goes out for shipment' works better than fuzzy stage labels. Time commitments belong on the charter as percentages - a Black Belt at 100 percent, an SME at 10 percent, say - and money benefits deserve conservative estimates: promise $500,000 and deliver $80,000, and the blame is yours."
+          ]
+        },
+        {
+          "heading": "Ground Rules and Charter Review",
+          "paras": [
+            "Ground rules should be written and approved by all members so no one can later claim ignorance, but rule-setting is not fully democratic: the Black Belt dictates critical items like confidentiality and attendance, while the team votes on meeting frequency and times. Consistent weekly meeting slots work best when the project allows.",
+            "Before seeking approval, teams should review the charter against questions such as: are goals, finances, and timelines challenging but realistic; can everyone devote their committed time; is the sponsor influential enough; will auxiliary departments support the work; and will the team have freedom to implement its solution? A no answer signals a foundation for failure that should be fixed before moving on."
+          ]
+        },
+        {
+          "heading": "Define Toolset",
+          "paras": [
+            "A **Stakeholder Analysis** plots people on a grid of power (vertical) versus interest (horizontal). Top-right **key players** receive tollgate reports; top-left stakeholders are **kept satisfied** because they hold power but little interest; bottom-right stakeholders are **kept informed** and can act as goodwill ambassadors; bottom-left needs only **minimal effort** via general communications.",
+            "Using the In/Out of the Box technique, process elements are brainstormed onto sticky notes and then placed as in scope, out of scope, or on the line awaiting permission. With the **Is/Is Not Matrix**, paired questions tighten scope - for failing furnaces: the south plant, not north or east; steam furnaces, not wood; January 2015, not earlier. Define wraps up with a complete project statement, charter, process map, VoC grasp, and a shared definition of success."
+          ]
+        }
+      ],
+      "keyTerms": [
+        { "term": "Project charter", "definition": "A short document setting expectations for a project, including the problem statement, CTQs, team roles, sponsor, and duration." },
+        { "term": "Business case", "definition": "A short statement of the financial drivers explaining why a project should be undertaken now." },
+        { "term": "Scope", "definition": "A firm statement of where a process or problem starts and stops, plus what falls inside the project and what stays outside." },
+        { "term": "Stakeholder analysis", "definition": "A grid plotting stakeholders by power and interest to determine how the team should engage each one." },
+        { "term": "In and Out of the Box method", "definition": "A brainstorming exercise that sorts process elements as in scope, out of scope, or on the line." },
+        { "term": "Is/Is Not matrix", "definition": "A tool defining scope or problem information by listing where, what, and when a problem is and is not." },
+        { "term": "Gantt chart", "definition": "A bar chart displaying project phases across time, useful for a one-page charter schedule." }
+      ],
+      "quiz": [
+        {
+          "q": "A charter's problem statement notes the process costs $20,000 a month in errors. What does the business case add?",
+          "choices": ["A list of which team members own each task", "An explanation of why that loss matters and why the project must be run now", "A Gantt chart of the project schedule", "The statistical method that will verify the root cause"],
+          "answer": 1,
+          "explain": "Where, when, and how come from the problem statement; answering why is the business case's job, covering why the loss matters and why the project should rank first."
+        },
+        {
+          "q": "In a stakeholder analysis, a procurement manager can approve the new packing tape the team needs but has little interest in the project overall. Where do they fall and how should the team engage them?",
+          "choices": ["Key player; report at every tollgate", "Keep satisfied; consult when the team needs their power over resources", "Keep informed; send newsletters and goodwill updates", "Minimal effort; general email updates only"],
+          "answer": 1,
+          "explain": "High power with low interest places a stakeholder in the top-left keep-satisfied quadrant, to be consulted when their power is needed."
+        },
+        {
+          "q": "A team using an Is/Is Not matrix finds the furnace problem occurs only at the south plant, only on steam furnaces, and only since January 2015. What does this give them?",
+          "choices": ["A verified root cause", "Clear scope plus a launch point for collecting data", "Proof that the north and east plants need audits", "A completed project charter"],
+          "answer": 1,
+          "explain": "The matrix narrows scope to south-plant steam furnaces and provides a start date for data collection; it does not verify a cause."
+        },
+        {
+          "q": "A Black Belt estimates a project will save $500,000 in year one to win approval, knowing the realistic figure is closer to $80,000. Why is this a mistake?",
+          "choices": ["Financial benefits belong in the scope statement, not the business case", "Sponsors discount all first-year estimates by 85 percent", "The one answering for it when only $80,000 arrives is the Black Belt; estimates deserve caution", "The charter must list financial benefits as a range approved by the leadership council"],
+          "answer": 2,
+          "explain": "Inflate the financial estimates and the shortfall becomes your responsibility; under-promising and over-performing nearly always serves you better."
+        }
+      ],
+      "takeaways": [
+        "The charter is the outcome of the whole Define phase and should be concise, often one page.",
+        "Scope needs hard, specific boundaries approved and backed by the sponsor.",
+        "Financial estimates should be conservative; you answer for shortfalls in your own numbers.",
+        "Stakeholder analysis sorts people into key player, keep satisfied, keep informed, and minimal effort quadrants.",
+        "A Define tollgate requires a project statement, charter, process map, VoC understanding, and agreed success measures."
+      ]
+    },
+    {
+      "id": "ch14",
+      "title": "Measure",
+      "bookPage": 178,
+      "summary": "Here is the Measure phase: an FMEA ranks risks on severity, occurrence, and detection; data gets classified as discrete or continuous; measurement systems are validated through MSA and Gage R&R; sampling approaches are discussed; and a graphical baseline metric, a run chart for instance, is produced.",
+      "sections": [
+        {
+          "heading": "FMEA",
+          "paras": [
+            "A **Failure Modes and Effects Analysis** rates each potential failure on severity (SEV, 1 to 10), occurrence (OCC, 1 to 10), and detection (DET, 1 to 10, where 10 means no detection at all), then multiplies them into a **risk priority number**. Columns 1-9 are typically completed in Measure; recommended actions and rescoring belong to Improve.",
+            "For the refund-processing example, a refund amount keyed in incorrectly earned SEV 8, OCC 10, DET 7 - an RPN of 560 - whereas a defective printed check scored 9 x 1 x 2 = 18, so the entry error is tackled first. Once improvements land, scores are recalculated; an RPN that stayed put signals a change that failed to help."
+          ]
+        },
+        {
+          "heading": "Data Types and Levels",
+          "paras": [
+            "Discrete data are categorical - ordinal, nominal, or binary/attribute - and display on Pareto, pie, and bar charts. Continuous data are quantitative, measured in units, and display on histograms, box plots, and run/control charts. When a choice exists, prefer continuous: it carries more information and precision, and discrete data usually cannot be converted back to continuous. Monitoring freezer temperature every 10 minutes beats a tick sheet of 40s-80s ranges.",
+            "The four levels of data are **nominal** (labels with no scale; central tendency is the mode), **ordinal** (ranked categories like the FMEA scales; mode or median), **interval** (meaningful differences, like degrees), and **ratio** (an absolute zero; force, DPMO, voltage, height). Higher levels permit richer statistical analysis."
+          ]
+        },
+        {
+          "heading": "Measurement Systems and Sampling",
+          "paras": [
+            "**Measurement systems analysis** checks bias, resolution, linearity, stability, and repeatability/reproducibility. Resolution follows the **10-bucket rule** - measure to a tenth of the required tolerance (a 5 mm pipe tolerance needs 0.5 mm resolution). Linearity errors across a range can sometimes be corrected mathematically, such as 8.5 - ((8.5-5) x .25) = 7.625 for a drifting scale.",
+            "**Gage R&R** tests repeatability (one appraiser matches their own results) and reproducibility (appraisers match each other); attribute tests use pass/fail samples repeated in randomized order, and variable test results are judged against pass, caution, and fail zones. Sample randomly - simple random, stratified, or sequential - because convenience and judgment sampling introduce error that cannot be calculated. A baseline metric is then presented graphically, often as a **run chart** with a median line."
+          ]
+        }
+      ],
+      "keyTerms": [
+        { "term": "FMEA", "definition": "Failure Modes and Effects Analysis: a spreadsheet that rates failures by severity, occurrence, and detection to compute a risk priority number." },
+        { "term": "RPN", "definition": "Risk priority number: SEV times OCC times DET, used to rank which potential failures to address first." },
+        { "term": "Discrete data", "definition": "Categorical (qualitative) data of the nominal, ordinal, or binary type." },
+        { "term": "Continuous data", "definition": "Quantitative data measured in units, offering more information and precision than discrete data." },
+        { "term": "Ratio data", "definition": "The highest data level, with an absolute zero point, such as voltage, height, or DPMO." },
+        { "term": "Gage R&R", "definition": "A test of a measurement system's repeatability and reproducibility, usually with human appraisers." },
+        { "term": "10-bucket rule", "definition": "A resolution rule of thumb: measure to a tenth of the tolerance the process requires." },
+        { "term": "Run chart", "definition": "A line plot of a variable over time, often with a median line, used to display baseline performance." }
+      ],
+      "quiz": [
+        {
+          "q": "An FMEA row rates a failure SEV 8, OCC 10, DET 7. What is the risk priority number?",
+          "choices": ["25", "56", "560", "5,600"],
+          "answer": 2,
+          "explain": "RPN is SEV times OCC times DET, so 8 x 10 x 7 = 560."
+        },
+        {
+          "q": "A team can monitor room temperature either by recording exact degrees every 10 minutes or by a tick sheet marking whether it was in the 40s-80s each hour. Why choose continuous recording?",
+          "choices": ["Discrete data cannot be displayed graphically", "Continuous data provides more information and precision, and can be converted to discrete later but not vice versa", "Tick sheets violate the 10-bucket rule", "Ordinal data is required for run charts"],
+          "answer": 1,
+          "explain": "Continuous data carries more information and precision, and in most cases discrete data cannot be converted back to continuous."
+        },
+        {
+          "q": "In an attribute Gage R&R, why are samples presented a second time in randomized order?",
+          "choices": ["To increase the effective sample size", "So appraisers cannot simply repeat what they remember recording the first time", "To convert attribute data into variable data", "To test linearity of the measurement system"],
+          "answer": 1,
+          "explain": "Randomizing order on the second trial prevents appraisers from defaulting to their remembered first answers."
+        },
+        {
+          "q": "Pipes must measure within 5 mm to perform correctly. Per the 10-bucket rule, what resolution should the measuring tool have?",
+          "choices": ["1 mm", "0.5 mm", "0.05 mm", "5 mm"],
+          "answer": 1,
+          "explain": "Per the 10-bucket rule, derive measurement resolution by dividing what is required by ten: 5 mm / 10 = 0.5 mm."
+        }
+      ],
+      "takeaways": [
+        "FMEA scores of SEV x OCC x DET rank which potential failures deserve attention first.",
+        "Prefer continuous data when possible: more information, more precision, and one-way convertibility.",
+        "Nominal, ordinal, interval, and ratio levels determine which statistics and central tendencies apply.",
+        "MSA covers bias, resolution, linearity, stability, and Gage R&R before trusting any data.",
+        "Use random sampling strategies - never convenience or judgment sampling - and present the baseline metric graphically."
+      ]
+    },
+    {
+      "id": "ch15",
+      "title": "Analyze",
+      "bookPage": 200,
+      "summary": "This chapter presents the Analyze phase's root cause toolkit: fishbone diagrams for brainstorming causes, root cause verification matrices, and graphical analysis with Pareto charts and box plots. It closes with an overview of statistical tools - hypothesis testing, regression, and design of experiments - covered in depth in later units.",
+      "sections": [
+        {
+          "heading": "Fishbone Diagrams",
+          "paras": [
+            "A **fishbone (cause and effect) diagram** sketches a fish skeleton with the problem at the head and branches for People, Process/Machine, Materials, and Procedure/Method - often adding Equipment and Environment. Teams brainstorm causes per category on sticky notes, pair the exercise with 5 Whys for depth, discard invalid ideas, and circle the most likely root causes for further investigation.",
+            "In a bakery example on burnt cakes, the procedure branch revealed inconsistent baking times and vague instructions; repeated whys traced the vagueness to new cakes added without updating instructions. The idea that staff were not paying attention was crossed off because the ovens had alarms. Verifying each cause can then be documented in a **root cause verification matrix** - for instance, a run chart of temperature to confirm ovens run hot."
+          ]
+        },
+        {
+          "heading": "Graphical Analysis",
+          "paras": [
+            "**Pareto charts** apply the 80/20 rule to focus on the vital few: a medical billing team looking at claims denials drills into the top reasons, duplicate claim and timely filing, then re-paretos timely-filing denials by payer to find payers A and B cause the bulk of the problem. Minor categories are lumped together as 'others.'",
+            "**Box plots** show the 25th, 50th, and 75th percentiles, whiskers, and outlier dots, letting teams compare distributions - children's mile times were tighter but slower than adults', and a dual-monitor pilot visibly beat single monitors. When comparing attributes this way, change only one thing at a time; and since visual differences are not always this obvious, box plots are often just a starting point before hypothesis testing."
+          ]
+        },
+        {
+          "heading": "Statistical Analysis Preview",
+          "paras": [
+            "With **hypothesis testing**, conclusions about a population come from sample data, and alpha-risk plus beta-risk ride along; the **p-value** gives the probability of observing results at least as extreme as those gathered, assuming the null hypothesis is true, and it is judged against alpha - below alpha the null is rejected, above it the null stands. **Correlation and regression analysis** put numbers on how an independent variable relates to a dependent one - a bakery team regressed cake doneness ratings on oven temperature and watched the data trace a rising trend line closely.",
+            "Relationships that get complicated, or several variables at once, call for **design of experiments (DoE)** run in software such as Minitab, which supplies the fine-grained certainty teams want before picking solutions. Exiting the Analyze tollgate takes prioritized root causes - statistically supported wherever feasible - plus sponsor agreement to proceed into Improve."
+          ]
+        }
+      ],
+      "keyTerms": [
+        { "term": "Root cause analysis", "definition": "The Analyze-phase activity of identifying the underlying causes of a problem or defect." },
+        { "term": "Fishbone diagram", "definition": "A cause-and-effect brainstorming diagram shaped like a fish skeleton, with branches for people, process, materials, and procedure." },
+        { "term": "Root cause verification matrix", "definition": "A document recording each possible root cause, its verification method, the reason for that method, and results." },
+        { "term": "Box plot", "definition": "A graph showing the 25th, 50th, and 75th percentiles, whiskers, and outliers to compare distributions." },
+        { "term": "Hypothesis testing", "definition": "Testing that uses sample data to reach conclusions about a population while allowing for error risk." },
+        { "term": "P-value", "definition": "The probability of obtaining results at least as extreme as those observed, assuming the null hypothesis is true; a p-value below alpha rejects the null." },
+        { "term": "Regression analysis", "definition": "An analysis of how a single independent variable relates to a single dependent one, with both numeric." },
+        { "term": "Design of experiments", "definition": "A statistical method, run in software like Minitab, for analyzing complex or multi-variable relationships with certainty." }
+      ],
+      "quiz": [
+        {
+          "q": "A bakery team suggests staff negligence causes burnt cakes, but learns ovens sound alarms when baking time ends. What should the team do with that idea?",
+          "choices": ["Circle it as a high-priority root cause", "Move it to the People branch for safekeeping", "Remove or cross it out, since it is not valid", "Verify it with a box plot of bake times"],
+          "answer": 2,
+          "explain": "During fishbone review, causes that do not prove valid after discussion are removed or crossed out."
+        },
+        {
+          "q": "A Pareto chart shows duplicate claims and timely filing drive most denials; a second Pareto by payer shows A and B cause most timely-filing denials. What does this drill-down pattern illustrate?",
+          "choices": ["The 5 Whys method applied to data", "Using Pareto analysis repeatedly to narrow from broad causes to specific ones", "Hypothesis testing with alpha and beta risk", "A box plot comparison of payer distributions"],
+          "answer": 1,
+          "explain": "Like drilling down with 5 Whys, running Pareto charts one after another drills down toward the vital few."
+        },
+        {
+          "q": "On a box plot of children's mile times, one dot sits far above the whiskers at 29 minutes because that child was walking with an injury. How should the team treat it?",
+          "choices": ["Keep it - every plotted point deserves representation", "Exclude it from further analysis, because the outlier is explained", "Recalculate the plot without whiskers", "Convert it to nominal data"],
+          "answer": 1,
+          "explain": "An outlier with a discoverable explanation can be set aside and left out of later analysis."
+        },
+        {
+          "q": "A team wants to know whether oven temperature predicts cake doneness. Which Analyze tool fits, and what must be true of the data?",
+          "choices": ["Fishbone diagram; causes must be categorical", "Pareto chart; causes must be ranked", "Regression analysis; both variables must be numeric", "Design of experiments; only one variable may be present"],
+          "answer": 2,
+          "explain": "Regression defines the relationship between an independent and dependent variable, and both must be in numerical format."
+        }
+      ],
+      "takeaways": [
+        "Fishbone diagrams organize brainstormed causes into categories and pair naturally with 5 Whys.",
+        "Document every root cause verification - method, rationale, and result - in a matrix.",
+        "Pareto charts focus effort on the vital few causes and can be drilled down repeatedly.",
+        "Box plots reveal distribution differences and outliers visually, but are often only a starting point.",
+        "Hypothesis testing, regression, and DoE provide the statistical certainty needed before Improve."
+      ]
+    },
+    {
+      "id": "ch16",
+      "title": "Improve",
+      "bookPage": 215,
+      "summary": "This chapter covers selecting and validating solutions: the solutions selection matrix scoring effectiveness, feasibility, and cost-benefit; financial analysis via payback and net present value; piloting solutions before full rollout; and planning implementation through documentation, training, and transition.",
+      "sections": [
+        {
+          "heading": "Solutions Selection Matrix",
+          "paras": [
+            "A **solutions selection matrix** lists the problem statement, a validated root cause, brainstormed potential solutions, and practical methods, then rates each solution 1-10 on **effectiveness** (how well it eliminates the root cause), **feasibility** (effort required), and **cost-benefit**; the three scores are multiplied into an overall score for prioritization.",
+            "In the claims-denial example, front-desk demographic collection scored 7 x 7 x 5 = 245, a patient email portal only 1 x 5 x 3 = 15 because many patients lack email, clinician data entry 63 due to feasibility concerns, and a dedicated follow-up claims team 490 - the highest. The team implemented solutions one and four together, since the cheap first solution helped drive the success of the best one."
+          ]
+        },
+        {
+          "heading": "Cost-Benefit Analysis",
+          "paras": [
+            "The **payback method** divides implementation cost by annual financial benefits minus annual costs: a $50,000 project with $2,000 annual labor and $15,000 yearly benefits pays back in $50,000 / $13,000 = about 3.84 years. Benefits include savings and avoided customer loss, not just revenue.",
+            "**Net Present Value** discounts future cash flows because money later is worth less than money now: NPV = cash flow / (1 + i)^t minus the initial investment. A model investing $40,000 upfront with cash flows of $13,000, $28,000, and $43,000 discounted at 5 percent yields about $34,922.79 in today's dollars; a positive NPV means the project should create value."
+          ]
+        },
+        {
+          "heading": "Piloting and Implementation",
+          "paras": [
+            "A **pilot** means trying a solution on a limited scale in a live setting - confined by scope (one region, team, or set of machines) or duration - which saves resources, checks that results match expectations, permits troubleshooting at small scale, and collects input from staff beyond the team. Bias creeps in when only your strongest performers or most agreeable customers get picked; minor or readily reversible changes can go un-piloted provided they are documented and measured.",
+            "Pilot results are analyzed with hypothesis testing and graphical analysis before full rollout. Implementation then follows an action plan covering documentation (SOPs, reference documents), training (train key SMEs or delegates who train others), and transition planning toward the process owner. Simple or small changes can skip a pilot if well documented, but large, expensive, or hard-to-reverse changes should always be piloted."
+          ]
+        }
+      ],
+      "keyTerms": [
+        { "term": "Solutions selection matrix", "definition": "A tool that ranks potential solutions by effectiveness, feasibility, and cost-benefit, multiplied into an overall score." },
+        { "term": "Effectiveness", "definition": "A 1-10 rating of how well a solution eliminates a root cause." },
+        { "term": "Feasibility", "definition": "A 1-10 rating of how practical a solution is given the effort and resources required." },
+        { "term": "Payback analysis", "definition": "A simple cost-benefit method: implementation cost divided by annual benefits minus annual costs, giving years to break even." },
+        { "term": "Net Present Value", "definition": "A financial measure discounting future cash flows to today's dollars: cash flow / (1 + i)^t minus initial investment." },
+        { "term": "Pilot", "definition": "A solution tried at limited scale or duration in a real setting ahead of full rollout." },
+        { "term": "Action plan", "definition": "A document tracking implementation tasks, owners, and due dates during the Improve phase." }
+      ],
+      "quiz": [
+        {
+          "q": "A solution rates 7 on effectiveness, 7 on feasibility, and 5 on cost-benefit. What is its overall score in the solutions selection matrix?",
+          "choices": ["19", "245", "35", "Cannot be computed without the other solutions' scores"],
+          "answer": 1,
+          "explain": "The three ratings are multiplied: 7 x 7 x 5 = 245."
+        },
+        {
+          "q": "Implementation runs $50,000, ongoing labor adds $2,000 yearly, and benefits are forecast at $15,000 per year. When does payback analysis say the project covers its cost?",
+          "choices": ["About 3.3 years", "About 3.84 years", "About 5 years", "About 7.7 years"],
+          "answer": 1,
+          "explain": "$50,000 / ($15,000 - $2,000) = $50,000 / $13,000, approximately 3.84 years."
+        },
+        {
+          "q": "Why should a Six Sigma team avoid piloting a solution only with its best-performing employees or most loyal customers?",
+          "choices": ["It skews results; the full-scale solution must work for everyone", "Pilots are only valid with external customers", "Best performers refuse to give feedback", "It violates the payback analysis assumptions"],
+          "answer": 0,
+          "explain": "Biasing the pilot audience hides problems, since the solution will eventually be used by everyone, not just top performers."
+        },
+        {
+          "q": "In the claims-denial matrix, the follow-up claims team scored highest (490) and front-desk data collection scored 245. What did the team decide?",
+          "choices": ["Implement only the highest-scoring solution", "Implement both, because the low-effort solution supports the success of the best one", "Reject both because neither reached 500", "Re-run the matrix with different weights"],
+          "answer": 1,
+          "explain": "The team implemented solutions one and four together, since the first required so little effort and helped drive the success of the best solution."
+        }
+      ],
+      "takeaways": [
+        "Score solutions on effectiveness, feasibility, and cost-benefit, and multiply for an overall ranking.",
+        "Payback analysis gives a quick break-even estimate; NPV discounts future cash flows to today's value.",
+        "When NPV is positive, the project should generate value for the organization.",
+        "Pilot large, expensive, or hard-to-reverse changes; keep pilot audiences unbiased.",
+        "Implementation rests on documentation, train-the-trainer rollout, and early transition planning."
+      ]
+    },
+    {
+      "id": "ch17",
+      "title": "Control",
+      "bookPage": 224,
+      "summary": "This chapter covers the Control phase: revisiting the FMEA, writing a control plan with specification limits and corrective actions, using visual management and SPC control charts with their eight out-of-control tests, and distinguishing control from capability via sigma level and Cpk.",
+      "sections": [
+        {
+          "heading": "Control Plans and Visual Management",
+          "paras": [
+            "Teams first revisit the **FMEA**, recalculating RPNs to confirm implemented solutions lowered risk and to surface the next improvement opportunity. They then write a **control plan** telling the process owner when to monitor, how, the acceptable range, and the corrective action - specifying CTQs, LSL and USL limits, units, methods, sample size, frequency, and where data is recorded. In the chocolate example, sugar addition is limited to 4.90-5.10 cups with a defined corrective action, and batch temperature to 105-110 F.",
+            "Corrective action should be built at the process level when possible, so operators fix issues themselves with minimal downtime. **Visual management** supports control with 5S, signs, auditing boards, color coding, and visual SOPs - like a coffee shop poster of drink recipes or pictorial instructions on copiers - so business staff can own and maintain the improvement."
+          ]
+        },
+        {
+          "heading": "SPC Control Charts",
+          "paras": [
+            "A **control chart** plots data with an x-bar line, one and two standard deviation bands, and control limits at three standard deviations: the **UCL** above and **LCL** below the mean, with zones C, B, and A in each direction. Eight tests flag an out-of-control process: one point beyond the limits (about 3 in 1,000 odds, act immediately); nine in a row on one side; six steadily rising or falling; fourteen alternating up and down; two of three in zone A; four of five in zone B or beyond; fifteen in a row in zone C (recalculate limits after improvement); and eight in a row on both sides of center avoiding zone C (possibly two mixed processes).",
+            "Automated dashboards are ideal for displaying charts; control limits describe the process's own variation and are not specification limits."
+          ]
+        },
+        {
+          "heading": "Control Versus Capability",
+          "paras": [
+            "A controlled process has little variation, but a **capable** process also centers its outputs on customer requirements. The sugar process could be in control at 3.5-3.6 cups per batch and still fail the 4.9-5.1 cup specification - control alone does not guarantee conformity.",
+            "**Sigma level** is the smaller of (USL - mean)/sigma or (mean - LSL)/sigma: with USL 5, LSL 3, sigma 0.25, and mean 4.2, the level is (5 - 4.2)/0.25 = 3.2. **Process capability (Cpk)** is sigma level divided by 3, here about 1.07. A Cpk of 1.33 equals sigma level 4, the minimum most customers will accept; many organizations under SPC aim for 2.0 with 1.5 as minimally acceptable. Control closes with celebration and reflection, capturing ideas for future projects."
+          ]
+        }
+      ],
+      "keyTerms": [
+        { "term": "Control plan", "definition": "A written document telling the process owner what to monitor, how, the acceptable range, and the corrective action to take." },
+        { "term": "LSL", "definition": "Lower specification limit: the bottom of the acceptable range for a measurement." },
+        { "term": "USL", "definition": "Upper specification limit: the top of the acceptable range for a measurement." },
+        { "term": "Control chart", "definition": "A statistical process control chart plotting data against the mean and control limits at three standard deviations." },
+        { "term": "UCL", "definition": "Upper control limit: the line three standard deviations above the mean on a control chart." },
+        { "term": "LCL", "definition": "Lower control limit: the line three standard deviations below the mean on a control chart." },
+        { "term": "Sigma level", "definition": "How many standard deviations separate the process mean from the closest specification limit." },
+        { "term": "Process capability (Cpk)", "definition": "Sigma level divided by 3; 1.33 corresponds to sigma level 4, the minimum most customers accept." }
+      ],
+      "quiz": [
+        {
+          "q": "A control chart shows fifteen points in a row within zone C above and below the center line, right after the team improved the process's variation. What does this suggest?",
+          "choices": ["A major problem requiring immediate shutdown", "Control limits have stopped applying and need recomputation against the new process parameters", "Two processes are being measured as one", "The process is alternating between two shifts"],
+          "answer": 1,
+          "explain": "Test seven - fifteen consecutive points inside zone C - indicates the improved process has outgrown the existing control limits, which need recomputing."
+        },
+        {
+          "q": "Sugar per batch measures 3.5-3.6 cups, comfortably inside the process's own control limits, yet the specification reads 4.90-5.10 cups. What does this demonstrate?",
+          "choices": ["The process is capable but not in control", "Though in control, the process cannot meet what customers require", "The control limits were set incorrectly", "Sigma level should be calculated from the control limits instead"],
+          "answer": 1,
+          "explain": "Control means low variation, but capability requires outputs centered on specification limits; this process is controlled yet not capable."
+        },
+        {
+          "q": "With a USL of 5, an LSL of 3, standard deviation 0.25, and process mean 4.2, what sigma level does the process have?",
+          "choices": ["3.2", "1.07", "4.0", "4.8"],
+          "answer": 0,
+          "explain": "Sigma level uses the nearest specification limit: (5 - 4.2)/0.25 = 3.2."
+        },
+        {
+          "q": "A single point falls outside the UCL on a control chart. What should the process owner do?",
+          "choices": ["Wait for nine more points before acting", "Take immediate action, since the odds of this occurring randomly are about 3 in 1,000", "Recalculate the control limits to include the point", "Check whether fourteen points are alternating up and down first"],
+          "answer": 1,
+          "explain": "A point outside the control limits - roughly a 3-in-1,000 random fluke - is proof of a major problem, and test one therefore demands immediate action."
+        }
+      ],
+      "takeaways": [
+        "Revisit the FMEA in Control to confirm RPNs dropped and to find the next improvement opportunity.",
+        "A control plan specifies CTQs, LSL/USL, measurement method, frequency, and corrective action.",
+        "Corrective action should live at the process level, letting operators fix issues with little downtime.",
+        "Learn the eight SPC tests; a single point beyond a control limit demands immediate action.",
+        "Control and capability are different: Cpk of 1.33 (sigma level 4) is the minimum most customers will accept."
+      ]
+    }
+  ]
+}

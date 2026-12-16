@@ -1,0 +1,354 @@
+{
+  "unit": 6,
+  "unitTitle": "Advanced Control",
+  "chapters": [
+    {
+      "id": "ch26",
+      "title": "Introduction to Minitab",
+      "bookPage": 429,
+      "summary": "This chapter introduces the Minitab interface and shows why statistical software complements hand and Excel calculations. It tours the three main windows (session, worksheet, and project), then walks through the Calc menu: generating random data, computing column or row statistics, and calculating probabilities from the normal and binomial distributions.",
+      "sections": [
+        {
+          "heading": "Why Minitab, and Why Still Learn the Math",
+          "paras": [
+            "Minitab ranks among the most popular statistical packages in Six Sigma practice: easy to learn, capable, and able to collapse analyses that once demanded many Excel steps into a handful of clicks - for example, the Chi-Squared Goodness-of-Fit Test for normality. Software cuts effort and the risk of arithmetic slips, yet the fundamentals still matter. Lacking that grounding, you cannot assemble the presentations and explanations stakeholders expect; you would merely be letting Minitab decide for you. Statistics never lie, yet math has no way to weigh priorities that are not numerical; only you know the process, its goals, the resources on hand, and how much risk leadership will accept."
+          ]
+        },
+        {
+          "heading": "The Three Windows of the Interface",
+          "paras": [
+            "The **worksheet window** resembles an Excel sheet in both look and behavior; this is where you type or paste the data you plan to analyze. A project can hold several worksheets. Right-click a column to clear it, sort it, find and replace values, or open Format Column to adjust decimals and apply percentage, currency, or time formatting - important because Minitab shows three or four decimals by default, which makes no sense when you are counting, say, workers on a shift. Any column holding alphanumeric text is treated as text and cannot be used in calculations; text exists to label subgroups and charts.",
+            "Above the worksheet, the **session window** records every analysis and calculation: a bold heading names the test, followed by a summary and results - for example, a p-value of 0.893 from a 1-Sample Z test, which at alpha 0.05 leaves the null hypothesis standing. The **project window** behaves like Microsoft OneNote: a single project file can hold worksheets, reports, session output, and graphs, and lets you page back through every test you have already run."
+          ]
+        },
+        {
+          "heading": "The Calc Menu: Random Data and Column Statistics",
+          "paras": [
+            "Random data generation, column and row statistics, and probability calculations all live on the Calc menu. Calc > Random Data produces data that follow a distribution you pick - for instance, 30 rows of normal data with mean 5 and standard deviation 1.0 stored in C1. Handy when you lack data of your own for practice or want to compare your data against various distributions. Calc > Column Statistics computes a single statistic at a time: mean, standard deviation, min, max, range, median, plus sum of squares and N total, and so on. Dialog boxes usually show data columns on the left; double-click a column, or select it and click Select, to move it into an input box."
+          ]
+        },
+        {
+          "heading": "Probability Distributions: PDF and CDF",
+          "paras": [
+            "Two functions matter here. The **PDF** (probability density function) answers the chance of a random variable landing exactly on one value; the **CDF** (cumulative distribution function) answers the chance of landing at or below some value x. In the library checkout example (mean 5.5 minutes, standard deviation 3.028), Calc > Probability Distributions > Normal with input constant 5 returns a PDF of 0.129 and a CDF of 0.434, so the probability of exceeding 5 minutes is 1 - 0.434 = 0.566.",
+            "For binomial data, use Calc > Probability Distributions > Binomial, entering the number of trials and the event probability. For the chocolate box scenario of 20 chocolates with a 0.05 defect probability, the probability of exactly 2 defective chocolates is 0.189; a cumulative probability of 0.999 at 5 defects implies only a 0.001 chance of more than 5. You can compute many probabilities at once by entering the values 1 through 9 in a column and choosing input column instead of a constant. Always match the distribution to the data: binomial for consistent event probability across trials, normal for normal or approximately normal continuous data, and verify normality with Stat > Basic Statistics > Graphical Summary, checking the Anderson-Darling p-value against alpha of 0.05."
+          ]
+        }
+      ],
+      "keyTerms": [
+        {
+          "term": "Session window",
+          "definition": "The Minitab window where all analysis results and calculations are displayed, each with a bold header describing the test."
+        },
+        {
+          "term": "Worksheet window",
+          "definition": "The spreadsheet-style window in Minitab where data are entered, imported, and formatted for analysis."
+        },
+        {
+          "term": "Project window",
+          "definition": "The window that stores all worksheets, reports, graphs, and session history within a single Minitab project file."
+        },
+        {
+          "term": "PDF (probability density function)",
+          "definition": "How likely a random variable X is to land precisely on a single value in the data."
+        },
+        {
+          "term": "CDF (cumulative distribution function)",
+          "definition": "The chance that a randomly drawn data point comes out at or below a specified value x."
+        },
+        {
+          "term": "Event probability",
+          "definition": "The consistent probability that the event of interest occurs on each trial in a binomial distribution."
+        },
+        {
+          "term": "Graphical summary",
+          "definition": "A Minitab output under Stat > Basic Statistics combining a histogram, descriptive statistics, and the Anderson-Darling normality test."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "A Six Sigma analyst wants to know the probability that a shipment time is 5 minutes or less, given a normal distribution. Which Minitab calculation should she request?",
+          "choices": [
+            "Probability density (PDF)",
+            "Cumulative probability (CDF)",
+            "Random data generation",
+            "Column statistics"
+          ],
+          "answer": 1,
+          "explain": "A CDF reports the chance of a value falling at or below x, whereas a PDF reports the chance of landing precisely on that value."
+        },
+        {
+          "q": "Why does the book argue you should still learn the math behind Minitab's analyses?",
+          "choices": [
+            "Minitab cannot compute p-values without manual verification",
+            "Understanding the fundamentals lets you explain results and avoids letting software make decisions for you",
+            "Minitab results are only approximations of Excel calculations",
+            "Minitab requires you to enter formulas manually for each test"
+          ],
+          "answer": 1,
+          "explain": "Without understanding the calculations, you cannot build convincing presentations and would be relying on Minitab to decide for you."
+        },
+        {
+          "q": "A chocolate box holds 20 pieces, and any piece has a 0.05 chance of being defective. Minitab's binomial CDF evaluated at 5 defects returns 0.999. What is the chance of more than 5 defects?",
+          "choices": [
+            "0.999",
+            "0.001",
+            "0.189",
+            "0.566"
+          ],
+          "answer": 1,
+          "explain": "Since total probability equals 1, the chance of more than 5 defects is 1 - 0.999 = 0.001."
+        },
+        {
+          "q": "A graphical summary shows an Anderson-Darling normality test p-value of 0.486 with a 95 percent confidence level. What should you conclude?",
+          "choices": [
+            "The null hypothesis is rejected; the data do not follow a normal distribution",
+            "The null hypothesis is not rejected; treat the data as normal",
+            "The test is invalid because 20 data points is too few",
+            "The data follow a binomial distribution instead"
+          ],
+          "answer": 1,
+          "explain": "A normality test's null hypothesis states the data are normal; with p = 0.486 above alpha 0.05, we cannot reject it."
+        }
+      ],
+      "takeaways": [
+        "Minitab turns multi-step Excel analyses into a few clicks, saving time and reducing calculation errors.",
+        "The worksheet holds data, the session window shows results, and the project window stores everything in one file.",
+        "Use PDF for exact-value probabilities and CDF for less-than-or-equal probabilities, then subtract from 1 for greater-than questions.",
+        "Match the distribution to the data: binomial for trial-based defect data, normal for continuous approximately normal data.",
+        "Verify normality with the graphical summary and the Anderson-Darling test before using normal-based methods."
+      ]
+    },
+    {
+      "id": "ch27",
+      "title": "Graphs and Quality Tools in Minitab",
+      "bookPage": 454,
+      "summary": "This chapter tours the Graph menu and the quality tools under the Stat menu in Minitab. It covers scatter plots, histograms, dotplots, boxplots, interval plots, bar and pie charts, run and Pareto charts, and Gage R&R studies, emphasizing how Minitab's speed frees time for analysis rather than chart mechanics.",
+      "sections": [
+        {
+          "heading": "Why Graph in Minitab Instead of Excel",
+          "paras": [
+            "Excel covers many graphical needs, yet it usually falls short for Black Belts who lead projects. Its automated calculations are less capable and building charts takes more effort; time spent producing output is muda, or waste. Each chart shows the data from a different angle, so you might review four or five graphical views plus statistics before landing on a confident conclusion, and Minitab's quicker output frees time for that analysis. For dressing up bar and pie charts for presentation, Excel still wins, which is why many practitioners run the analysis in Minitab yet build certain display charts in Excel - particularly when colleagues lacking Minitab require editable files."
+          ]
+        },
+        {
+          "heading": "Scatter Plots, Histograms, and Dotplots",
+          "paras": [
+            "A **scatter plot** places each observation on X-Y axes and typically opens regression work, since it quickly reveals whether correlation is even possible. Graph > Scatterplots > Simple lets you assign Y and X variables; choose the with-regression variant to overlay a fitted line, and a rising line hints at correlation, though never at causation. A **histogram** displays the data's shape, and its with-fit option lays a normal curve over the bars to help judge the distribution - though samples of only about 20 points rarely justify firm conclusions.",
+            "A **dotplot** marks individual observations along one line and works well for smaller samples; teams can even sketch one on a whiteboard during meetings. A simple dotplot shows one measurement over a line, while stacked or grouped variants separate measurements by another variable - for example, work completed per hour grouped by employee or by shift. In the chapter example, the grouped dotplot makes it instantly clear that shift 2 employees turn out more per hour than shift 1."
+          ]
+        },
+        {
+          "heading": "Boxplots, Interval Plots, Bar and Pie Charts",
+          "paras": [
+            "**Boxplots** in Minitab render box-and-whisker diagrams without the editing Excel requires. One Y Simple graphs a single column, Multiple Ys Simple compares groups side by side, and One Y with Groups handles data where one column holds measurements and another holds category labels, supporting up to four categorical variables. In the three-group example, each group shows an outlier dot, progressively higher medians, and similarly sized boxes indicating roughly equal variance. **Interval plots** are built the same way and compare means and spread across groups but do not display outliers.",
+            "Bar and pie charts are created from values in a table, choosing the data column as the graph variable and the label column as the categorical variable. The counts-of-unique-values option lets Minitab tally occurrences for you, such as counting how often each error value 1 through 4 appears in 13 work samples. Chart options let you order bars by decreasing Y, Pareto-style, show values as a percent of total, or accumulate totals; pie charts can similarly be ordered by increasing volume, going clockwise from smallest to largest for easier comparison."
+          ]
+        },
+        {
+          "heading": "Quality Tools: Run Charts, Pareto Charts, and Gage Studies",
+          "paras": [
+            "Control, run, and Pareto charts sit under the Stat menu, not the Graph menu. A **run chart** shows data over time; Stat > Quality Tools > Run Chart plots subgroup points in gray and subgroup means in blue when you supply a subgroup size, such as 5 samples per hour, or plots all points individually with the subgroups-across-rows option. A **Pareto chart** can be built straight from raw categorical data, no totals required - reviewing 150 denied claims by denial reason, for example. Minitab treats attributes as distinct whenever spelling, spacing, or capitalization differs, so Timely Filing and timely filing are tallied separately; clean the data first. Once you reach ten or more attributes, roll the least frequent ones into an Other category after 90 or 95 percent.",
+            "Minitab also creates Gage R&R study worksheets via Stat > Quality Tools > Gage Study, letting you specify parts, operators, and replicates, and randomizing part presentation so operators cannot recall prior measurements. For a crossed study with multiple operators measuring all parts, Minitab generates charts comparing operators; in the Mike and Ann dollies example, nearly identical Xbar charts, interaction plots, and boxplots show the measurement system is working."
+          ]
+        }
+      ],
+      "keyTerms": [
+        {
+          "term": "Scatter plot",
+          "definition": "A graph of each data point on X-Y axes, often the first step in regression analysis to check for correlation."
+        },
+        {
+          "term": "Dotplot",
+          "definition": "A chart that marks each individual observation along one line, most useful with smaller samples."
+        },
+        {
+          "term": "Boxplot",
+          "definition": "A box-and-whisker diagram showing median, spread, and outliers for one or more groups of data."
+        },
+        {
+          "term": "Interval plot",
+          "definition": "A plot similar to a boxplot that compares means and confidence intervals across groups but does not show outliers."
+        },
+        {
+          "term": "Run chart",
+          "definition": "A chart showing data elements, or subgroup means and medians, plotted across time."
+        },
+        {
+          "term": "Pareto chart",
+          "definition": "A bar chart with a running percentage line that orders categories from most to least frequent to highlight the vital few causes."
+        },
+        {
+          "term": "Gage R&R study (crossed)",
+          "definition": "A measurement system analysis in which multiple operators each measure all parts multiple times to assess repeatability and reproducibility."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "A team plots its data and sees a regression line rising steadily on a scatter plot. What is the correct next step and interpretation?",
+          "choices": [
+            "Conclude x causes y and implement changes immediately",
+            "Take the result as a hint of possible correlation and test for it with regression",
+            "Discard the data because correlation proves nothing",
+            "Switch to a pie chart to confirm the relationship"
+          ],
+          "answer": 1,
+          "explain": "A rising regression line suggests correlation but not causation, so the team should follow up with a regression analysis."
+        },
+        {
+          "q": "Your data has one column of measurements and a second column of group labels. Which boxplot option fits this layout?",
+          "choices": [
+            "One Y Simple",
+            "Multiple Ys Simple",
+            "One Y with Groups",
+            "With Fit"
+          ],
+          "answer": 2,
+          "explain": "One Y with Groups takes the measurement column as the graph variable and the label column as the categorical variable, with up to four categorical variables allowed."
+        },
+        {
+          "q": "A quality team has raw claim denial reasons for 150 claims, with some entries spelled inconsistently. What must they do before running a Pareto chart in Minitab?",
+          "choices": [
+            "Total the counts in a table first, since Minitab requires frequencies",
+            "Standardize spelling, spacing, and capitalization, because Minitab counts variants as separate attributes",
+            "Convert the reasons to numerical codes",
+            "Combine all categories into one Other bucket manually"
+          ],
+          "answer": 1,
+          "explain": "Minitab differentiates attributes by spelling, spacing, and capitalization, so inconsistent entries distort the chart; no totals table is required."
+        },
+        {
+          "q": "In a Gage R&R study, why does Minitab randomize the order in which parts are presented to operators?",
+          "choices": [
+            "To shorten the total measurement time",
+            "To reduce the chance the operator remembers the measurement they previously recorded",
+            "To balance the number of parts each operator measures",
+            "To satisfy the normality assumption of the analysis"
+          ],
+          "answer": 1,
+          "explain": "Randomization prevents operators from recalling prior measurements, which would bias the repeatability assessment."
+        }
+      ],
+      "takeaways": [
+        "Minitab's speed at producing multiple charts frees time for analysis, while Excel remains useful for presentation-ready formatting.",
+        "Scatter plots with a regression line reveal possible correlation, which regression testing can then quantify.",
+        "Boxplots show medians, spread, and outliers; interval plots compare means and spread but omit outliers.",
+        "Pareto charts in Minitab work from raw categorical data, but entries must be spelled consistently or they count separately.",
+        "Gage R&R worksheets randomize part presentation and crossed studies verify that operators measure consistently."
+      ]
+    },
+    {
+      "id": "ch28",
+      "title": "The Stat Menu in Minitab",
+      "bookPage": 500,
+      "summary": "This chapter shows how to run descriptive statistics, regression, and hypothesis tests in Minitab's Stat menu. It walks through 1 Proportion, 1-Sample t, and 2-Sample t test examples, and stresses that the hard part is choosing the right test and checking the Options dialog, since Minitab remembers previous settings within a session.",
+      "sections": [
+        {
+          "heading": "Descriptive Statistics and Regression",
+          "paras": [
+            "Display Descriptive Statistics, found under Stat > Basic Statistics, computes the usual suspects - mean, standard deviation, and similar measures - in one pass, and you can tick precisely which statistics appear in the session window. Its companion, Store Descriptive Statistics, drops those same values into the worksheet for reference later, handy whenever a hypothesis test needs them as inputs.",
+            "To examine relationships between variables, Stat > Regression > Fitted Line Plot has you designate a response variable and a predictor variable - temperature over time, say - and returns the fitted line plot plus R-squared values to interpret using the correlation and regression concepts from earlier chapters. It quickly answers questions such as whether temperature correlates with time."
+          ]
+        },
+        {
+          "heading": "Where the Tests Live",
+          "paras": [
+            "The hypothesis tests you will use most often live under Stat > Basic Statistics: 1 Sample Z, then 1 Sample t, then 2 Sample t, then Paired t, then 1 Proportion, then 2 Proportion, then 1 Variance, then 2 Variance, and last the Normality Test. These cover discrete data or continuous data that are normally distributed. Continuous data that are not normal call for Stat > Nonparametrics, and a handful of means tests also appear under Stat > Equivalence Test. The Help menu's StatGuide mirrors the Minitab menu structure and supplies a dozen or so help pages per test."
+          ]
+        },
+        {
+          "heading": "Running Hypothesis Tests: Three Examples",
+          "paras": [
+            "With a **1 Proportion test**, a school administrator compares 38 failures among 142 students in a suspect classroom against the 20 percent failure rate seen elsewhere. Select summarized data, key in 38 events and 142 trials, tick the hypothesis test box, enter the hypothesized proportion in decimal form (0.20), set the alternative to greater than, then read off the p-value. With a **1-Sample t test**, a corn grower who has averaged 168 bushels per acre for five years checks whether the new average - 175 bushels across 500 acres, standard deviation 2.2 - is statistically different, supplying the sample size, mean, and standard deviation with 168 entered as the hypothesized mean.",
+            "With a **2-Sample t test**, a law firm compares minutes two attorneys' teams spend on tasks, placing each sample in its own column, keeping the hypothesized difference at 0 and the alternative as not equal because the question is only whether the teams differ. Every hypothesis test follows roughly the same recipe: supply raw data in columns or enter summarized data, remembering that proportion tests need rates, means tests need sample means and standard deviations, variance tests need sample variances, and several nonparametric tests use the median rather than the mean."
+          ]
+        },
+        {
+          "heading": "Watch the Options and Choose the Right Test",
+          "paras": [
+            "Make a habit of clicking Options to confirm the confidence level and alternative hypothesis. Minitab's defaults are 95 percent confidence (alpha 0.05) with a not-equal alternative, but within a session the program carries your earlier settings forward automatically - so a test can quietly run at the wrong confidence level or alternative if you forget to reset them. Check data for normality before hypothesis testing; the Basic Statistics graphical summary is the easy route. Rarely is the difficulty in running or reading the test; it lies in picking which test suits your data and scenario - worth reviewing in the hypothesis testing chapter - and the Minitab Assistant can help you choose."
+          ]
+        }
+      ],
+      "keyTerms": [
+        {
+          "term": "Display Descriptive Statistics",
+          "definition": "A Minitab function that computes common statistics such as mean and standard deviation at one time in the session window."
+        },
+        {
+          "term": "Store Descriptive Statistics",
+          "definition": "A Minitab function that writes descriptive statistics into the worksheet for reference during later analysis."
+        },
+        {
+          "term": "Fitted line plot",
+          "definition": "A Minitab regression output showing the fitted line and R-squared value for a response and predictor variable."
+        },
+        {
+          "term": "Summarized data",
+          "definition": "Entering test inputs as summary values, such as events and trials or sample size, mean, and standard deviation, instead of raw data columns."
+        },
+        {
+          "term": "Hypothesized proportion",
+          "definition": "The hypothesized proportion for a 1 Proportion test, typed as a decimal from 0 to 1."
+        },
+        {
+          "term": "Nonparametrics",
+          "definition": "The Stat menu section holding tests for nonnormally distributed continuous data."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "An administrator knows 38 of 142 students in one classroom failed, versus a 20 percent schoolwide rate. Which test fits, and how is the hypothesized proportion entered?",
+          "choices": [
+            "1-Sample t with 0.20 as the hypothesized mean",
+            "1 Proportion with summarized data and 0.20 entered as a decimal",
+            "2 Proportion with raw data in two columns",
+            "Paired t with the failure counts as pairs"
+          ],
+          "answer": 1,
+          "explain": "One proportion compared with a known rate means a 1 Proportion test using 38 events and 142 trials, with the hypothesized proportion entered as a decimal from 0 to 1."
+        },
+        {
+          "q": "A law firm wants to know only whether two teams differ in task time, with each team's data in its own column. How should the 2-Sample t test be set up?",
+          "choices": [
+            "Alternative hypothesis: greater than, hypothesized difference 0",
+            "Alternative hypothesis: not equal, hypothesized difference 0",
+            "Alternative hypothesis: less than, hypothesized difference 1",
+            "Summarized data with only the two sample means"
+          ],
+          "answer": 1,
+          "explain": "Testing for any difference means a not-equal alternative, and since no difference is assumed by default, the hypothesized difference stays at 0."
+        },
+        {
+          "q": "Why should you open the Options dialog even when running a familiar test in Minitab?",
+          "choices": [
+            "Options recalculates the descriptive statistics",
+            "Minitab remembers settings from earlier in the session and may apply a stale confidence level or alternative hypothesis",
+            "Options is the only place to select raw data columns",
+            "The Help menu is disabled unless Options is opened first"
+          ],
+          "answer": 1,
+          "explain": "Within a session, Minitab carries forward your previous confidence level and alternative hypothesis, so you must verify they still fit the new test."
+        },
+        {
+          "q": "Your continuous data fail a normality test. Where should you look for an appropriate hypothesis test in Minitab?",
+          "choices": [
+            "Stat > Basic Statistics",
+            "Stat > Nonparametrics",
+            "Graph > Histogram",
+            "Calc > Probability Distributions"
+          ],
+          "answer": 1,
+          "explain": "Discrete data and normal continuous data are handled by Basic Statistics; continuous data that are not normal belong on the Nonparametrics menu."
+        }
+      ],
+      "takeaways": [
+        "Display Descriptive Statistics computes all common statistics at once; Store Descriptive Statistics saves them to the worksheet.",
+        "Nearly all Minitab hypothesis tests follow the same steps: choose the test, supply raw or summarized data, set the alternative, and read the p-value.",
+        "Different tests need different summaries: proportions need rates, means tests need means and standard deviations, variance tests need variances, and some nonparametric tests use medians.",
+        "Always check Options because Minitab reuses your previous confidence level and alternative hypothesis within a session.",
+        "Test for normality first with the graphical summary; nonnormal continuous data point you to Stat > Nonparametrics."
+      ]
+    }
+  ]
+}

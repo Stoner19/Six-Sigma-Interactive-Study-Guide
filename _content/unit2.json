@@ -1,0 +1,359 @@
+{
+  "unit": 2,
+  "unitTitle": "Projects and Processes",
+  "chapters": [
+    {
+      "id": "ch8",
+      "title": "What is a Process?",
+      "bookPage": 97,
+      "summary": "Here a process is laid out as a sequence of steps turning inputs into outputs, with businesses described as webs of interconnected processes. The main parts of any process are covered, along with the SIPOC diagram - a flexible way to pin down all five SIPOC elements at any scale.",
+      "sections": [
+        {
+          "heading": "Layers of a Process",
+          "paras": [
+            "A **process** consists of ordered tasks or activities that together yield some end product, whether a good or a service. Picture a criminal defense law firm: it operates as one giant process that accepts defendants and cases and produces verdicts, bargains, or dismissals, and inside it sit hundreds of smaller processes.",
+            "Beyond the steps themselves, a full process definition includes **processing time** (real-time observation reveals more than documents - stocking during peak hours takes longest, so move it to non-peak times), **interdependencies** with upstream and downstream processes, and the **resources** someone must approve and pay for."
+          ]
+        },
+        {
+          "heading": "Process Components",
+          "paras": [
+            "Processes are made of inputs, outputs, events, tasks, and decisions. Inputs are anything entering the process, and they are often causal factors in defects: an oven that is too hot burns the cookies, bad circuit boards ruin the computers. Outputs are the products or services used by the customer, who may be external, internal, or even another process, such as a pharmacy data-entry process feeding the insurance billing process.",
+            "Events are predefined criteria that trigger a process - a compliance audit taking 80 labor hours might be triggered by any clerk-noted discrepancy, even a few dollars, meaning the process runs when it may not be valuable. Tasks are the physical or computerized actions, and decisions are rule-governed choices; informal rules invite variation, and variation leads to defects. Every process also generates **data**, which teams use to judge whether the process is in control."
+          ]
+        },
+        {
+          "heading": "The SIPOC Diagram",
+          "paras": [
+            "A **SIPOC** diagram works through five swim lanes, laying out Suppliers, Inputs, Process, Outputs, and its Customers. Teams favor it because it is quick, can be completed during a single brainstorming session attended by the process owner plus subject-matter experts, and works equally well for one labeling step inside a mail-order pharmacy or for a whole printing business.",
+            "Building one starts with drawing swim lanes, naming the process, and fixing its boundaries; the lanes are then filled in following the sequence Process, Outputs, Customers, Inputs, Suppliers, with the process limited to five to seven top-level verb-noun steps at most. The finished diagram should be validated with SMEs and the process owner. Real inputs differ from **enablers** - a conveyor or a drill, say - items the process needs in order to run but which it never transforms."
+          ]
+        }
+      ],
+      "keyTerms": [
+        { "term": "Process", "definition": "Tasks, steps, or activities carried out in a set order that together yield an end product or service." },
+        { "term": "Input", "definition": "Anything that enters a process and drives creation of an output; inputs are often causal factors in defects." },
+        { "term": "Event", "definition": "A specific, predefined criterion or action that causes a process to begin." },
+        { "term": "Enabler", "definition": "A resource such as machinery that a process requires to function but which is not transformed by the process." },
+        { "term": "SIPOC", "definition": "A diagram with five swim lanes that lays out a process's Suppliers, Inputs, Process, Outputs, and its Customers." },
+        { "term": "SME", "definition": "A subject matter expert closely familiar with a process who is invited to mapping and brainstorming sessions for their insight." },
+        { "term": "Process owner", "definition": "The person responsible for a process's performance, documentation, resources, and improvement opportunities." }
+      ],
+      "quiz": [
+        {
+          "q": "A compliance audit process averaging 80 labor hours is triggered whenever a clerk notes any account discrepancy, even one of a few dollars that was reconciled the same day. Which component of the process should the Six Sigma team examine as the likely problem?",
+          "choices": ["The tasks performed during the audit", "The event that triggers the process", "The outputs of the audit", "The process owner's metrics"],
+          "answer": 1,
+          "explain": "The event triggering the process causes it to run even when it is not valuable, so the event-process relationship is the problem."
+        },
+        {
+          "q": "When completing a SIPOC diagram, what is the recommended order for filling in the swim lanes?",
+          "choices": ["Suppliers, Inputs, Process, Outputs, Customers", "Process, Outputs, Customers, Inputs, Suppliers", "Inputs, Process, Outputs, Customers, Suppliers", "Customers, Outputs, Process, Inputs, Suppliers"],
+          "answer": 1,
+          "explain": "Best practice completes the lanes starting with the process and working outward to suppliers."
+        },
+        {
+          "q": "A factory shreds steel sheets to make metal parts. How should the cutting machine there be categorized?",
+          "choices": ["An input", "An enabler", "An output", "A decision"],
+          "answer": 1,
+          "explain": "Though the process cannot run without the machine, the machine itself neither enters the process nor is changed by it - that makes it an enabler."
+        },
+        {
+          "q": "A Six Sigma team improves a packaging process but the change slows the downstream shipping process. Why does this matter to the team?",
+          "choices": ["Process maps must record interdependencies to be valid", "Improvement is worthless if it hinders a downstream process and the organization as a whole", "Downstream processes must always approve upstream changes before implementation", "The team should have captured the change as a decision instead of a task"],
+          "answer": 1,
+          "explain": "Teams must know what relies on their process, because helping one process while hurting another does not help the organization."
+        }
+      ],
+      "takeaways": [
+        "A business is essentially one enormous process containing hundreds of smaller processes within it.",
+        "Inputs are often the causal factors behind defects, so defining them is central to Six Sigma work.",
+        "Customers and suppliers can be external, internal, or even other processes.",
+        "A SIPOC is scalable from a single automated step to an entire business and can be built in one brainstorming session.",
+        "Always validate the SIPOC with SMEs and the process owner before relying on it."
+      ]
+    },
+    {
+      "id": "ch9",
+      "title": "Quality",
+      "bookPage": 114,
+      "summary": "Quality is defined here through ISO 9000, and critical to quality (CTQ) characteristics are separated from critical to customer (CTC) ones, with the CTQ tree shown as a way of turning Voice of the Customer statements into measurable requirements. Coverage then turns to the cost of quality and cost of poor quality, plus how Six Sigma reduces both.",
+      "sections": [
+        {
+          "heading": "Quality and CTQs",
+          "paras": [
+            "Under ISO 9000, quality means how completely a set of inherent characteristics satisfies requirements - and those requirements can be stated, implied, or obligatory. They range from what customers expect, through regulatory demands such as PCI-DSS for banks and HIPAA for healthcare, up to brand expectations like the instantly recognizable identity Coca-Cola has built worldwide.",
+            "**CTQs** are the measurable factors that drive quality; **CTCs** are what the customer directly cares about, and CTQs are internal concerns that drive CTCs. A pants manufacturer controls fabric specs, measurements, and seam sewing (CTQs) so the customer simply experiences a comfortable fit. In a mobile app launch, platform requirements from Apple or Android become CTQs even though customers never mention them. CTQs often represent the few factors driving 80 percent of customer satisfaction."
+          ]
+        },
+        {
+          "heading": "The CTQ Tree",
+          "paras": [
+            "A **CTQ tree** converts VoC statements into metrics: it starts with a critical customer need, breaks it into drivers, and converts each driver into measurable requirements. For an HVAC company whose need is excellent service, drivers like friendly technicians, knowledgeable employees, and timely service become requirements such as calls returned same day 90 percent of the time and onsite arrival within 48 hours.",
+            "VoC data, measurements already in hand, and expert judgment should all be used to vet requirements. Ask two questions of them: would meeting them leave the customer satisfied, and could they actually be achieved in practice? If either answer is no, the requirements themselves or the process must be reworked."
+          ]
+        },
+        {
+          "heading": "Cost of Quality and Cost of Poor Quality",
+          "paras": [
+            "**CoPQ** is the cost of defects: external failure costs (repairs, returns, warranties, lost sales from ill will) plus internal failure costs (scrap, rework, delays). Hidden costs form an iceberg beneath the visible tip - lost loyalty and morale, scheduling conflicts, compliance fines, higher administrative costs. If poor quality costs $5,000 a month, a $20,000 project saving $3,000 a month pays for itself in seven months.",
+            "**CoQ** adds prevention costs (error-proofing, quality planning and training) and appraisal costs (inspections, audits, calibration) to CoPQ. In a Six Sigma company quality costs fall as sigma level rises, because quality is built into self-regulating processes rather than layered on through inspection - no quality staff could economically review millions of parts to reach 3.4 defects per million opportunities."
+          ]
+        }
+      ],
+      "keyTerms": [
+        { "term": "Quality", "definition": "Per ISO 9000, the extent to which inherent characteristics of a set satisfy requirements." },
+        { "term": "CTQ", "definition": "A critical to quality characteristic: a measurable factor that is a major driver of quality and customer satisfaction." },
+        { "term": "CTC", "definition": "A critical to customer characteristic: a factor the customer directly cares about, driven by internal CTQs." },
+        { "term": "CTQ tree", "definition": "A diagram that breaks a critical customer need into drivers and then into measurable requirements." },
+        { "term": "CoPQ", "definition": "Cost of poor quality: external failure costs plus internal failure costs associated with defects." },
+        { "term": "CoQ", "definition": "Cost of quality: CoPQ plus prevention costs plus appraisal costs." },
+        { "term": "Prevention costs", "definition": "Expenses for activities meant to stop errors or defects from occurring, such as error-proofing and training." },
+        { "term": "Appraisal costs", "definition": "Expenses for activities meant to ensure high quality, such as inspections, audits, and calibration." }
+      ],
+      "quiz": [
+        {
+          "q": "A chocolate company finds health-conscious consumers are avoiding its bar because of sugar content, so the sugar amount in the recipe now affects both taste and purchase decisions. How should the sugar amount be classified?",
+          "choices": ["A CTC only", "A CTQ only", "At once a CTQ and a CTC", "Neither, because sugar is an input, not a metric"],
+          "answer": 2,
+          "explain": "Because sugar shapes the quality of the flavor and also factors into customers' purchase choices, it qualifies as a CTQ and as a CTC simultaneously."
+        },
+        {
+          "q": "Within a CTQ tree built for an HVAC company, what would 'field service teams must reach the site inside 48 hours of that first call' represent?",
+          "choices": ["A customer need", "A driver", "A requirement", "A VoC statement"],
+          "answer": 2,
+          "explain": "Requirements are the most detailed, measurable level of the CTQ tree, converted from broader drivers."
+        },
+        {
+          "q": "Poor quality is costing $5,000 monthly, while a $20,000 project will trim quality costs by $3,000 each month. About when does the project break even?",
+          "choices": ["About four months", "About seven months", "About thirteen months", "About twenty months"],
+          "answer": 1,
+          "explain": "At $3,000 saved per month, $20,000 is recovered in just under seven months."
+        },
+        {
+          "q": "Why does the cost of quality tend to fall as sigma level rises in a Six Sigma company, contrary to traditional wisdom?",
+          "choices": ["Six Sigma eliminates all prevention and appraisal spending immediately", "Quality is built into self-regulating processes, so defects, prevention, and appraisal costs all drop together", "Higher sigma levels shift quality costs onto suppliers and customers", "In Six Sigma organizations, tracking the cost of quality as a share of sales is abandoned"],
+          "answer": 1,
+          "explain": "Because quality becomes inherent in the process, defects fall exponentially and the costs of prevention and appraisal fall with them."
+        }
+      ],
+      "takeaways": [
+        "Requirements can be stated, implied, or obligatory, and come from customers, regulations, and brand leadership.",
+        "CTQs are internal measurable factors that drive CTCs - what the customer actually experiences.",
+        "A CTQ tree turns Voice of the Customer needs into drivers and then measurable requirements.",
+        "CoPQ equals external plus internal failure costs, and hidden costs lie beneath the visible iceberg tip.",
+        "Six Sigma lowers both quality costs and defects by building quality into processes rather than inspecting it in."
+      ]
+    },
+    {
+      "id": "ch10",
+      "title": "Selecting the Right Projects",
+      "bookPage": 127,
+      "summary": "This chapter explains how to choose improvement projects the organization can fund, staff, and manage, using a five-step enterprise-level selection process. It details a selection matrix and a weighted 15-point project viability model that scores whether a project fits DMAIC.",
+      "sections": [
+        {
+          "heading": "Getting the Project Count Right",
+          "paras": [
+            "There is no formula telling a company the correct number of projects to run; a handful of well-designed efforts outperforms a crowd of badly designed, overlapping, or unfunded ones. Launch only what the organization can bankroll, staff, and supervise. One Black Belt with Green Belt backing frequently handles several projects at once, yet a shortage of Six Sigma experts rules out covering dozens.",
+            "Teams usually pull resources from regular staff, so too many simultaneous projects risk daily output, burn out employees, and can actually reduce quality while seeking to improve it."
+          ]
+        },
+        {
+          "heading": "The Five-Step Selection Process",
+          "paras": [
+            "Working alongside Six Sigma experts, enterprise leaders proceed through five steps: reviewing the current state with data drawn from internal sources (complaints, metrics, financial and quality reports) plus external VoC tools; brainstorming and describing candidate projects, drilling down with 5 Whys; screening the list with basic criteria; drafting distinctive business criteria; and using those business criteria to set priorities.",
+            "Short descriptions answer three questions: how is the issue painful, what goal would an improvement accomplish, and why address it now? A carpet installation example: edges come up within weeks, costing $20,000 a month, so the goal is to reduce edge failures by 80 percent. Remove ideas with no real pain point and problems whose solutions are already obvious - those need action, not a DMAIC project."
+          ]
+        },
+        {
+          "heading": "The Project Viability Model",
+          "paras": [
+            "The 15-point viability model asks weighted questions about sponsorship, corporate alignment, data availability, defined defects, process stability, customer and company benefits, a timeline around 6 months, an unknown solution, likely implementation, low cash investment, available Belts, controllable inputs, improvement without full redesign, and maintained quality across the value chain.",
+            "Each criterion is weighted 1 to 5, each answer scored 1 to 5, and the weighted calculations produce a score: below 2.0 is not viable for DMAIC, 2.0 to 3.0 is possibly viable pending validation, and above 3.0 is a viable DMAIC project. A low score does not mean the process is fine - a redesign effort under DMADV may be the right approach instead."
+          ]
+        }
+      ],
+      "keyTerms": [
+        { "term": "Project viability model", "definition": "A 15-criteria weighted scoring model that determines whether a project is viable within DMAIC." },
+        { "term": "Selection matrix", "definition": "A matrix that rates projects against business criteria such as savings, cost, revenue increase, and access to resources on a numeric scale." },
+        { "term": "Business criteria", "definition": "Filtering standards based on expenses, monetary gains, customer satisfaction impact, and urgency." },
+        { "term": "Corporate alignment", "definition": "The degree to which a project's goals match the goals of the business." }
+      ],
+      "quiz": [
+        {
+          "q": "A team discovers that faulty carpet edging from a vendor batch caused the complaint, and the vendor has already sent instructions for the fix. What should the organization do?",
+          "choices": ["Run a full DMAIC project to verify the root cause", "Score the project with the 15-point viability model before acting", "Take the required action without a Six Sigma project, since the problem and solution are already known", "Add the project to the brainstorming list and prioritize it in the selection matrix"],
+          "answer": 2,
+          "explain": "Going through the DMAIC phases wastes time once the problem has already been defined and a solution handed over."
+        },
+        {
+          "q": "A potential project would improve a work cell that leadership plans to completely redesign next year. Which viability criterion warns against selecting this project?",
+          "choices": ["Sponsorship", "Stability", "Data availability", "Controllable inputs"],
+          "answer": 1,
+          "explain": "The stability criterion flags processes expected to be overhauled soon, since improving one that will drastically change anyway wastes time and money."
+        },
+        {
+          "q": "A scored project receives a viability score of 3.28. What does this indicate?",
+          "choices": ["It is not viable for DMAIC", "It is possibly viable but needs further validation", "It is a viable DMAIC project", "It should be redirected to DMADV"],
+          "answer": 2,
+          "explain": "Scores above 3.0 indicate a viable DMAIC project; below 2.0 is not viable, and 2.0 to 3.0 requires validation."
+        },
+        {
+          "q": "An organization wants to run three simultaneous projects that all draw heavily on the same two IT analysts, who also handle daily operations. Why should leadership reconsider?",
+          "choices": ["Black Belts may only lead one project in their career", "Overloading shared people resources risks daily output, burnout, morale, and quality", "The viability model requires each project to use a unique department", "Projects cannot be funded unless they use external consultants"],
+          "answer": 1,
+          "explain": "Organizations must support projects with people resources, and relying too heavily on the same staff for multiple projects harms the business."
+        }
+      ],
+      "takeaways": [
+        "Only launch projects the organization can fund, support with people, and manage.",
+        "Use 5 Whys during brainstorming to turn broad complaints into granular project possibilities.",
+        "If the problem and solution are already known, act - do not run a DMAIC project.",
+        "The viability model scores projects: above 3.0 is DMAIC-viable, below 2.0 is not.",
+        "A low DMAIC viability score can still point to a needed redesign under DMADV."
+      ]
+    },
+    {
+      "id": "ch11",
+      "title": "Basic Six Sigma Team Management",
+      "bookPage": 141,
+      "summary": "Putting a project team together and dividing its roles - sponsor and Black Belt at the top, timekeeper and scribe at the bottom - is this chapter's focus. It also walks through phase timelines, critical path diagrams, milestone meetings, budgets, and the discipline of agreeing up front on what counts as success.",
+      "sections": [
+        {
+          "heading": "Building the Team",
+          "paras": [
+            "Each project needs a team built for it. At minimum, staff one leader, one person who owns the process day to day, one who knows the process inside out, and one who watches the money. Membership splits three ways: **regular** members attend nearly everything; **ad hoc** members drop in when their expertise is needed; and **resource** members - drawn from finance, HR, compliance, and similar functions - are consulted for guidance or to clear resource hurdles.",
+            "A regular membership of about five works well on average, and no one should juggle two teams on top of everyday duties. Look for candidates who understand the customer, product, or process, work comfortably with data, can commit five-plus hours a week, and bring the skills the project calls for. Sometimes inviting a likely political blocker aboard is the surest way to earn their support."
+          ]
+        },
+        {
+          "heading": "Roles on the Team",
+          "paras": [
+            "Sponsors and champions are senior leaders accountable for the final result; they coach the team at the charter stage, locate funds and resources, handle corporate politics, and receive regular reports - even the Black Belt reports to them. **Black Belts** lead the team through DMAIC, educate members, provide statistical expertise, and maintain schedules; **Master Black Belts** coach multiple teams and provide continuing education.",
+            "A project manager, where used, supports rather than leads: tracking documentation and timelines so the Black Belt can focus on analysis. A **timekeeper** keeps meetings on agenda using a five-minute warning, and a **scribe** records minutes - never the Black Belt, who is too busy leading; photographing whiteboard diagrams is a common way to capture brainstorming."
+          ]
+        },
+        {
+          "heading": "Timelines, Milestones, and Budgets",
+          "paras": [
+            "A phase-based timeline assigns weeks to each DMAIC phase - for example, 16 weeks total with Define at 3 weeks and Measure at 5, phases overlapping - and is fast but rough. The **critical path method** is more detailed: list critical activities, order them, assign time estimates, diagram them left to right, draw the path through the longest stacked tasks, and sum the longest times - a medical billing Define phase of 1 week, 1 week, and 2 weeks totals 4 weeks.",
+            "Milestones are usually set at each phase end, with internal milestones breaking big phases into smaller dated tasks. Teams must also manage budgets - some financial data may be restricted to the Black Belt - and define success up front, because a team and sponsor who disagree on what success looks like can finish a project with opposite verdicts."
+          ]
+        }
+      ],
+      "keyTerms": [
+        { "term": "Sponsor", "definition": "The senior leader who oversees a project at the highest level, accountable for its final result and responsible for securing funds and resources." },
+        { "term": "Champion", "definition": "A senior leader - usually the same person as the sponsor - who mentors the team and serves as its go-between with the leadership council." },
+        { "term": "Master Black Belt", "definition": "A Six Sigma expert who coaches multiple teams, helps with difficult problems, and provides continuing education to Black and Green Belts." },
+        { "term": "Timekeeper", "definition": "A team member who tracks the agenda and signals when time for a discussion item is nearly up or finished." },
+        { "term": "Scribe", "definition": "The team member appointed to record official meeting notes and disseminate them to the team." },
+        { "term": "Critical path method", "definition": "A scheduling technique that diagrams task order and durations and sums the longest tasks to estimate total time." },
+        { "term": "Milestone", "definition": "A dated checkpoint, typically at the end of each DMAIC phase, used to track progress and report to the sponsor." }
+      ],
+      "quiz": [
+        {
+          "q": "A team needs input from the marketing department while improving customer service, but marketing staff should not attend every meeting. How should the Black Belt classify them?",
+          "choices": ["Regular team members", "Ad hoc team members", "Resource team members", "Sponsors"],
+          "answer": 2,
+          "explain": "Resource team members from ancillary or related departments are included only when the leader needs their counsel or help accessing resources."
+        },
+        {
+          "q": "Who should never serve as the team's scribe?",
+          "choices": ["A Green Belt", "The project manager", "The Black Belt or project leader", "A subject matter expert"],
+          "answer": 2,
+          "explain": "The Black Belt is too busy leading the discussion and would miss important details while trying to take notes."
+        },
+        {
+          "q": "In a critical path diagram, two tasks run in parallel: a project charter taking Monday through Friday, and a problem statement finished Tuesday. How long does that section of the path take?",
+          "choices": ["Two days", "Five days", "Seven days", "It cannot be determined without more data"],
+          "answer": 1,
+          "explain": "Since the critical path passes through whichever step carries the longest time estimate, the charter's five-day figure controls that section."
+        },
+        {
+          "q": "A project budget is $50,000, but the analysis points to a solution requiring an $80,000 capital investment in machinery. What should the team do?",
+          "choices": ["Implement it anyway and request supplemental funding later", "Exclude that solution, since it is not viable within the approved budget", "Let the sponsor decide without informing the team of the budget", "Reduce the scope of the measurement phase to free up funds"],
+          "answer": 1,
+          "explain": "When teams know the funding available, they make realistic decisions; an $80,000 solution cannot be implemented with a $50,000 budget."
+        }
+      ],
+      "takeaways": [
+        "Teams are tailored per project, with a leader, process owner, process expert, and budget manager at minimum.",
+        "Team members are regular, ad hoc, or resource members, and five regular members is a good average.",
+        "The Black Belt leads DMAIC work, while project managers, timekeepers, and scribes provide support roles.",
+        "Phase-based timelines are fast but rough; the critical path method sums the longest tasks for a better estimate.",
+        "Success must be defined and agreed by team and sponsor up front to avoid scope creep and disputes."
+      ]
+    },
+    {
+      "id": "ch12",
+      "title": "Introduction to DMAIC and DMADV",
+      "bookPage": 154,
+      "summary": "This chapter introduces DMAIC (Define, Measure, Analyze, Improve, Control) for improving existing processes and DMADV (Define, Measure, Analyze, Design, Verify) for creating new ones. It walks through each phase of both methods, when to choose which, and practical tips for keeping teams effective through each stage.",
+      "sections": [
+        {
+          "heading": "Two Roadmaps",
+          "paras": [
+            "The structured method of Six Sigma comes from DMAIC: pinpoint the key inputs (the Xs) driving the problem (the Y), confirm they are the true causes, choose and roll out solutions, then build a control plan. DMADV keeps the opening three phases and swaps in Design and Verify at the end; it suits launching a new product or service, standing in a process wholesale, or situations where improvement alone cannot reach the desired success.",
+            "Most teams know their method up front, but DMAIC projects can switch to DMADV during Define, Measure, or Analyze when a full replacement proves necessary - requiring resource shuffling and keeping sponsors informed. Some organizations simply run redesigns under DMAIC verbiage, modifying the Improve and Control activities."
+          ]
+        },
+        {
+          "heading": "The Five Phases in Practice",
+          "paras": [
+            "**Define** produces a project charter, measurable customer requirements, high-level process documents like SIPOC diagrams, and a stakeholder analysis. **Measure** creates a baseline metric and validates assumptions with data, revisiting problem statements and goals until they are final drafts; transitions between phases are marked by tollgate reviews with a champion or leadership board. **Analyze** is detective work: forming hypotheses about Xs and Ys, narrowing to the vital few, and verifying root causes with tools like Pareto charts, histograms, and cause-and-effect diagrams.",
+            "**Improve** is where solutions get chosen and tested - ideally one change at a time, each verified - remembering the top solution is not necessarily the one delivering the largest gain once cost or disruption is weighed. **Control** instills process discipline, completes documentation, sets up lasting metrics, and hands the process back to its owner. Two genuine dangers are project fatigue and team **storming**; leaders answer them with calm redirection, equitable task sharing, and early wins."
+          ]
+        },
+        {
+          "heading": "Design and Verify",
+          "paras": [
+            "DMADV's **Design** phase is where teams actually build the new process or product - new equipment, software, or hiring and training - then test it in testing, limited production, or beta environments and troubleshoot with customer feedback. DMADV is one approach to Design for Six Sigma; another is DMADOV (Define, Measure, Analyze, Design, Optimize, Validate), whose Optimize activities DMADV teams usually fold into Design.",
+            "**Verify** mirrors Control: controls and standards are established and the product or process is handed to a process owner, though DMADV teams also repeat CTQ analysis at the end because customer reactions to something new cannot be fully predicted. DMADV projects can run for years, so closing them requires clear communication about next steps and validation of team members."
+          ]
+        }
+      ],
+      "keyTerms": [
+        { "term": "DMAIC", "definition": "The Six Sigma roadmap for improving existing processes: Define, Measure, Analyze, Improve, Control." },
+        { "term": "DMADV", "definition": "The Six Sigma roadmap for designing new processes or products: Define, Measure, Analyze, Design, Verify." },
+        { "term": "DFSS", "definition": "Design for Six Sigma: the umbrella for approaches like DMADV and DMADOV used to create new processes or products." },
+        { "term": "DMADOV", "definition": "A DFSS approach whose phases are Define, Measure, Analyze, Design, Optimize, and finally Validate." },
+        { "term": "Tollgate review", "definition": "A checkpoint between DMAIC phases where the team presents its work to a champion or leadership board for feedback and approval to proceed." },
+        { "term": "Storming", "definition": "A team stage in which members question the project's viability, resist leadership, or disengage, common during the demanding Measure phase." },
+        { "term": "Change management", "definition": "A closely managed organizational process governing how changes to software, infrastructure, or processes are documented and approved." }
+      ],
+      "quiz": [
+        {
+          "q": "A company plans to build a smartphone app letting customers book and handle appointments. Which methodology is the best fit?",
+          "choices": ["DMAIC, because appointments are an existing process", "DMADV, because the app is a new product and new process that must be designed and verified", "DMADOV only, because apps require optimization", "Neither; the problem is not suited to Six Sigma"],
+          "answer": 1,
+          "explain": "Because the app is a brand-new product and process, it must be designed, integrated, and tested - which points to DMADV."
+        },
+        {
+          "q": "During which phases is a DMAIC project most likely to convert into a DMADV project?",
+          "choices": ["Improve and Control", "Define, Measure, or Analyze", "Only during tollgate reviews", "Only after Control is complete"],
+          "answer": 1,
+          "explain": "Teams typically realize a full process replacement is needed during the early phases, especially Define, Measure, or Analyze."
+        },
+        {
+          "q": "A team notices members questioning the project's value and complaining about time spent away from regular duties during Measure. What is happening and how should the leader respond?",
+          "choices": ["Norming; the leader should tighten ground rules and formalize roles", "Storming; the leader should stay calm, redirect energy to productive work, assign an easy early win, and distribute work fairly", "Performing; the leader should push the team harder toward Improve", "Project fatigue; the leader should skip ahead to implementing solutions"],
+          "answer": 1,
+          "explain": "This is the storming stage, common in Measure, and calm redirection with achievable tasks reduces its impact."
+        },
+        {
+          "q": "During Improve, a team has five viable solutions. What is considered best practice for implementation?",
+          "choices": ["Implement all five simultaneously to maximize improvement", "Make a single change, confirm it works, then proceed to the next one", "Choose only the solution with the largest projected improvement regardless of cost", "Ask the process owner to select whichever solution they prefer"],
+          "answer": 1,
+          "explain": "It is hard to know which change actually improves the process, so implementing one change at a time and verifying it is best practice."
+        }
+      ],
+      "takeaways": [
+        "DMAIC improves existing processes; DMADV designs brand-new ones when improvement will not suffice.",
+        "DMAIC projects can convert to DMADV mid-stream, which affects resources and schedules.",
+        "Tollgate reviews mark phase transitions, and Measure often produces team storming.",
+        "Improve one change at a time, verify each, and never select a solution whose costs outweigh its benefits.",
+        "Verify mirrors Control, but DMADV teams also re-run CTQ analysis because customers react unpredictably to new offerings."
+      ]
+    }
+  ]
+}

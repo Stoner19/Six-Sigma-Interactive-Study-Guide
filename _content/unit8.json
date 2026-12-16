@@ -1,0 +1,371 @@
+{
+  "unit": 8,
+  "unitTitle": "Minitab",
+  "chapters": [
+    {
+      "id": "ch32",
+      "title": "Brainstorming and Process Improvement Tools",
+      "bookPage": 580,
+      "summary": "This chapter is a toolkit of brainstorming and process improvement methods beyond SIPOC and 5 Whys. It covers the activity network diagram, affinity and interrelationship diagrams, force field analysis, RACI responsibility charts, nominal group technique, check sheets, SWOT, starburst, role-play, and brainwriting methods for generating and organizing ideas.",
+      "sections": [
+        {
+          "heading": "Sequencing and Grouping Ideas: Network, Affinity, Interrelationship",
+          "paras": [
+            "An **activity network diagram** charts activities in a project or process to expose sequential and time relationships: list activities, write each on a card, order them left to right with simultaneous activities stacked vertically, estimate times, and draw the critical path through the longest step at each junction. Summing the critical path, as in 5 + 2 + 12 + 9 + 10 + 5, yields a 43-minute estimate and helps teams plan resources and timelines. An **affinity diagram** lets a group, even a large one including subject matter experts, brainstorm short ideas on cards, spread them out, silently group related items, duplicate ideas that fit multiple groups, allow groups of one, then title each cluster and discuss patterns, sequences, and causes.",
+            "An **interrelationship diagram**, similar in purpose to a fishbone diagram, places a defined problem at the center with brainstormed causes and effects around it. Arrows run from causes toward effects, and counting arrows in and out of each note identifies the key factors; notes with the highest combined totals are likely primary causes or effects. This tool fits teams that do not yet understand cause-effect relationships or cannot agree on which causal factors are primary."
+          ]
+        },
+        {
+          "heading": "Force Field Analysis and RACI Charts",
+          "paras": [
+            "A **force field analysis** accepts that every change sits amid people, culture, resources, customers, machines, and rules. Put the problem statement at the page's top, draw a bold line for the status quo, put the objective statement (or the solution) at the bottom, then brainstorm driving factors to the left and restraining factors to the right. Each factor gets an arrow aimed at the status quo line, and its length conveys perceived strength - a supportive sponsor earns a long driving arrow, an unconvinced sponsor a long restraining one. The completed diagram reveals which side carries more weight and which factors dominate, steering discussion toward weakening or converting the restraining ones.",
+            "A **responsibility chart** based on RACI settles who does what: Responsible names the person or team performing the work - a cash-register employee, say; Accountable names the one in charge, such as the shift supervisor; Consult captures people from earlier steps who should remain in the loop, and Inform captures those from later steps. Down the side, list activities; across the top, functional roles; then mark each cell R, A, C, or I. In the lumber example, measuring and cutting belong to the cutter, reviewing and deciding to the auditor, overall accountability to the supervisor, and the packer simply receives word of the decision."
+          ]
+        },
+        {
+          "heading": "Nominal Group Technique, Check Sheets, SWOT, and Starburst",
+          "paras": [
+            "The **nominal group technique** counters personality dynamics that drown out quiet members: everyone writes ideas silently for 5 to 10 minutes, then takes turns stating one idea at a time with no discussion, passing when their list is exhausted. Writing reduces fear of half-formed ideas and helps break thought barriers, making the technique useful when a team is stuck. **Check sheets** are templated forms that require a recordable action, like the restroom logs staff initial hourly, raising personal responsibility and streamlining reporting; they also work for tracking project tasks between meetings.",
+            "A **SWOT analysis** records Strengths, Weaknesses, Opportunities, and Threats at a high level; it shines in Define, or whenever a storming team needs a quick reset, by asking what works, what does not, what could be fixed, and what obstacles or resource constraints stand in the way. **Starburst brainstorming** produces questions instead of answers: a six-pointed star surrounds a central idea - ABC Snack Cake, for instance - with Who, What, Where, When, Why, and How at its points, and the team fires off as many questions per point as it can in roughly five minutes per point, fighting any urge to answer them; those questions can later feed SIPOCs and process maps."
+          ]
+        },
+        {
+          "heading": "Role-Play and Brainwriting",
+          "paras": [
+            "When a team keeps recycling the same ideas, **figuring brainstorming** (role-play) has each participant brainstorm in someone else's persona - the CEO, a line worker, even Cookie Monster - depending on whether the group responds better to silly or serious reframing. If fun starts crowding out productivity the leader should close the exercise, though even a short escape from seriousness often revives creative thought. **Brainwriting** carries forward the same quiet-first principle as nominal group technique. Under the pool method, everyone lists two or three ideas per sheet, returns it to a central pool, then draws someone else's sheet and builds on it; sessions last 10 to 30 minutes with four to eight participants.",
+            "In the card method, each idea goes on its own index card, passed to the left; readers attach new cards when they can extend an idea, and the session ends when everyone has received their own cards back, now enriched by others' additions. The resulting cards feed affinity diagrams or seed process maps by collecting activities, inputs, and outputs. Finally, brainstorming alone is legitimate: leaders may need to consider sensitive or confidential issues first, prepare for meetings without steering the team, or diagnose storming and scope creep, and abbreviated tools like SWOT, starburst, and force field analysis all work individually."
+          ]
+        }
+      ],
+      "keyTerms": [
+        {
+          "term": "Activity network diagram",
+          "definition": "A diagram charting process or project activities left to right to reveal sequence, simultaneity, and a critical-path time estimate."
+        },
+        {
+          "term": "Affinity diagram",
+          "definition": "A tool for brainstorming many short ideas and grouping them into titled clusters to reveal patterns and relationships."
+        },
+        {
+          "term": "Interrelationship diagram",
+          "definition": "A diagram placing a problem amid brainstormed ideas connected by cause-and-effect arrows to identify primary factors."
+        },
+        {
+          "term": "Force field analysis",
+          "definition": "An analysis weighing driving and restraining factors around a change, with arrow length showing perceived strength."
+        },
+        {
+          "term": "RACI",
+          "definition": "A responsibility framework labeling roles as Responsible, Accountable, Consult, or Inform for each activity."
+        },
+        {
+          "term": "Nominal group technique",
+          "definition": "A structured brainstorming method of silent writing followed by round-robin sharing to equalize participation."
+        },
+        {
+          "term": "Starburst brainstorming",
+          "definition": "A technique that produces questions about an idea using six prompts (Who, What, Where, When, Why, How) while leaving them unanswered."
+        },
+        {
+          "term": "Brainwriting",
+          "definition": "Silent, written idea building, via pool or card methods, in which participants extend each other's ideas on paper or cards."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "In an activity network diagram, how is the critical path drawn where several activities occur simultaneously?",
+          "choices": [
+            "Through every simultaneous activity",
+            "Via whichever step takes the longest",
+            "Through the cheapest activity",
+            "Randomly, since all paths take equal time"
+          ],
+          "answer": 1,
+          "explain": "When steps run vertically in simultaneous stacks, the critical path line passes through whichever step takes longest; adding up that path estimates total time."
+        },
+        {
+          "q": "In a RACI chart of a lumber process, the supervisor is marked A for every activity, while the cutter marks R for measuring and cutting. What does this mean?",
+          "choices": [
+            "The supervisor does all the work while the cutter merely advises",
+            "The cutter performs the work, and the supervisor is ultimately in charge of it",
+            "The supervisor must be informed after each cut",
+            "The cutter and supervisor share identical responsibilities"
+          ],
+          "answer": 1,
+          "explain": "Responsible identifies who actually does the work, and Accountable identifies the person in charge of it."
+        },
+        {
+          "q": "A team keeps recycling the same three ideas and cannot break free. Which approach directly targets this rut?",
+          "choices": [
+            "Repeat the same brainstorming format with stricter time limits",
+            "Figuring brainstorming, in which members brainstorm under another persona",
+            "Stop brainstorming and rely only on statistical analysis",
+            "Assign one vocal member to generate ideas for everyone"
+          ],
+          "answer": 1,
+          "explain": "Role-play asks participants to brainstorm from another perspective, whether CEO or Cookie Monster, to crack the boundaries the team has built."
+        },
+        {
+          "q": "During starburst brainstorming on a snack cake, team members keep jumping from questions to answers. What should the leader do?",
+          "choices": [
+            "Allow answers, since questions without answers waste time",
+            "Redirect the team to keep generating questions, and compile them later for SIPOCs or process maps",
+            "End the session immediately and move to a fishbone diagram",
+            "Answer only the Who questions and skip the rest"
+          ],
+          "answer": 1,
+          "explain": "The purpose of starburst is to generate as many questions as possible; answering them mid-session derails the exercise, and the questions feed later tools."
+        }
+      ],
+      "takeaways": [
+        "Vary your brainstorming tools to escape ruts; each method surfaces different perspectives and discussions.",
+        "Activity network diagrams expose sequence and critical-path time; interrelationship diagrams count arrows to find primary causes and effects.",
+        "Force field analysis weighs driving versus restraining factors around a change, guiding strategy for smoothing implementation.",
+        "RACI charts clarify who is responsible, accountable, consulted, and informed for every activity.",
+        "Written methods like nominal group technique, pool brainwriting, and card brainwriting quiet dominant voices and draw out reserved team members."
+      ]
+    },
+    {
+      "id": "ch33",
+      "title": "Process Maps",
+      "bookPage": 594,
+      "summary": "This chapter explains why process maps matter across all DMAIC phases and catalogs the standard flowchart symbols. It distinguishes flow charts from swimlane diagrams, demonstrates building a swimlane map for a blog-publishing process, and offers tips for concise, presentation-ready maps.",
+      "sections": [
+        {
+          "heading": "Why Create Process Maps",
+          "paras": [
+            "Process maps picture a process visually, typically covering every activity and decision, and every DMAIC phase can use them. The act of mapping pays for itself, since it pushes the team to question subject matter experts and dig into the process. During Measure, maps identify which inputs and outputs need measuring and where the data can be gathered; during Analyze, seeing the flow visually makes rework loops and bottlenecks easier to spot. Comparing a current-state map drawn in Define with a future-state map from Analyze or Improve confirms that all existing functionality is covered, no challenges remain unsolved, and nothing new - rework loops or bottlenecks, for example - has crept in. Maps double as documentation for tollgate presentations, training, and guiding staff outside Six Sigma."
+          ]
+        },
+        {
+          "heading": "Flow Charts, Swimlanes, and the Standard Shapes",
+          "paras": [
+            "Two basic map types prevail: the **flow chart**, which moves down the page and either surveys a whole process or details one piece of it, and the **swimlane map**, which lays work out in rows and columns, capturing both flow and who or what owns each step. Shapes carry precise meanings: the rectangle **process shape** marks an action step; the rounded rectangle, an alternate process; the **predefined process** shape, a documented subprocess such as an SOP; the **terminator**, where a process starts and stops; the hexagon, preparation; the **manual operation** shape, human steps inside otherwise automated processes; and the **delay** shape, waiting time that often betrays muda.",
+            "The diamond **decision** shape signals a binary branch - yes or no, go or no-go - refunds under or over $50, for example; the **connector** marks a jump or inspection point; document and multi-document shapes flag steps that produce one or many documents; the display and data (I/O) shapes represent displayed information or inputs and outputs; the manual input shape denotes keyed entry; the **or shape** covers branches beyond two paths - refunds under $20, between $20 and $50, and over $50; the **merge** shape brings branches back together; the extract shape splits parallel flows with no decision involved, and a triangle bearing an M can flag a required measurement. Organization and ordering in standard formats get the collate and sort shapes. Word, Excel, and Visio all offer these shapes, and any map employing uncommon ones should include a key."
+          ]
+        },
+        {
+          "heading": "Building a Swimlane Map: The Blog Example",
+          "paras": [
+            "A swimlane diagram may put time or activity phases in columns and responsible parties in rows - or swap them - and should read from top left across and down. In the blog-publishing process, ideas come from the marketing team, drafts from contract writers, and review and posting from quality editors: three natural swimlanes. Steps 1 through 4 sit with marketing in the idea-creation row: brainstorm ideas for next month, pick 8 to 10 from the 15 to 25 produced, add titles and keywords through a predefined process shape pointing at the company's SOP, and assign posts to writers - that last rectangle straddles the swimlane line, marking the handoff to the writers.",
+            "Steps 5 through 7 belong to the writers: draft posts, check guidelines, submit - once more straddling the line at the handoff. The quality editors operate across the writing and posting rows: review, check guidelines with a decision shape able to bounce work back to the writers (exposing the rework loop), line edit, format, enter into the platform, schedule publication. This simple example carries every premise required to map any process, however complex."
+          ]
+        },
+        {
+          "heading": "Polishing and Presenting Maps",
+          "paras": [
+            "A rough draft works for guiding the internal team, but anything headed for presentations or training needs polishing. Check that your color combinations survive the target medium - white-on-blue text can die on black-and-white hardcopy. Align shapes and arrows logically, stop arrows from crossing too much, make sure every arrow begins and ends on a shape, and verify arrows run the right way so the map stays readable when you are not present to explain it. Inside shapes, write concisely and actively: team lists new ideas turns into Generate blog ideas, and blogs are assigned to writers turns into Assign posts to writers. Short phrases opening with an action verb are ideal for process mapping and flow charting."
+          ]
+        }
+      ],
+      "keyTerms": [
+        {
+          "term": "Process map",
+          "definition": "A visual depiction of a process, usually including all activities and decisions, used across DMAIC phases."
+        },
+        {
+          "term": "Flow chart",
+          "definition": "A process map that typically flows down the page, giving an overview or detailing part of a process."
+        },
+        {
+          "term": "Swimlane map",
+          "definition": "A process map laid out in rows and columns that displays both how work flows and which party owns each step."
+        },
+        {
+          "term": "Terminator shape",
+          "definition": "The shape marking where a process begins and ends, with the starting terminator often naming the trigger activity."
+        },
+        {
+          "term": "Decision shape",
+          "definition": "The diamond that marks a binary yes-or-no, go-or-no-go branch in a process."
+        },
+        {
+          "term": "Or shape",
+          "definition": "A branching shape for flows that split into more than two directions based on stated criteria."
+        },
+        {
+          "term": "Delay shape",
+          "definition": "The shape marking waiting time in a process, often a signal of muda worth investigating."
+        },
+        {
+          "term": "Predefined process shape",
+          "definition": "A shape indicating a subprocess already formally documented elsewhere, such as in an SOP or another map."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "A refund process routes requests three ways: under $20 auto-approved, $20 to $50 needing a second reviewer, and over $50 needing a supervisor. Which shape fits this split?",
+          "choices": [
+            "Decision diamond",
+            "Or shape",
+            "Merge shape",
+            "Connector shape"
+          ],
+          "answer": 1,
+          "explain": "The or shape handles branches into more than two possible directions, with the criteria, such as refund ranges, labeling each path."
+        },
+        {
+          "q": "Why does the delay shape matter so much to Six Sigma teams reviewing a process map?",
+          "choices": [
+            "It marks where documents are printed",
+            "It often indicates where muda is occurring, such as batching or an upstream bottleneck",
+            "It shows where a decision is required",
+            "It identifies the process terminator"
+          ],
+          "answer": 1,
+          "explain": "Delays often point to waste, prompting questions about whether outputs are being batched or a bottleneck exists upstream."
+        },
+        {
+          "q": "A team finds a subprocess that is not documented in any SOP or other map. Can they use the predefined process shape?",
+          "choices": [
+            "Yes, the shape applies to any subprocess",
+            "No, because the shape signals the steps are formally documented elsewhere",
+            "Yes, but only in swimlane maps",
+            "No, subprocesses must always be mapped in full"
+          ],
+          "answer": 1,
+          "explain": "The predefined process shape tells readers the steps are formally documented elsewhere; if they are not, the shape should not be used."
+        },
+        {
+          "q": "In the blog swimlane map, why is the Assign posts to writers rectangle drawn straddling the swimlane line?",
+          "choices": [
+            "To indicate the step is a predefined process",
+            "To show visually that the work's ownership moves from marketing to the writers",
+            "Because the shape did not fit within one lane",
+            "To mark the process terminator"
+          ],
+          "answer": 1,
+          "explain": "A shape sitting across a lane line gives a useful visual hint that, at that step, responsibility moves from one party to the next."
+        }
+      ],
+      "takeaways": [
+        "Process maps support every DMAIC phase, from identifying what to measure to exposing rework loops and bottlenecks.",
+        "Each flowchart shape carries specific meaning; clarity, not exhaustive detail, is the goal of a process map.",
+        "The delay shape frequently flags muda, and the predefined process shape requires that the subprocess be documented elsewhere.",
+        "Swimlane maps show both flow and responsibility, and shapes straddling lane lines signal handoffs.",
+        "For presentations, align shapes and arrows, check color legibility, and rewrite shape text as short, active verb phrases."
+      ]
+    },
+    {
+      "id": "ch34",
+      "title": "Value Stream Mapping",
+      "bookPage": 613,
+      "summary": "This chapter introduces value stream mapping, a Lean tool that captures material, information, and people flows with numerical data. It covers the standard symbology, a step-by-step crayon factory example with value-added versus non-value-added time, guidance on walking the process, and tips for building future-state maps.",
+      "sections": [
+        {
+          "heading": "What Value Stream Mapping Is",
+          "paras": [
+            "Value stream mapping draws a picture - numerical data included - of the value stream behind products or ideas. Applied well, it hands teams the big picture, reveals how the process currently runs, supports a vision for improvement, and ties the movement of materials, people, and information into a single image. Because its symbols resemble common ones or explain themselves, communication barriers fall and everyone can see where muda hides. Manufacturing-, delivery-, shipping-, and factory-style processes suit the tool best, though it transfers elsewhere, such as to an emergency room workflow. A map can record all seven flows - people, raw material, parts, products, equipment, information, engineering - though raw material, parts, and products get most of the attention."
+          ]
+        },
+        {
+          "heading": "Symbology",
+          "paras": [
+            "Value stream symbols carry more information than process-map shapes do. A truck icon, for instance, can stand for one shipment per week, while a manufacturing box labels the operation across its top and holds notes or times beneath. Suppliers and customers sit outside the frame, and data boxes hold the numbers that matter: cycle time (C/T), changeover time (C/O), staffing and shifts, hours worked, first-pass yield, batch sizes, and takt time - how fast output must flow to keep customers supplied. Inventory boxes track accumulated stock by quantity, time, or both.",
+            "Flow gets its own symbols: push arrows mean output is produced no matter what downstream steps need, while pull markers show downstream steps drawing only what they require. Arrows also mark goods heading to customers, FIFO lanes that preserve first-in, first-out order (essential for anything perishable, milk being the classic case), supermarkets holding small, easy-to-reach stock that upstream steps replenish, and safety stock - temporary, just-in-case buffers like the cups a fast-food counter stocks each morning. Kanban icons distinguish withdrawal cards, which authorize pulling from a supermarket, from production cards, which state how many parts the next step requires. Operator, schedule, forklift, and electronic-versus-manual information arrows complete the set, and teams may adapt symbols, as an emergency room might."
+          ]
+        },
+        {
+          "heading": "Mapping the Crayon Process",
+          "paras": [
+            "Start by picking a product family or scope - just the doors for a toy factory's doll houses, say - then gather current-state data by walking the process, taking notes, and talking with subject matter experts. In the crayon example covering 8-packs of primary colors, the process boxes proceed from melting wax and adding dye, through pouring into molds and emptying them after a 10-minute set, then inspection, wrapping with colored paper, packing into boxes, and shipping. Kanban signals show employees when to draw wax and dye out of the supermarket; the earliest steps are automated and linked by arrows indicating a single batch, while the later steps take push arrows because inspection, wrapping, and packing run continuously.",
+            "Then bring in outside elements - the retailer ordering a month ahead, weekly supplier orders arriving in several weekly deliveries, and production control running the schedule. Give each step a data box, and add inventory signals such as the buildup ahead of packing, which moves more slowly than inspection and wrapping. Last, draw a timeline that divides every step into value-added time, when the product is genuinely being made or altered, and non-value-added setup, lead, and wait times. In the crayon example, process time totals 194 minutes (3.23 hours) against a mere 19 minutes of value-added time - waste worth attacking in quantity."
+          ]
+        },
+        {
+          "heading": "Tips and Future-State Mapping",
+          "paras": [
+            "Because value stream mapping makes you live the process, committees build poor maps; instead, let each team member draft a map alone, work with paper and pencil at first, and physically walk the process with a stopwatch in hand for real-time data instead of historical production or changeover figures. Keep attention fixed on customers and the product, not employees and requirements; trace the major raw materials rather than charting every step; and write down the true current state, even when it is ugly. Every DMAIC phase can draw on maps: Define for understanding, Measure for foundations and data-collection points, Analyze for root causes and muda, Improve for future-state design. When designing the future state, name every waste, split waste caused by necessary remote locations, by machinery, and by product designs from the removable kind, and remove the latter; then confirm each station keeps pace with takt time, that a capable pacemaker step - ideally driven by customer demand - controls scheduling, whether batch processing can be dropped, and what resources the changes need. Above all, never map for mapping's sake: a map without motivation is itself muda of overproduction."
+          ]
+        }
+      ],
+      "keyTerms": [
+        {
+          "term": "Value stream mapping",
+          "definition": "A Lean tool producing a pictorial, data-rich representation of the flows of material, people, and information through a process."
+        },
+        {
+          "term": "Cycle time (C/T)",
+          "definition": "How long a process, or an individual step in it, needs to finish a single cycle."
+        },
+        {
+          "term": "Changeover time (C/O)",
+          "definition": "How long is spent swapping shifts, tools, or other resources, whether across the process or within one step."
+        },
+        {
+          "term": "Takt time",
+          "definition": "The pace at which products must be completed in order to satisfy customer demand."
+        },
+        {
+          "term": "Push arrow",
+          "definition": "A symbol showing product or information pushed downstream regardless of downstream need."
+        },
+        {
+          "term": "Supermarket",
+          "definition": "An area storing small amounts of inventory that downstream processes can stock from as needed."
+        },
+        {
+          "term": "Safety stock",
+          "definition": "Temporary just-in-case inventory storage that reduces the chance upstream downtime halts downstream processes."
+        },
+        {
+          "term": "Kanban",
+          "definition": "A card or signal instructing an operator to withdraw inventory from stock or produce a set number of parts for a downstream step."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "On the crayon factory map, process time adds to 194 minutes while value-added time is just 19 minutes. What does that gap tell the team?",
+          "choices": [
+            "The timeline was calculated incorrectly",
+            "Substantial non-value-added waste exists and can be targeted for removal",
+            "The takt time must be increased to 194 minutes",
+            "The process needs more safety stock"
+          ],
+          "answer": 1,
+          "explain": "Only 19 of 194 minutes actually change the product, so the remaining 175 minutes represent setup, lead, and wait times where waste can be removed."
+        },
+        {
+          "q": "A downstream station draws parts from a small local store whenever it needs them, and an upstream process keeps that store stocked. What symbol applies?",
+          "choices": [
+            "Safety stock icon",
+            "Supermarket",
+            "Push arrow",
+            "Finished goods arrow"
+          ],
+          "answer": 1,
+          "explain": "A supermarket is an area of small inventory storage that downstream processes pull from as needed, with upstream processes keeping it stocked."
+        },
+        {
+          "q": "Why do mapping experts insist you walk the line and time it yourself rather than copying past production and changeover figures?",
+          "choices": [
+            "Historical data is always fabricated",
+            "Real-time observation captures the actual current state of the process",
+            "Stopwatch data satisfies Kanban requirements",
+            "Walking the process eliminates the need for data boxes"
+          ],
+          "answer": 1,
+          "explain": "The map should record how things actually are today, and real-time data collected while walking the process reflects the true current state."
+        },
+        {
+          "q": "A team wants to create a value stream map for a process that no current project needs, purely because polished maps look impressive. What does the chapter advise?",
+          "choices": [
+            "Create it anyway; impressive maps build credibility",
+            "Skip it, because mapping without a reason creates muda of overproduction",
+            "Map it but leave the data boxes empty",
+            "Assign the map to the largest available committee"
+          ],
+          "answer": 1,
+          "explain": "Value stream mapping's cardinal rule: never map for mapping's sake, since an unmotivated map is itself overproduction waste."
+        }
+      ],
+      "takeaways": [
+        "Value stream maps link material, people, and information flows with numerical data, exposing where muda hides.",
+        "Data boxes hold the analytical core: cycle time, changeover time, takt time, yields, batch sizes, and staffing.",
+        "Push arrows generate output regardless of need; pull, FIFO lanes, supermarkets, and Kanban signals connect demand to production.",
+        "Walk the process individually with paper, pencil, and a stopwatch, and map the real current state before designing the future state.",
+        "Divide the timeline between time that adds value and time that does not, then go after the removable waste; a map without purpose is pointless."
+      ]
+    }
+  ]
+}

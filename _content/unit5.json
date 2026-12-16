@@ -1,0 +1,380 @@
+{
+  "unit": 5,
+  "unitTitle": "Intermediate Statistics",
+  "chapters": [
+    {
+      "id": "ch21",
+      "title": "Non-Normal Probability Distributions",
+      "bookPage": 312,
+      "summary": "Not every data set follows the normal curve, so this chapter surveys non-normal continuous distributions such as exponential, lognormal, and Weibull, plus discrete distributions like binomial and Poisson. It includes worked binomial and Poisson probability calculations and explains how teams apply them to real business decisions about defects and capacity.",
+      "sections": [
+        {
+          "heading": "Continuous Non-Normal Distributions",
+          "paras": [
+            "The normal distribution applies to continuous data, but many data sets are not normal. The exponential distribution decreases exponentially across the x-axis, with data concentrated at one end (a sample had mean 24.79 but median 16, and the median is often more useful for non-normal data); it describes arrival times, time between failures, and wait-line behavior, and it pairs naturally with Poisson data. The lognormal distribution is asymmetrical, constrained by zero, and always has a positive skew, fitting durations like machine downtime and income or wealth distributions. Weibull distributions form a family whose curves can mimic lognormal, exponential, or even normal shapes, and they are common in reliability and failure-probability work, such as plasma screen burn-in risk over time.",
+            "Beyond these, further continuous distributions exist: the Cauchy resembles a normal curve squeezed and stretched yet possesses no definable mean or variance; the logistic serves to approximate symmetrical data because its CDF can always be worked out; the Laplace (double-exponential) looks like a pair of exponential curves joined at the back; the uniform splits data evenly across bins and typically points to a measurement mistake or a sample that was not random; and the Beta and Gamma families flex widely, with Gamma invariably skewed to the right. Built from a mode plus upper and lower limits, the triangular distribution is straightforward and intuitive, suiting duration estimates for projects, cost forecasting, and Monte Carlo simulation. And even where raw data depart from normality, the Central Limit Theorem permits normal-data methods on large random samples of continuous data, since the mean of many independent variables distributes approximately normally."
+          ]
+        },
+        {
+          "heading": "The Binomial Distribution",
+          "paras": [
+            "Binomial distributions cover discrete attribute data in which every trial has exactly two independent results — pass or fail, defective or good — with success probability p and failure probability 1 - p. A machine producing 5 percent defective parts, for example, has p = 0.05. The Binomial Distribution Probability Function reads p(X = x) equals [n! / (x!(n-x)!)] * p^x * q^(n-x), where x is the number of successes wanted, n the trial count, and q = 1 - p. Given 20 trials and p = 0.05, exactly 4 defectives has probability p(x) = 4845 * (0.05^4) * (0.95^16) = 0.013.",
+            "The same math applies to business cases: a chocolate box holding 20 pieces from a 4-sigma process (6,210 defects per million, p = 0.00621) has about an 88 percent chance of no defective chocolates and about 10 percent of exactly one. Whether that 10 percent matters depends on customer satisfaction and return costs versus what it would cost to improve the process. A quality team sampling 20 parts daily for two weeks with zero defects, when the process should produce 0.05 defectives, signals either a genuine improvement, a defective measurement system, or non-random samples."
+          ]
+        },
+        {
+          "heading": "The Poisson Distribution",
+          "paras": [
+            "The Poisson distribution covers discrete events scattered randomly across time, distance, or some other unit — calls arriving per hour, defects appearing per batch; a metric containing the word per is a strong hint. Its conditions: at least 16 intervals, a population at least 10 times the sample, independent events, an occurrence probability below 0.1, and a constant rate per interval. Its equation reads P(X = k) = (e^-lambda * lambda^k) / k!, with e standing for the Poisson constant 2.71828.",
+            "In a call center averaging 10 callers on hold, the probability of exactly 15 on hold is P(X = 15) = (e^-10 * 10^15) / 15! = 0.0347. If the team cares about 15 or more callers, sum the probabilities for 0 through 14 (cumulative probability 0.916541) and subtract from 1, giving 1 - 0.916541 = 0.083459, just over 8 percent. Leadership can then weigh paying for standby staff against an 8 percent risk of falling behind. The Poisson distribution relates closely to the exponential: if counts per interval follow a Poisson distribution, the continuous time between events follows an exponential distribution, which lets teams convert between the two for analysis."
+          ]
+        }
+      ],
+      "keyTerms": [
+        { "term": "Exponential distribution", "definition": "A continuous distribution that decreases exponentially across the x-axis, described by the mean and lambda, used for arrival times and time between failures." },
+        { "term": "Lognormal distribution", "definition": "An asymmetrical continuous distribution constrained by zero with an always-positive skew, fitting durations and income-like data." },
+        { "term": "Weibull distribution", "definition": "A family of continuous distributions taking many shapes, often used for reliability and failure probabilities that vary with time." },
+        { "term": "Central Limit Theorem", "definition": "The theorem holding that when many independent, identically distributed variables are averaged, the resulting distribution comes close to the normal curve." },
+        { "term": "Binomial distribution", "definition": "A discrete distribution for attribute data with two independent outcomes per trial, with success probability p and failure probability 1 - p." },
+        { "term": "Poisson distribution", "definition": "A discrete distribution for events occurring randomly per interval, such as calls per hour, computed with P(X = k) = (e^-lambda * lambda^k) / k!." },
+        { "term": "Lambda", "definition": "The rate parameter used in the Poisson equation, representing the average rate of occurrence per interval." }
+      ],
+      "quiz": [
+        {
+          "q": "A machine produces 5 percent defective parts. Using the binomial function with n = 20 and p = 0.05, what is the probability of exactly 4 defective parts?",
+          "choices": ["About 0.013", "About 0.35", "About 0.05", "About 0.88"],
+          "answer": 0,
+          "explain": "p(x) = 4845 * (0.05^4) * (0.95^16) = 0.013, matching the chapter's worked calculation."
+        },
+        {
+          "q": "A call center averages 10 callers on hold, following a Poisson distribution. The cumulative probability of 14 or fewer callers is 0.916541. What is the probability of 15 or more callers?",
+          "choices": ["0.0347", "0.083459", "0.916541", "0.10"],
+          "answer": 1,
+          "explain": "Because all outcome probabilities total 1, P(X > 15) = 1 - 0.916541 = 0.083459, just over 8 percent."
+        },
+        {
+          "q": "A histogram of household incomes in a city rises quickly to a peak then slopes into a long right tail, never below zero. Which distribution best fits this data?",
+          "choices": ["Normal", "Uniform", "Lognormal", "Binomial"],
+          "answer": 2,
+          "explain": "The lognormal distribution always has a positive skew, is constrained by zero, and is typical for income and wealth data."
+        },
+        {
+          "q": "A quality team believes a process runs at a 0.05 defect rate, but 20-part daily samples show zero defects for two straight weeks. What should the team consider?",
+          "choices": ["The binomial calculation must be wrong", "That the process got better, that the measurement system is broken, or that the samples were not random", "That the data follow a Poisson distribution instead", "That the sample size should be reduced"],
+          "answer": 1,
+          "explain": "The chapter lists exactly these three explanations when observed defects contradict the expected binomial probability of a 0.05 process."
+        }
+      ],
+      "takeaways": [
+        "Exponential, lognormal, Weibull, and other non-normal continuous distributions each fit specific data patterns such as failure times and positive-skewed durations.",
+        "The Central Limit Theorem lets large random samples of continuous data be analyzed with normal-data methods even when the underlying distribution is not normal.",
+        "For pass/fail attribute data, probabilities come from the binomial function, p(X = x) equals [n! / (x!(n-x)!)] * p^x * q^(n-x).",
+        "The Poisson equation P(X = k) = (e^-lambda * lambda^k) / k! applies to random events per interval, requiring at least 16 intervals, independence, and occurrence probability under 0.1.",
+        "When probabilities are tied to the cost of defects, teams can put numbers on risk — for instance, an 8 percent likelihood of 15 or more callers waiting on hold."
+      ]
+    },
+    {
+      "id": "ch22",
+      "title": "Hypothesis Testing",
+      "bookPage": 343,
+      "summary": "Hypothesis tests let Six Sigma teams draw statistically sound conclusions from data by comparing a calculated statistic against a null and alternative hypothesis. This chapter covers Type I and Type II error, alpha and beta risk, and the right test for discrete, continuous normal, and continuous non-normal data, with worked examples reading p-values against alpha.",
+      "sections": [
+        {
+          "heading": "Null and Alternative Hypotheses",
+          "paras": [
+            "Hypothesis tests serve three broad purposes: checking whether data conform to a model, measuring a statistic against a hypothesis, and establishing that something did or did not change — often after a team has altered a process input. Every test follows the same pattern: calculate a statistic from the sample, write a null hypothesis (H0) and an alternative hypothesis (Ha), set the statistic against a reference standard or distribution, then accept or reject the null. Hypotheses concern the population or the whole process, not the sample, whose statistics are directly computable.",
+            "The null hypothesis asserts no effect or no difference and usually takes the form of an equality — the old process mean equaling the new process mean, for instance. Its alternative becomes likely whenever the null fails, expressed as an inequality: a not-equal form, a greater-than form, or a less-than form. Reject the null, and the alternative is what you accept. Chapter 19's normality test illustrated this: the null held the data normal, the alternative held they were not."
+          ]
+        },
+        {
+          "heading": "Error Risk: Alpha and Beta",
+          "paras": [
+            "Drawing inferences about a population from samples always carries error risk. A Type I error rejects the null hypothesis when it is actually true; it is called producer risk, measured by alpha, because in manufacturing it rejects material that was actually within specification, causing waste and cost. A Type II error accepts the null when it is actually false; it is called consumer risk, measured by beta, because out-of-specification material passes to the customer, risking returns and reputation damage.",
+            "The confidence level sets the acceptable risk, and the most common is 95 percent, meaning alpha = 0.05. Other common settings are 99 percent (alpha = 0.01) and 99.9 percent (alpha = 0.001). Alpha is typically set with Type I error in mind, while beta contributes to sample size requirements and power, covered in Chapter 23."
+          ]
+        },
+        {
+          "heading": "Choosing the Right Test",
+          "paras": [
+            "Which test fits depends on whether data are continuous or discrete, how many input levels matter, the data's distribution, and the target of the test — means, medians, variance, counts, or proportions. With discrete data, the 1-Proportion Test sets one sample proportion against a target (H0: Psample = Ptarget) — 38 of 142 students failing in a suspect classroom versus a 20 percent failure rate elsewhere, for example; the 2-Proportion Test sets two proportions against each other, such as the old room's failure rate versus the new room's.",
+            "For continuous normal data, a sample mean can be checked against a target — or against a before-and-after mean, such as corn at 168 versus 175 bushels per acre — using the 1-Sample T Test; its Paired T variant handles the before-and-after case. Once the sample reaches 30 and the population's variance is known, switch to the Z test. Means of two distinct populations go head to head in the 2-Sample T Test, like task times across two attorneys' staffs. Standard deviations are compared by the Chi-Square (1-Variance) Test — a wheel plant with a baseline standard deviation of 0.0409 checking whether its improvements cut variation, for instance. For non-normal data, compare medians with the One Sample Wilcox and Mann-Whitney tests."
+          ]
+        },
+        {
+          "heading": "Running Tests and Reading P-Values",
+          "paras": [
+            "The usual workflow runs: write the null and alternative hypotheses, fix alpha (commonly 0.05), pick the right test, choose the sample size, execute it in Minitab, read the p-value against alpha, and restate the outcome in business terms. A p-value under alpha rejects the null and accepts the alternative; a p-value above it means the null is not rejected.",
+            "The worked examples show this in action. The classroom 1-Proportion test (142 trials, 38 events, hypothesized 0.20) returned p = 0.031, so the classroom failure rate is statistically higher. The corn-yield 1-Sample T test (500 acres, mean 175, standard deviation 2.2, hypothesized mean 168) returned p = 0.000, an exceptionally low value meaning very little chance of a Type I error. But the attorneys' 2-Sample T test returned p = 0.255, so despite mean task times of 13.76 versus 12.82 minutes, neither team is statistically different or wasting time. Hypothesis testing appears mostly in the Analyze and Improve phases, and teams should always frame tests with a business-friendly statement at the start and end."
+          ]
+        }
+      ],
+      "keyTerms": [
+        { "term": "Null hypothesis (H0)", "definition": "The assumed statement that no change or statistical difference exists, typically written as an equality." },
+        { "term": "Alternative hypothesis (Ha)", "definition": "The claim that something differs or has changed, stated as a not-equal form, a greater-than form, or a less-than form." },
+        { "term": "Type I error", "definition": "Rejecting the null hypothesis when it is actually true; the producer risk measured by alpha." },
+        { "term": "Type II error", "definition": "Accepting the null hypothesis when it is actually false; the consumer risk measured by beta." },
+        { "term": "Alpha", "definition": "The probability of a Type I error; a 95 percent confidence level corresponds to alpha = 0.05." },
+        { "term": "P-value", "definition": "The figure a hypothesis test produces for comparison against alpha; a p-value below alpha rejects the null." },
+        { "term": "1-Proportion Test", "definition": "A hypothesis test comparing a single sample proportion to a hypothesized target proportion." },
+        { "term": "2-Sample T Test", "definition": "A test comparing the means of samples from two different populations or x factors." }
+      ],
+      "quiz": [
+        {
+          "q": "Out of 142 students in a suspect classroom, 38 fail a class, while the failure rate elsewhere is 20 percent. A 1-Proportion test returns p = 0.031 at alpha = 0.05. What is the correct conclusion?",
+          "choices": ["Fail to reject the null; the failure rate is the same", "Reject the null; the classroom failure rate is statistically higher", "The sample size is too small to conclude anything", "The test should have been a 2-Sample T test"],
+          "answer": 1,
+          "explain": "Since the p-value of 0.031 is less than alpha of 0.05, the null hypothesis is rejected and the alternative, a higher classroom failure rate, is accepted."
+        },
+        {
+          "q": "A manufacturer accepts a batch as within specification when it is actually out of specification. What kind of error is this, and what is it called?",
+          "choices": ["Type I error, producer risk", "Type II error, consumer risk", "Type I error, consumer risk", "Type II error, producer risk"],
+          "answer": 1,
+          "explain": "Accepting a false null hypothesis is a Type II error; in manufacturing it passes bad material to the customer, which is the consumer risk measured by beta."
+        },
+        {
+          "q": "Corn yielded 168 bushels per acre before a seeding change and 175 after, with standard deviation 2.2 over 500 acres. A 1-Sample T test returns p = 0.000. Why does the chapter highlight how low this p-value is?",
+          "choices": ["It proves the seeding change caused the increase with no assumptions", "It means a Type I error is very nearly ruled out — reassurance for leadership weighing resource decisions", "It indicates a Type II error is likely", "It means alpha should have been set to 0.01"],
+          "answer": 1,
+          "explain": "A p-value at essentially zero carries almost no Type I error risk, and the chapter observes that leadership always welcomes word that analysts feel especially confident about conclusions touching money."
+        },
+        {
+          "q": "Attorney A's team averages 13.76 minutes on quarter-hour tasks versus 12.82 for Attorney B's team, and a 2-Sample T test returns p = 0.255. What should the firm conclude?",
+          "choices": ["Attorney A's team wastes statistically significant time", "Attorney B's team is faster and should be rewarded", "The difference is not statistically significant; neither team is wasting billable time", "The test was invalid because the data were non-normal"],
+          "answer": 2,
+          "explain": "Since 0.255 tops 0.05, the null is not rejected; in fact both teams spend less time on these tasks than they bill for."
+        }
+      ],
+      "takeaways": [
+        "Every hypothesis test states a null hypothesis of no difference and an alternative of difference, then compares a p-value against alpha.",
+        "Type I error (producer risk) rejects a true null and is measured by alpha; Type II error (consumer risk) accepts a false null and is measured by beta.",
+        "The 95 percent confidence level, alpha = 0.05, is the standard default for hypothesis tests.",
+        "Choose tests by data type and statistic: proportion tests for attribute data, T tests for means, Chi-Square for variance, Wilcox and Mann-Whitney for non-normal medians.",
+        "Statistical difference is not about scale; a p-value below alpha, not the raw size of the gap, determines whether a team can act on a difference."
+      ]
+    },
+    {
+      "id": "ch23",
+      "title": "Sample Size",
+      "bookPage": 364,
+      "summary": "Sound inferential statistics require a properly sized sample; alpha, beta, delta (the smallest practical difference worth detecting), and the estimated standard deviation determine that size. The chapter revisits Type I and Type II errors, gives guidance on choosing these values, and steps through Minitab's power and sample size calculations for means and proportions, including deriving power from a sample already fixed.",
+      "sections": [
+        {
+          "heading": "Sampling Uncertainty and Error Review",
+          "paras": [
+            "Because computing statistics across a whole population is typically impractical or too costly, Six Sigma teams take samples and infer — always living with some uncertainty. That uncertainty is captured by the Confidence Interval, or margin of error, seen when a poll reports 93 percent support, give or take 2 points. Bigger samples generally shrink this uncertainty; no retailer with thousands of customers would base a major product decision on the input of only five people.",
+            "Sample size selection hinges on Type I and Type II errors. A Type I error (risk labeled alpha) rejects a null hypothesis that is actually true; in manufacturing this is producer risk — turning away in-spec material, with the waste, cost, and morale damage that follows. A Type II error (risk labeled beta) accepts a null that is actually false; it is consumer risk — shipping defective product to customers, and possible returns and brand damage. A well-chosen sample size can cut the risk of either error."
+          ]
+        },
+        {
+          "heading": "Choosing Alpha, Beta, and Delta",
+          "paras": [
+            "Sample size calculations require alpha, beta, delta (the practical difference the test should detect), an estimated standard deviation, the data type, and the test type. Alpha is usually 0.05, but medical or drug trials might use 0.99 or 0.999 confidence. When selecting alpha, teams should ask what an unnecessary change would cost if the null is wrongly rejected; when selecting beta, what a Type II error would cost if defective product reaches the customer; and when selecting delta, how small a difference becomes practically insignificant, as with a customer who cares about a 12-inch pizza instead of a 14-inch one but not about 13.9 inches.",
+            "When testing means or proportions on continuous or binomial data with some population knowledge, baseline guidance: alpha at 0.05; beta at 0.10 or 0.20 (power of 0.90 or 0.80 — more power means fewer Type II errors but a considerably larger sample); and delta set by business need or, within Minitab, scaled to the standard deviation — 0.5, 1, or 2 sigma, say. Business needs must always govern delta. For survey sampling where the population is unknown, a typical opening position sets alpha at 0.05, beta at 0.5, and delta at a proportion matching a standard deviation of 1, with further sampling to follow as early results justify."
+          ]
+        },
+        {
+          "heading": "Sample Size Calculations in Minitab",
+          "paras": [
+            "Under Stat > Power and Sample Size, Minitab provides calculations matched to every hypothesis test: 1-Sample T or Z for a mean against a target (Z where the standard deviation is unknown), 2-Sample T for a pair of means, 1-Sample and 2-Sample Variance tests, 1-Sample and 2-Sample Proportion tests, ANOVA covering more than two data sets with a single x factor, and DOE for several factors. An initial 1-Sample Z survey calculation using differences of 0.5, 1, and 2 sigma at power 0.8 and 0.9 produced sample sizes from 43 (smallest difference, highest power) down to 11 (a 1-sigma difference at power 0.9), leaving the team to trade off against sampling cost on business grounds.",
+            "Revisiting the corn-yield problem (standard deviation 2.2 bushels, greater-than alternative), Minitab showed 168 acres needed to detect a 0.5-sigma difference at power 0.9, but only 43 acres for a 1-sigma difference at the same power, saving over 100 acres of experimental planting. If resources fixed the test at 18 acres, backing into power showed power of only about 0.25 for a 0.5-sigma difference (beta over 0.75) but extremely high power for a 2-sigma difference of about 4.4 bushels, making 18 acres adequate for detecting large changes. Proportion tests need no population parameters: a grocery store wanting to cut an 8 percent pricing-error rate to 3 percent needed between 140 and 177 samples. For the attorneys' 2-Sample T test with standard deviation 5.83, the minimum sample was 106 per group at a difference of 2 and power 0.8; the actual 34 per group gave a maximum power of 0.40, meaning beta of 0.60, so the firm should gather more data before deciding."
+          ]
+        },
+        {
+          "heading": "Random Samples Still Matter",
+          "paras": [
+            "Even a carefully calculated sample size, chosen conservatively at the largest count Minitab returns, produces wrong inferences if the sample was not random. Randomness remains a precondition for valid conclusions regardless of how large the sample is, so teams must confirm their sampling method before trusting any power or sample size result."
+          ]
+        }
+      ],
+      "keyTerms": [
+        { "term": "Confidence interval", "definition": "The margin of error that quantifies the uncertainty of conclusions drawn about a population from a sample." },
+        { "term": "Power", "definition": "The ability of a test to detect a real difference, computed as 1 minus beta; power of 0.90 produces fewer Type II errors than 0.80 but needs larger samples." },
+        { "term": "Delta", "definition": "The practical difference, or critical difference, the experimenter wants the test to detect, ideally set from business needs and often expressed in multiples of sigma." },
+        { "term": "Producer risk", "definition": "The Type I error risk of rejecting in-spec material or a true null hypothesis, measured by alpha." },
+        { "term": "Consumer risk", "definition": "The Type II error risk of passing out-of-spec material or a false null hypothesis, measured by beta." },
+        { "term": "1-Sample Z sample size calculation", "definition": "A means-testing power and sample size calculation used when population statistics such as standard deviation are unknown, common in survey sampling." }
+      ],
+      "quiz": [
+        {
+          "q": "A team sets beta at 0.10. What power does that correspond to, and what is the tradeoff versus beta of 0.20?",
+          "choices": ["Power of 0.10; it requires fewer samples", "Power of 0.90; fewer Type II errors but generally a much larger sample size", "Power of 0.80; fewer Type I errors", "Power of 0.50; it eliminates sampling error"],
+          "answer": 1,
+          "explain": "Power = 1 - beta, so beta of 0.10 gives power 0.90, which reduces Type II error risk but requires a much larger sample in most cases."
+        },
+        {
+          "q": "The corn company can only plant 18 test acres (standard deviation 2.2 bushels). Backing into power shows weak power for a 0.5-sigma difference but extremely high power for a 2-sigma difference. What should the team conclude?",
+          "choices": ["The 18 acres are useless for testing", "The 18 acres are adequate for detecting large differences of about 4.4 bushels", "Alpha must be raised to 0.5", "A proportion test should be used instead"],
+          "answer": 1,
+          "explain": "With a fixed sample of 18, power for a 0.5-sigma difference was small (beta over 0.75), but power for the roughly 4.4-bushel, 2-sigma difference was extremely high."
+        },
+        {
+          "q": "A grocery store with an 8 percent pricing-error rate wants to verify scanners cut errors to 3 percent or less. About how many samples does the 1-Sample Proportion calculation require?",
+          "choices": ["Between 140 and 177", "Between 34 and 43", "About 500", "At least 16"],
+          "answer": 0,
+          "explain": "Entering the hypothesized and comparison proportions with alpha 0.05, Minitab returned a required sample size between 140 and 177."
+        },
+        {
+          "q": "The law firm's 2-Sample T test used 34 data points per team, but the sample size calculation says 106 per group are needed for a difference of 2 at power 0.8. What did the power calculation reveal about the original sample?",
+          "choices": ["Maximum power of 0.40, meaning a beta of 0.60, so more data should be gathered", "Power of 0.95, so the original sample was fine", "A Type I error had already occurred", "The delta should be increased to 5 sigma"],
+          "answer": 0,
+          "explain": "At 34 per group, power topped out at 0.40 — beta of 0.60, meaning better than even odds of a Type II error — so the firm ought to gather more data before deciding."
+        }
+      ],
+      "takeaways": [
+        "Sample size calculations require alpha, beta, delta, an estimated standard deviation, the data type, and the test type.",
+        "Set delta from business needs, asking how small a difference becomes practically insignificant to the customer.",
+        "Common baselines are alpha 0.05 and beta 0.10 or 0.20, with delta expressed as 0.5, 1, or 2 sigma in Minitab.",
+        "Attribute (proportion) data require larger samples than continuous data, but need no population parameters like standard deviation.",
+        "A calculated sample size cannot rescue a non-random sample; randomness is always a precondition for valid inference."
+      ]
+    },
+    {
+      "id": "ch24",
+      "title": "Advanced Control Charts",
+      "bookPage": 382,
+      "summary": "Different processes call for different control charts: X-bar & R or X-bar & S for subgrouped continuous data, I-MR for individual measurements, and P, NP, U, or C charts for discrete attribute data. This chapter explains when to use each type, walks through building them in Minitab with tests for special causes, and practices interpretation with real scenarios including help desk tickets, yarn defects, and call-center compliance.",
+      "sections": [
+        {
+          "heading": "Choosing a Control Chart Type",
+          "paras": [
+            "For continuous (variable) data that subgroups can be formed from, the X-bar & R chart plots each subgroup's mean together with its range and fits subgroup sizes below 8 (Minitab allows up to 100) — calls on hold sampled five times an hour, for example. Subgroups beyond 8, where sigma is easy to compute, belong to the X-bar & S chart, which plots each subgroup's mean and standard deviation. Where sensible subgroups are impossible because data are costly, slow to generate, or low in volume — a car dealership's daily closed sales, or surgeries at a small outpatient clinic — the I-MR chart follows individual points and their moving range.",
+            "Discrete attribute data use different charts. The P-chart plots the proportion of nonconforming units as a percent defective, requires no constant subgroup size, and fits pass/fail rate data such as audit results or scrap rates. The NP-chart plots the number of nonconforming units but requires a constant sample size. The U-chart plots defects per unit without requiring constant subgroups, and the C-chart plots defects per sample with a constant subgroup size; both are for data about the defects themselves rather than the overall defective product."
+          ]
+        },
+        {
+          "heading": "Building Charts in Minitab",
+          "paras": [
+            "In Minitab, every control chart sits under Stat > Control Charts. To chart a call center logging calls on hold five times an hour, pick Xbar-R under Variables for Subgroups, key in a subgroup size of 5, and in options tick the setting that runs all tests for special causes, so the Chapter 17 control tests run and failures show in red. On the resulting chart, the R chart tripped Test 1 (a point beyond 3 standard deviations of the center line) at point 2 — hour 2's samples spread far wider than the rest and deserved a look — while the X-bar chart remained in control.",
+            "The I-MR chart for a dealership's daily sales (17, 17, 22, 19, 18, 21, 24, 15, 21, 19) likewise flagged Test 1 on the moving range at point 16, where day-to-day sales jumped by 8, likely because sales carried over from the prior day; the team would note it and watch for patterns rather than panic. Attribute charts follow the same pattern: a printing company reviewing 100 business cards daily built a P-chart from its defects data, and failures at points 11, 13, and 19 signaled a probable in-process problem worth investigating. Note that attribute charts offer fewer tests for special causes, one reason continuous data is preferred for statistical analysis."
+          ]
+        },
+        {
+          "heading": "Interpreting Charts in Real Scenarios",
+          "paras": [
+            "A help desk logging tickets opened and closed hourly illustrates why the chart you pick matters. An I-MR chart of completed tickets threw no failures — but that establishes only that work volume held steady. Adding a running column of unresolved tickets produced a chart riddled with failures: points under the center line could reflect unusual efficiency, unusually easy tickets, closures without genuine resolution, or just fewer tickets arriving, and the later upward-trend failures (Tests 5 and 6) are ones no manager wants. A companion 2-Sample T test on opened versus closed tickets — a strong p-value on a small sample of 19 — hinted the desk was keeping up, though added data would confirm it.",
+            "Further examples bear out chart selection. A yarn maker permitting 10 dye defects per 244-yard skein, sampling 10 lengths daily at a constant subgroup size, adopted a C-chart; it tripped Test 1 at three points and put the process up for review. A banking call center whose hourly monitoring counts vary adopted a U-chart of errors per call monitored; every test passed, and the stair-stepping upper control limit merely mirrors the unequal subgroup sizes. When management zeroed in on PCI compliance, a P-chart of the non-compliance rate stayed in control yet remained troubling — four of its last five points sat above the 0.10 proportion mark — proof that a process can hold steady statistically and still demand action when its average is unacceptable."
+          ]
+        },
+        {
+          "heading": "Common and Special Cause Variation",
+          "paras": [
+            "Selecting all tests for special causes tells Minitab to look for special cause variation, which arises from something outside normal process expectations, such as an operator with a bad headset making more errors than usual. Common cause variation is the normal variation built into the process itself, like an operator's occasional speaking or typing mistakes, and it is accounted for on the control chart. Distinguishing the two is the point of the control tests.",
+            "Minitab also carries rarer charts. Its I & MR (Within/Between) chart splits variation three ways, into within-group and between-group parts, handy when batches differ sharply — subgroups crossing shifts, for instance. The EWMA chart computes an exponentially weighted moving average but sees little use beyond automatic data systems, being awkward to handle. The CUSUM chart accumulates deviations from a target and is excellent at catching small shifts in an otherwise in-control process."
+          ]
+        }
+      ],
+      "keyTerms": [
+        { "term": "X-bar & R chart", "definition": "A paired control chart for subgrouped continuous data with subgroup sizes under 8, plotting each subgroup's mean and range." },
+        { "term": "I-MR chart", "definition": "An individuals and moving range control chart used when data cannot be reasonably grouped into subgroups." },
+        { "term": "P-chart", "definition": "An attribute control chart plotting the proportion of nonconforming units, usable with varying subgroup sizes." },
+        { "term": "U-chart", "definition": "An attribute control chart of defect counts per unit, available even when subgroup sizes vary." },
+        { "term": "C-chart", "definition": "An attribute control chart plotting defects per sample when the subgroup size is constant." },
+        { "term": "Common cause variation", "definition": "The normal variation inherent in a process itself, accounted for on the control chart." },
+        { "term": "Special cause variation", "definition": "Variation caused by something outside normal process expectations, which control chart tests flag for investigation." },
+        { "term": "CUSUM chart", "definition": "A control chart of cumulative sums of deviations from a target, adept at detecting small shifts in an in-control process." }
+      ],
+      "quiz": [
+        {
+          "q": "A car dealership wants to chart daily sales closed, but the volume is too low to form meaningful subgroups. Which control chart fits best?",
+          "choices": ["X-bar & R chart", "P-chart", "I-MR chart", "C-chart"],
+          "answer": 2,
+          "explain": "The I-MR chart fits data that resist grouping into subgroups — low-volume or costly-to-collect data such as a dealership's daily sales."
+        },
+        {
+          "q": "A quality team samples 10 yarn lengths each day and counts dye defects per length, with constant subgroup sizes. Which chart should it use?",
+          "choices": ["P-chart, because the data are discrete", "C-chart, because it plots defects per sample with a constant subgroup size", "U-chart, because defects vary", "X-bar & S chart, because the data are continuous"],
+          "answer": 1,
+          "explain": "The C-chart handles count-of-defects data with a constant subgroup size, exactly the yarn team's situation in the chapter."
+        },
+        {
+          "q": "A banking call center's PCI compliance P-chart stays in control, yet four of its last five points sit above the 0.10 non-compliance proportion. What conclusion does the chapter draw?",
+          "choices": ["The process is fine because all tests passed", "Statistical control does not make a process acceptable; its owner should still work to cut the mean proportion", "The chart type is wrong; a U-chart should be used", "The control limits must be recalculated"],
+          "answer": 1,
+          "explain": "The example demonstrates that statistical control does not preclude action: since PCI failures cost banks dearly, leadership would push the mean down even with every test passing."
+        },
+        {
+          "q": "An Xbar-R chart tracks calls on hold: the X-bar chart stays steady, yet the R chart trips Test 1 at hour 2. What does this indicate?",
+          "choices": ["The average calls on hold exceeded the upper control limit", "Hour 2's within-hour sample range stretched beyond 3 standard deviations of the center line, so those samples merit investigation", "The subgroup size of 5 was entered incorrectly", "The process attribute data require a P-chart"],
+          "answer": 1,
+          "explain": "Test 1 marks a point lying beyond 3 standard deviations of the center line; on the R chart, it signals that hour 2's points spread much farther apart than other hours', inviting a look at causes such as recording mistakes or unscheduled breaks."
+        }
+      ],
+      "takeaways": [
+        "Match the chart to the data: X-bar & R or & S for subgrouped continuous data, I-MR for individuals, and P, NP, U, or C charts for attribute data.",
+        "P-charts handle varying subgroup sizes with proportion defective; C-charts need constant subgroup sizes; U-charts plot defects per unit with varying sizes.",
+        "Run all tests for special causes in Minitab and investigate flagged points for recording errors, staffing changes, or process shifts before they become systemic.",
+        "Control-chart failures are clues, not verdicts; below-centerline points can indicate good outcomes as well as problems, so interpret in business context.",
+        "Statistical control is not the same as acceptability: an in-control process whose average performance — a PCI error rate, say — is expensive to the business still calls for action."
+      ]
+    },
+    {
+      "id": "ch25",
+      "title": "Applying Statistics to Business Applications Through Six Sigma",
+      "bookPage": 415,
+      "summary": "Statistical findings only matter when business audiences understand and act on them. This chapter covers the challenges of presenting analysis to non-statisticians, how to tailor presentations to each audience, and tips for business-friendly storytelling with graphs, all while warning against misusing tools, data, or the presentation itself to drive the project.",
+      "sections": [
+        {
+          "heading": "Challenges of Presenting Statistical Analysis",
+          "paras": [
+            "The hardest part is that audiences mostly ignore which hypothesis test ran or how small the p-value was; what they want are conclusions and project outcomes, so every piece of information must connect to their interests. Compounding this, business staff lack the presenter's statistical footing, so the presenter must be able to justify why the team headed in a given direction instead of asking them to trust the p-value blindly.",
+            "Two traps can drag presenters back into statistics: a sponsor fluent in Six Sigma may pose methodological questions mid-talk, best forestalled by keeping a Six Sigma-literate sponsor informed across the whole project; or an audience new to the subject converts the session into a statistics lecture, so cover standard deviation but skip a taxonomy of hypothesis tests. A final hazard is overload: too many graphs, tests, and examples bury the audience, who cannot perceive the nuances an expert does and will register only the same data repeatedly."
+          ]
+        },
+        {
+          "heading": "Shaping the Presentation for Each Audience",
+          "paras": [
+            "Statistics nevertheless earn their place by lending conclusions credibility, and the Define-phase problem statement anchors everything: material that neither relates to the problem statement nor its solution likely belongs elsewhere. Before Six Sigma-fluent leadership, expect methodology questions and tuck analysis, data tables, and Minitab results into an appendix for fast retrieval; where costs or risks run high, leadership will want that background analysis to grasp assumptions and risks. General audiences respond best to graphs — a box plot of production rates, for instance, delivers a 2-Sample T test's verdict to anyone, Minitab output or not.",
+            "Each audience wants something distinct. Senior leadership asks whether the project worked, how that is known, what savings or gains to expect, and how the process will be controlled afterward. Process owners and employees add the specifics — why changes happened and what changes in daily workflow — along with finer-grained process maps. Compliance staff probe regulatory adherence and its risks and costs; accounting staff, budget, revenue, savings, and dollar-format graphs; marketing and customer-service staff, the voice of the customer. Hold presentations to 10 to 20 minutes, answer the biggest questions in the deck itself, and stage the remainder for question-and-answer with appendix backup."
+          ]
+        },
+        {
+          "heading": "Storytelling, Clarity, and Not Misusing Tools",
+          "paras": [
+            "Treat each slide as a small story: pose one concise, self-contained question as the title (whether new software for the aid application review workflow raised hourly production rates, for instance), show an image answering it, optionally add a business-friendly null and alternative hypothesis alongside the test type and p-value, and finish with a brief text conclusion that never contradicts the chart sharing the slide. At times a single well-chosen chart suffices — a Pareto chart revealing that finishing errors plus defective raw inputs drive over 60 percent of defects, rising to 80 percent once wrong product selected is included.",
+            "Clarity and concision rule: write actively, dodge word choices that flip meaning (greater than versus less than can tilt the entire message), never stack light-on-light or dark-on-dark, skip tiny fonts, and title and label every graph so images remain reusable and harder to misread. Respect your tools: no 100-slide decks, animations kept minimal, one graph at most per data question, and analysis never bent to fit a preferred outcome. When four tests run and three point one way, chase down the outlier and adopt the conclusion the majority supports. Above everything, the desire for a strong presentation must never steer any piece of the DMAIC process; the work comes first and the presentation after."
+          ]
+        }
+      ],
+      "keyTerms": [
+        { "term": "Tollgate review", "definition": "A stage-gate meeting in DMAIC, such as at Measure, Analyze, or Improve, where a Six Sigma team presents findings and seeks approval to proceed." },
+        { "term": "Presentation appendix", "definition": "A section of backup analysis, data tables, and software output kept out of the main slides but available to answer methodology questions." },
+        { "term": "Muda of rework", "definition": "Waste caused by redoing work; well-labeled graphs avoid it by being reusable outside the original presentation." },
+        { "term": "Voice of the customer", "definition": "Customer requirements and feedback that marketing, sales, and service audiences expect a Six Sigma team to have gathered and considered." },
+        { "term": "Miniature narrative", "definition": "A slide structure of question-as-title, supporting image or statistics, and a short conclusion that keeps each slide self-explanatory." }
+      ],
+      "quiz": [
+        {
+          "q": "A Black Belt brings a 2-Sample T test before general management. Why does the chapter prefer showing a box plot of those same data instead of pasting Minitab output?",
+          "choices": ["Box plots are statistically stronger than T tests", "Only a statistical expert can connect Minitab's p-value to a real-world conclusion, while a box plot shows the difference to anyone", "Minitab output cannot be placed in PowerPoint", "Box plots make hypothesis testing unnecessary"],
+          "answer": 1,
+          "explain": "The chapter shows a labeled box plot letting any viewer see that the new process produces more per hour, whereas raw Minitab output requires statistical training to interpret."
+        },
+        {
+          "q": "You are unsure whether a statistic belongs in a business presentation. What filter does the chapter suggest?",
+          "choices": ["Include it if the p-value is below 0.05", "Include it only if it relates to the problem statement or its solution", "Include everything, since more data builds credibility", "Include it only if leadership is Six Sigma trained"],
+          "answer": 1,
+          "explain": "Since the problem statement fuses statistical ideas with business goals already, any content divorced from it and its solution likely need not appear."
+        },
+        {
+          "q": "Four hypothesis tests were conducted: three back one conclusion and one backs the conclusion the team hoped for. What should the presenter do?",
+          "choices": ["Present only the single supporting test", "Present the three-test conclusion after verifying the tests are appropriate, going with the conclusion the greater number supports", "Average the four p-values", "Rerun all tests until the desired result appears"],
+          "answer": 1,
+          "explain": "The chapter expressly cautions against cherry-picking the single agreeable test; validate the analyses, then adopt the conclusion backed by the majority of tests."
+        },
+        {
+          "q": "A team considers simplifying its data gathering because the simpler approach will make a more attractive slide. What principle does this violate?",
+          "choices": ["The rule of one graph per slide", "Polish for presentation must never drive any step of the work; the work decides, and the presentation follows", "The requirement to keep presentations under 10 minutes", "The rule that every slide must contain a null hypothesis"],
+          "answer": 1,
+          "explain": "The chapter ends by insisting that teams never shape data gathering or analysis around looking good in a presentation; the work precedes the presentation."
+        }
+      ],
+      "takeaways": [
+        "Most business audiences care about conclusions, not test statistics, so frame analysis in terms of the problem statement and business goals.",
+        "Know your audience: executives want success, savings, and control plans; process owners want workflow detail; compliance, finance, and customer-facing staff each ask from their own perspective.",
+        "Build slides as miniature narratives: a stand-alone question as the title, a supporting image, business-friendly hypotheses if useful, and a short aligned conclusion.",
+        "Label graphs clearly, keep one graph per data question, and avoid animations, clutter, and color emphasis the data does not support.",
+        "Never bias analysis or let presentation needs drive project decisions; have a Master Black Belt or peer review conclusions before presenting."
+      ]
+    }
+  ]
+}

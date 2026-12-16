@@ -1,0 +1,346 @@
+{
+  "unit": 7,
+  "unitTitle": "Experiments",
+  "chapters": [
+    {
+      "id": "ch29",
+      "title": "Analysis of Variance (1-Way Anova)",
+      "bookPage": 515,
+      "summary": "This chapter introduces 1-Way ANOVA, the hypothesis test for comparing three or more means. It reviews when to use Z, t, or ANOVA tests, details the six assumptions to validate before running the test, and walks through a Minitab example on packing methods, including equal-variance testing and Welch's alternative when variances differ.",
+      "sections": [
+        {
+          "heading": "Choosing the Right Means Test",
+          "paras": [
+            "As a hypothesis test, ANOVA covers cases beyond two populations or X factors, and it typically applies when a discrete X - employees or locations, say - pairs with a continuous Y such as error counts or cycle time. Which tool fits depends on how many means are involved: with one mean, generally tested against a target, reach for the Z or T test (the Z test sketches the landscape on large samples); two means call for either a 2-sample T test or its paired variant; three or more call for 1-Way ANOVA. A restaurant chain, for instance, comparing weekly satisfaction averages at its five locations needs a 1-Way ANOVA rather than a pile of two-sample tests."
+          ]
+        },
+        {
+          "heading": "Assumptions to Validate First",
+          "paras": [
+            "As with any hypothesis test, state the null hypothesis that all means are equal (mu1 = mu2 = ... = muk) against the alternative that at least one differs, and confirm the samples were randomly selected. Six additional assumptions follow: the dependent variable must be continuous (ratio or interval, measured in time, temperature, distance, money, or ratios); the independent variable must contain two or more unrelated groups, such as teams, shifts, or locations; observations must be independent within and between groups; significant outliers must be absent, though explainable outliers, like response-time data skewed by an employee's medical leave, can be investigated and removed with documentation; the dependent variable should be normally distributed within each group; and variances must be statistically equal across groups, called homogeneity of variances. With software, validating assumptions usually takes more time than running the test itself."
+          ]
+        },
+        {
+          "heading": "Validating Assumptions in Minitab",
+          "paras": [
+            "The mail-order book example compares three packing methods (original box, padded envelope, packing peanuts) using 1-to-10 satisfaction scores. Before anything else, an individual value plot (Graph > Individual Value Plot, Multiple Ys Simple) screens for outliers in samples under 20; a mistaken score of 20 on a 10-point scale appears as an unmistakable outlier dot and may be dropped, since the mistake is explainable. Check each group's normality with Stat > Basic Statistics > Graphical Summary at 95 percent confidence; an Anderson-Darling p-value of 0.405 leaves the normality null hypothesis in place.",
+            "To check homogeneity, run Stat > ANOVA > Test for Equal Variances, which reports two p-values: one for Multiple Comparisons and one for Levene's test, with Levene's being the one people usually read when each group's data is normal. A Levene p-value above 0.05 backs equal variances; in a contrasting data set where one column sits near 10.00 while the other spreads from roughly 4 to 9, the tiny p-value means equal variance is rejected."
+          ]
+        },
+        {
+          "heading": "Running the Test and the Unequal-Variance Case",
+          "paras": [
+            "With assumptions validated, select Stat > ANOVA > One-Way, choose response data in separate columns, load the three columns into Responses, confirm the 95 percent confidence level under Options, and run the test. Minitab returns a graphical analysis and session-window results; in the packing example the p-value falls below 0.05, so the null hypothesis is rejected and the team knows at least one packing method differs, prompting questions such as whether one station performs better and its practices can be spread. If variances are not equal, you can still run the test: uncheck assume equal variances under Options, and Minitab applies Welch's test, which in the contrasting example returns a p-value effectively 0. The Minitab Assistant (Assistant > Hypothesis Tests) can also help you choose among tests, with chi-square tests for attribute data and different tests for comparing standard deviations."
+          ]
+        }
+      ],
+      "keyTerms": [
+        {
+          "term": "ANOVA",
+          "definition": "Analysis of variance, a hypothesis test that compares means across more than two populations or factor levels."
+        },
+        {
+          "term": "1-Way ANOVA",
+          "definition": "The specific ANOVA test used when comparing three or more means against a single factor."
+        },
+        {
+          "term": "Between sample variance",
+          "definition": "The variance observed across every sample included in the analysis."
+        },
+        {
+          "term": "Within sample variance",
+          "definition": "The variance found inside one individual sample or group."
+        },
+        {
+          "term": "Homogeneity of variances",
+          "definition": "The assumption that every group's internal variance matches the others' statistically."
+        },
+        {
+          "term": "Levene's test",
+          "definition": "The standard check for equal variances when each group's data is normal; Minitab reports it through Test for Equal Variances."
+        },
+        {
+          "term": "Welch's test",
+          "definition": "The alternative 1-Way ANOVA calculation Minitab uses when equal variances cannot be assumed."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "A restaurant chain wants to learn whether average weekly customer satisfaction differs among its five locations. Which test fits?",
+          "choices": [
+            "1-Sample t test",
+            "2-Sample t test",
+            "1-Way ANOVA",
+            "Z test"
+          ],
+          "answer": 2,
+          "explain": "Comparing three or more means, here five locations, calls for the 1-Way ANOVA."
+        },
+        {
+          "q": "Response-time data for nine employees include three extreme values because one employee was on medical leave. How should the Six Sigma expert proceed?",
+          "choices": [
+            "Keep the outliers; ANOVA is unaffected by them",
+            "Investigate, remove the explained outliers with documentation, and note that the underlying issue still matters to the process",
+            "Abandon the ANOVA entirely because outliers invalidate it",
+            "Average the outliers into the data to dampen their effect"
+          ],
+          "answer": 1,
+          "explain": "Explainable outliers can be investigated and removed, but the fact the problem occurs remains important and should be documented and possibly addressed with a process change."
+        },
+        {
+          "q": "When checking homogeneity of variances on normal data, which p-value is usually the one to evaluate?",
+          "choices": [
+            "The Multiple Comparisons p-value",
+            "Levene's test p-value",
+            "The Anderson-Darling p-value",
+            "Welch's p-value"
+          ],
+          "answer": 1,
+          "explain": "When each group's data is normal, Levene's test is the usual check for equal variances; its p-value is read against alpha of 0.05."
+        },
+        {
+          "q": "A 1-Way ANOVA on two groups returns a Levene's test p-value far below 0.05. What should the analyst do?",
+          "choices": [
+            "Stop; ANOVA cannot be run on this data",
+            "Rerun the One-Way test with assume equal variances unchecked so Minitab uses Welch's test",
+            "Add more data points until variances equalize",
+            "Switch to a graphical summary and skip statistics"
+          ],
+          "answer": 1,
+          "explain": "Unequal variances do not block ANOVA; unchecking the equal-variance option makes Minitab apply Welch's test and still deliver a valid p-value."
+        }
+      ],
+      "takeaways": [
+        "Test selection follows the number of means: Z or T for one, 2-sample or paired T for two, and 1-Way ANOVA for three or more.",
+        "Validate random sampling, continuity, independent groups and observations, no significant outliers, within-group normality, and equal variances before running ANOVA.",
+        "Individual value plots quickly reveal outliers in samples under 20; graphical summaries check normality per group.",
+        "Use Levene's test p-value to judge homogeneity of variances; when variances differ, rerun with Welch's test.",
+        "A significant ANOVA result says at least one mean differs, prompting deeper questions about which group differs and why."
+      ]
+    },
+    {
+      "id": "ch30",
+      "title": "Design of Experiments",
+      "bookPage": 537,
+      "summary": "Here design of experiments (DOE) is defined as deliberately made, statistically structured adjustments to input variables made in order to watch how outputs respond. The chapter sets designed experiments against best-guess, one-factor-at-a-time methods, presents a six-step planning roadmap, and walks through building and analyzing a 2k factorial experiment with Minitab's Assistant.",
+      "sections": [
+        {
+          "heading": "What an Experiment Is and When Existing Data Suffices",
+          "paras": [
+            "Douglas C. Montgomery defines an experiment as a single test or a series of tests in which deliberate changes are made to a process's input variables so the resulting changes in output responses show up and can be identified. The underlying model is Y = f(X): various factors x combine to produce output Y, and the team's task is to discover which of them genuinely move Y. Occasionally data already on hand will do - when a law firm's copy-print machines log job times, a team can compare stations with ANOVA and skip the designed experiment. Working from existing data trims the DMAIC timeline and cuts cost, though other variables - staffing levels, jams, interruptions - go uncontrolled, so causation may stay uncertain."
+          ]
+        },
+        {
+          "heading": "Best Guess and OFAT Versus Factorial Design",
+          "paras": [
+            "Best-guess, One-Factor-At-a-Time (OFAT) testing adjusts one input setting at a time, measures what happens, and keeps going until a satisfying combination turns up. In the furniture delivery example - cutting turnaround by 24 hours from a 72-hour baseline - the factors are driver experience, GPS presence, dispatcher procedure, and number of pieces. OFAT wastes effort, generates muda through needless trials, and overlooks interactions: GPS and an experienced driver each speed delivery on their own, yet only a full factorial run set shows whether pairing them multiplies the gain or merely stops at the larger single effect. Knowing a process well sharpens first guesses but can lock experts into doing things the traditional way, and even a winning first guess may stop far short of the best combination available."
+          ]
+        },
+        {
+          "heading": "Factorial Design and the Six Planning Steps",
+          "paras": [
+            "A **2k factorial** experiment restricts each factor to two settings, high and low; four delivery factors with two levels apiece yield 2 to the fourth - 16 distinct runs. The planning roadmap opens with the practical problem (sanitation compliance averages 7.1 on a 10-point evaluation, though 9.0 is required), moves to a concrete objective linked to the project goal (raise compliance scores from 7.1 to no less than 9.0), then names the response Y (compliance rate), selected only once a gage analysis confirms the measurement system is capable. After that, pick controllable inputs judged most influential under the 80/20 rule and set their levels - compliance training within the past six months versus not, shifts of 4 hours or fewer versus 5 or more, floor occupancy under 80 percent of capacity versus at or above it - and last, fix the sample size, which in DOE is the replication count. Minitab states the effect size, in standard deviations, that an 80 percent likelihood of detection requires: two replicates catch 1.36 standard deviations, four catch 0.91, five catch 0.81 - against an observed data standard deviation of 1.034."
+          ]
+        },
+        {
+          "heading": "Running and Analyzing the Experiment in Minitab",
+          "paras": [
+            "Through Assistant > DOE > Plan and Create, choose plan optimization experiment, name the response with a maximize goal, enter 3 factors, and select 2 replicates; Minitab returns a report card, a summary with estimated detection ability, and a randomized worksheet for collecting data. The pre-experiment checklist stresses training participants, validating the measurement system for the response and factor levels with tools like Gage R&R, and confirming all factor combinations are safe and possible. After collecting the 16 runs, Assistant > DOE > Analyze and Interpret with Fit Linear Model and a maximize goal produces five reports: report card, prediction and optimization, diagnostic, effects, and summary. In the healthcare example, only compliance training proves statistically significant, setting it to Yes predicts a response above 9, and the model explains 68.64 percent of variation; the Pareto-style summary ranks training first, shift time second, the training-by-time interaction third, and patient count last, supporting a recommendation to deliver the compliance training biannually rather than annually."
+          ]
+        }
+      ],
+      "keyTerms": [
+        {
+          "term": "Design of experiments (DOE)",
+          "definition": "A planned, statistically structured set of runs that varies every input factor systematically to expose each one's effect on the output."
+        },
+        {
+          "term": "2k factorial",
+          "definition": "A factorial experiment in which each factor is limited to two levels, high and low, yielding 2 to the k runs per replication."
+        },
+        {
+          "term": "OFAT approach",
+          "definition": "One-Factor-At-a-Time testing, which changes a single input setting per trial and misses interactions between factors."
+        },
+        {
+          "term": "Response",
+          "definition": "The output, or Y, of the process that the experiment measures."
+        },
+        {
+          "term": "Factor",
+          "definition": "An input variable believed to influence the response and studied during the experiment."
+        },
+        {
+          "term": "Level",
+          "definition": "The setting assigned to a factor for the duration of the experiment."
+        },
+        {
+          "term": "Replication",
+          "definition": "The number of times the entire experiment is repeated, which serves as the sample size in DOE and improves detection ability."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "A delivery team finds GPS and experienced drivers each reduce delivery times. What key question can only a factorial design answer?",
+          "choices": [
+            "Which single factor matters most on its own",
+            "Whether combining both factors compounds the improvement or merely caps it at the larger single effect",
+            "How many delivery drivers the company employs",
+            "Whether customers are satisfied with delivery speed"
+          ],
+          "answer": 1,
+          "explain": "OFAT testing misses interactions; only running factors together reveals whether combined settings produce exponential gains or simply the maximum of either individual effect."
+        },
+        {
+          "q": "How many unique runs does one replication of a 2k factorial with four two-level factors require?",
+          "choices": [
+            "4",
+            "8",
+            "16",
+            "32"
+          ],
+          "answer": 2,
+          "explain": "A 2k factorial with four factors at two levels each produces 2 to the fourth, or 16, unique runs per replication."
+        },
+        {
+          "q": "In the healthcare example, two replicates detect 1.36 standard deviations while the audit data's standard deviation is 1.034. What does this imply?",
+          "choices": [
+            "Two replicates are more than sufficient",
+            "Two replicates are too coarse, so four or more replicates would be preferable to detect the needed change",
+            "The response variable should be changed to patient count",
+            "The standard deviation proves the null hypothesis"
+          ],
+          "answer": 1,
+          "explain": "Given a standard deviation of 1.034, an effect as coarse as 1.36 standard deviations is too insensitive, so a Six Sigma practitioner would likely pick four or more replicates."
+        },
+        {
+          "q": "Why must a team confirm the measurement systems for the response and the factor levels before launching a designed experiment?",
+          "choices": [
+            "To reduce the number of factors to two",
+            "To ensure operator error and poor gages do not add variation that masks or distorts the experimental effects",
+            "Because Minitab requires a Gage R&R worksheet before any DOE",
+            "To eliminate the need for replications"
+          ],
+          "answer": 1,
+          "explain": "The pre-experiment checklist stresses training and validated measurement, since a poor measurement system demands larger samples and can undermine conclusions."
+        }
+      ],
+      "takeaways": [
+        "DOE rests on Y = f(X): purposeful changes to inputs reveal which factors actually drive the output.",
+        "Best-guess OFAT testing wastes trials and cannot detect interactions between factors.",
+        "A 2k factorial gives every factor a high and low level; four factors yield 16 runs per replication.",
+        "For DOE purposes, sample size equals replications, and Minitab tells you the standard-deviation effect size with an 80 percent chance of detection.",
+        "The Assistant menu walks you through planning, creating a randomized data-collection worksheet, and interpreting the five analysis reports."
+      ]
+    },
+    {
+      "id": "ch31",
+      "title": "Interactions, Multi-Level Factorials, and Creating Experiments",
+      "bookPage": 563,
+      "summary": "This chapter deepens DOE by explaining main effects and interaction plots, using a movie-theater popcorn experiment to show how factors combine to affect results. It compares 2k and multi-level factorials on run-count grounds and closes with practical tips on choosing responses, documenting assumptions, and managing confidence across multiple experiments.",
+      "sections": [
+        {
+          "heading": "Interactions and Main Effects",
+          "paras": [
+            "The power of designed experiments comes from running every factor and level against every other, surfacing interactions that single-factor analysis cannot see. On interaction plots, interactions show up as nonparallel lines; the more the lines deviate from parallel, the stronger the interaction. In the healthcare example, training and shift time produced only a slight, weak interaction. A **main effect** captures how much the result changes when one factor changes, approximated by the gap between average responses at that factor's high and low levels.",
+            "In a popcorn experiment targeting kernel waste worth about $9,600 per year at $2.65 profit per large popcorn order, factors are brand (A or B), temperature (400 or 600 degrees F), and scoops (1 or 2), run with 4 replications for 32 total runs, and the response is the percent of kernels left rather than the raw count, since more kernels entering naturally means more leaving. Average percent left is 5.00 for brand A versus 5.77 for brand B, a main effect of 0.77; 6.18 at 400 degrees versus 4.58 at 600 degrees, a larger main effect of 1.60; and 5.22 at 1 scoop versus 5.54 at 2 scoops, a difference of -0.32. The team assumed a scoop holds 2,300 kernels because counting over 220,000 kernels would cost too much time for the modest savings and excessive handling could damage the kernels; such assumptions should still be grounded, for example by averaging counts over several scoops or estimating by kernel weight."
+          ]
+        },
+        {
+          "heading": "Reading Interaction Plots",
+          "paras": [
+            "Interaction plots compare average results for every pairing of two factors, built in Excel by averaging each combination and charting multi-line graphs. The scoops-by-temperature plot shows nearly parallel lines: regardless of scoops, higher temperature means less waste, and regardless of temperature, one scoop beats two, so no real interaction exists. The brand-by-temperature plot reveals interaction invisible in the main effects: at 600 degrees, brand A outperforms brand B, but at 400 degrees, brand B is better, even though both brands waste less at the higher temperature. The brand-by-scoops plot shows the reverse pattern: brand B is better at 1 scoop while brand A is better at 2.",
+            "The practical choice is 1 scoop at 600 degrees, but brand selection depends on cost: brand A saves roughly 0.5 percent waste versus brand B on temperature, while brand B saves nearly 1 percent versus brand A on scoops, so brand B is the pick only when its price is equal to or below brand A's. With three two-level factors A, B, and C, possible effects include A, B, C, AB, AC, BC, and ABC, and adding factors or levels complicates the analysis further."
+          ]
+        },
+        {
+          "heading": "2k Versus Multi-Level Factorials",
+          "paras": [
+            "Teams rarely know their chosen two levels are optimal, but adding levels multiplies runs. Adding a 500-degree setting to the popcorn design turns 8 runs per replication into 12, raising the four-replication total from 32 to 48; adding settings at 425, 450, 475, 525, 550, and 575 would add 24 runs per replication, or 96 across four. Adding a third brand or a 1.5-scoop level pushes the experiment toward hundreds of runs. This is why 2k factorials dominate Six Sigma practice, though Minitab supports up to 15 factors and handles multi-level and multi-factor experiments whenever the team can justify the levels and secure resources for enough replications."
+          ]
+        },
+        {
+          "heading": "Tips for Successful Experiments",
+          "paras": [
+            "Choose the response thoughtfully: common advice says keep the Y continuous and pull it from earlier Define or Analyze work like fishbone diagrams, but the popcorn team's unpopped-kernel percentage, rather than sales or process time, is what actually answered the waste question, so think outside current metrics. Document everything: reasons for choosing methods, lists of responses, factors, and levels with justifications, sample-size logic, outside assumptions like the 2,300-kernel scoop, operator instructions, and measurement system results. Account for confidence by reporting all relevant intervals, including those behind assumptions, and never inflate confidence to win support. Finally, do not cram 25 factors into one unwieldy experiment; run separate or serial experiments instead, as when the popcorn team follows its waste study with a separate brand-preference experiment, and lean on an experienced Master Black Belt as DOE has no exact rules and rewards experience."
+          ]
+        }
+      ],
+      "keyTerms": [
+        {
+          "term": "Main effect",
+          "definition": "How much the outcome shifts when the levels of one factor are altered."
+        },
+        {
+          "term": "Interaction",
+          "definition": "The combined effect of two or more factors on the response that single-factor analysis cannot reveal, shown by nonparallel lines on interaction plots."
+        },
+        {
+          "term": "Interaction plot",
+          "definition": "A line graph comparing average responses for each pairing of two factor levels to expose interactions."
+        },
+        {
+          "term": "Multi-level factorial",
+          "definition": "An experiment in which one or more factors take more than two levels, increasing runs but adding detail."
+        },
+        {
+          "term": "Screening experiment",
+          "definition": "An experiment meant only to test input impact or understand the process, using wide level intervals."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "On an interaction plot, what indicates a strong interaction between two factors?",
+          "choices": [
+            "Steeply sloped lines",
+            "Lines that are far from parallel",
+            "Lines that cross at exactly zero",
+            "Lines plotted in the same color"
+          ],
+          "answer": 1,
+          "explain": "Divergence from parallel is the tell: the more the lines slant away from each other, the stronger the interaction."
+        },
+        {
+          "q": "The popcorn trial left an average of 6.18 percent unpopped at 400 degrees against 4.58 percent at 600 degrees. What main effect does temperature show?",
+          "choices": [
+            "1.60",
+            "0.77",
+            "-0.32",
+            "5.38"
+          ],
+          "answer": 0,
+          "explain": "A main effect is the gap between a factor's two level averages: 6.18 − 4.58 = 1.60."
+        },
+        {
+          "q": "Judged on main effects alone, popcorn brand barely matters, yet the brand-by-temperature plot tells a different story. What does it reveal?",
+          "choices": [
+            "Brand A leaves less waste at either temperature",
+            "Brand B leaves less waste at either temperature",
+            "Brand A wastes less at 600 degrees, while brand B wastes less at 400 degrees",
+            "Changing temperature doesn't alter how the brands compare"
+          ],
+          "answer": 2,
+          "explain": "The plot shows brand A ahead at 600 degrees and brand B ahead at 400 degrees - a factor interaction the main effects alone never exposed."
+        },
+        {
+          "q": "Why did the popcorn team assume a scoop holds 2,300 kernels rather than counting every kernel?",
+          "choices": [
+            "Counting kernels is statistically invalid in all cases",
+            "Counting over 220,000 kernels would cost too much time relative to the roughly $9,600 savings and handling could damage the kernels",
+            "Minitab cannot analyze exact kernel counts",
+            "The brand of popcorn made counting impossible"
+          ],
+          "answer": 1,
+          "explain": "The time cost relative to modest savings and the risk that excessive handling degrades popping performance justified a grounded assumption instead of exact counts."
+        }
+      ],
+      "takeaways": [
+        "Main effects measure how averages shift between a factor's two settings; interactions show up as lines that diverge from parallel on interaction plots.",
+        "Interactions can overturn main-effect conclusions, as when brand only matters at certain temperatures.",
+        "Adding levels or factors multiplies required runs, which is why 2k factorials are the Six Sigma default.",
+        "Document assumptions, methods, and measurement confidence, and never inflate confidence to win support for a decision.",
+        "Prefer several focused, possibly serial experiments over one unwieldy experiment with dozens of factors."
+      ]
+    }
+  ]
+}
